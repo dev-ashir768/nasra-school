@@ -46,7 +46,7 @@ $techStack = [
         <div class="lg:col-span-5" data-animate="fade-up">
             <p class="eyebrow">Campus environment</p>
             <h2 class="section-title mt-4">Built for optimal learning</h2>
-            <p class="mt-4 font-script text-2xl text-primary/70 md:text-3xl">Where minds and bodies flourish</p>
+            <p class="mt-4 font-script text-2xl text-primary/70">Where minds and bodies flourish</p>
             <p class="body-text mt-6">
                 ETNS campuses provide a modern and intellectually stimulating environment. Spacious classrooms, well-stocked libraries, and labs for science and computer studies support the curriculum outlined by Aga Khan University and Karachi Examination Boards.
             </p>

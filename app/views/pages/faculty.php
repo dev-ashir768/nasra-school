@@ -74,7 +74,7 @@ $facultyImage = static function (string $slug): ?string {
         <div class="lg:col-span-5" data-animate="fade-up">
             <p class="eyebrow">Drivers of progress</p>
             <h2 class="section-title mt-4">Teachers at the heart of Nasra</h2>
-            <p class="mt-4 font-script text-2xl text-primary/70 md:text-3xl">Extraordinary faculty create extraordinary students</p>
+            <p class="mt-4 font-script text-2xl text-primary/70">Extraordinary faculty create extraordinary students</p>
             <p class="body-text mt-6">
                 Constituting the most fundamental component of the Nasra family our inspirational heroes, idols and unyielding backbone the assiduous teachers of ETNS are the true drivers of student success.
             </p>
