@@ -240,7 +240,7 @@ $legacyPillars = [
                         <span class="motto-type__text"></span><span class="motto-type__cursor" aria-hidden="true"></span>
                     </span>
                 </h2>
-                <p class="mt-6 max-w-xl font-script text-3xl leading-none text-accent md:text-4xl">
+                <p class="mt-6 max-w-xl font-script text-2xl leading-none text-accent">
                     The hallmark of an enlightened mindset
                 </p>
             </div>
@@ -293,13 +293,13 @@ $campusPillars = [
                     <img src="<?= asset('images/branding/logo.webp') ?>" alt="" width="96" height="96" loading="lazy" decoding="async">
                 </div>
             </div>
-            <p class="mt-5 text-center font-script text-xl text-primary/60 lg:text-left">Life beyond the classroom</p>
+            <p class="mt-5 text-center font-script text-2xl text-primary/70 lg:text-left">Life beyond the classroom</p>
         </div>
 
         <div class="lg:col-start-1 lg:row-start-1" data-animate="fade-right">
             <p class="eyebrow">Campus Life</p>
             <h2 id="campus-title" class="section-title mt-4">Sportsmanship &amp; Community</h2>
-            <p class="mt-3 font-script text-2xl text-primary/70 md:text-3xl">Where skill meets character</p>
+            <p class="mt-3 font-script text-2xl text-primary/70">Where skill meets character</p>
             <p class="lead mt-5 max-w-md">
                 Sportsmanship, strategy and cooperation form the basis of all team work and along with honed skill lead to victory. From the field to creative arts and leadership programmes, campus life shapes confident Nasrarians.
             </p>
@@ -644,13 +644,15 @@ $igProfile = config('social.instagram') ?: ('https://www.instagram.com/' . $igHa
 </section>
 
 <!-- ============ CTA ============ -->
-<section class="relative bg-ink text-white">
-    <div class="container flex flex-col items-start gap-6 pb-14 pt-10 md:flex-row md:items-center md:justify-between md:pt-8" data-animate="fade-up">
+<section class="about-cta">
+    <div class="container about-cta__inner" data-animate="fade-up">
         <div>
             <h2 class="section-title !text-white">Join the Nasra Family</h2>
             <p class="mt-3 max-w-lg text-white/75">Affordable, high-quality education for underserved communities bridging education and gender gaps since 1949.</p>
-            <p class="mt-3 font-script text-3xl text-accent">Rooted in Values, Ready for the Future</p>
+            <p class="mt-3 font-script text-2xl text-accent">Rooted in Values, Ready for the Future</p>
         </div>
-        <a href="<?= base_url('admissions') ?>" class="btn btn-accent !px-8 !py-4 text-base">View Admissions <i class="fa-solid fa-arrow-right"></i></a>
+        <div class="about-cta__actions">
+            <a href="<?= base_url('admissions') ?>" class="btn btn-accent">View Admissions <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
     </div>
 </section>
