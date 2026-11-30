@@ -685,15 +685,28 @@ html.drawer-open { overflow: hidden; }
     transform: none;
     transition-delay: .2s;
 }
-.alumni-spotlight__thumbs {
+.alumni-spotlight__rail {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
     gap: 0.65rem;
+    max-width: min(100%, 36rem);
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.35rem 0.25rem 0.65rem;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+.alumni-spotlight__rail::-webkit-scrollbar { height: 4px; }
+.alumni-spotlight__rail::-webkit-scrollbar-thumb {
+    background: rgba(255, 204, 0, 0.45);
+    border-radius: 999px;
 }
 .alumni-spotlight__thumb {
     display: grid;
     place-items: center;
+    flex: none;
     width: 3rem;
     height: 3rem;
     padding: 0;
@@ -702,6 +715,7 @@ html.drawer-open { overflow: hidden; }
     overflow: hidden;
     background: rgba(255, 255, 255, 0.08);
     cursor: pointer;
+    scroll-snap-align: center;
     transition: border-color .3s var(--ease-out), transform .3s var(--ease-out), box-shadow .3s;
 }
 .alumni-spotlight__thumb:hover,
@@ -713,26 +727,8 @@ html.drawer-open { overflow: hidden; }
     border-color: #FFCC00;
     box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.25);
 }
-/* Outline is suppressed above, so keyboard focus needs a visible ring of its own */
 .alumni-spotlight__thumb:focus-visible:not(.is-active) {
     box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55);
-}
-/* Thumbs also carry [data-animate]; its reveal rule pins `transform: none` at
-   higher specificity, which would cancel the hover lift. Opt them out of the
-   fade-up transform (they still fade in via opacity) and keep the ring snappy. */
-.js [data-animate].alumni-spotlight__thumb,
-.js [data-animate].alumni-spotlight__thumb.is-visible {
-    transform: none;
-}
-.js [data-animate].alumni-spotlight__thumb.is-visible {
-    transition: opacity .9s var(--ease-out) var(--delay, 0ms),
-                transform .3s var(--ease-out),
-                border-color .3s var(--ease-out),
-                box-shadow .3s var(--ease-out);
-}
-.js [data-animate].alumni-spotlight__thumb.is-visible:hover,
-.js [data-animate].alumni-spotlight__thumb.is-visible:focus-visible {
-    transform: translateY(-2px);
 }
 .alumni-spotlight__thumb-img,
 .alumni-spotlight__thumb img {
@@ -751,6 +747,61 @@ html.drawer-open { overflow: hidden; }
     font-weight: 800;
     color: #FFCC00;
     letter-spacing: 0.04em;
+}
+.alumni-spotlight__progress {
+    width: min(100%, 12rem);
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+}
+.alumni-spotlight__progress-bar {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: #FFCC00;
+    transform-origin: left center;
+}
+.alumni-spotlight__cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+    width: min(100%, 22rem);
+    margin-top: 0.25rem;
+    padding: 0.95rem 1.15rem;
+    border-radius: 0.85rem;
+    background: rgba(255, 204, 0, 0.12);
+    border: 1px solid rgba(255, 204, 0, 0.5);
+    color: #FFCC00;
+    text-decoration: none;
+    position: relative;
+    transition: background .25s ease, transform .25s ease, border-color .25s ease;
+}
+.alumni-spotlight__cta:hover,
+.alumni-spotlight__cta:focus-visible {
+    background: rgba(255, 204, 0, 0.2);
+    border-color: #FFCC00;
+    transform: translateY(-1px);
+    outline: none;
+}
+.alumni-spotlight__cta-label {
+    font-family: Montserrat, system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+}
+.alumni-spotlight__cta-sub {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.65);
+    font-weight: 500;
+}
+.alumni-spotlight__cta > .fa-arrow-right {
+    position: absolute;
+    right: 1.1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.85rem;
 }
 .alumni-spotlight__prev,
 .alumni-spotlight__next {
@@ -784,6 +835,10 @@ html.drawer-open { overflow: hidden; }
         opacity: 1;
         transform: none;
         transition: none;
+    }
+    .alumni-spotlight__progress-bar {
+        transition: none !important;
+        animation: none !important;
     }
 }
 
