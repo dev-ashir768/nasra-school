@@ -51,12 +51,27 @@ $payload = [
 ];
 ?>
 
+<section class="about-hero about-hero--dark">
+    <div class="about-hero__mesh" aria-hidden="true"></div>
+    <div class="container about-hero__inner">
+        <p class="about-hero__kicker" data-animate="fade-up">Campus Life</p>
+        <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Activities Calendar</h1>
+        <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
+            Academic-year activities across Nasra campuses — sports, celebrations, and key dates at a glance.
+        </p>
+        <div class="about-hero__meta" data-animate="fade-up" data-delay="220">
+            <span><?= e($yearLabel) ?></span>
+            <span><?= count($events) ?> events</span>
+            <span>Five campuses</span>
+        </div>
+    </div>
+</section>
+
 <section class="cal-app" data-cal-root aria-labelledby="cal-app-title">
     <div class="container py-10 lg:py-14">
         <header class="cal-app__header" data-animate="fade-up">
             <div class="cal-app__heading">
-                <p class="eyebrow">Campus Life</p>
-                <h1 id="cal-app-title" class="cal-app__title">Activities Calendar</h1>
+                <h2 id="cal-app-title" class="section-title">Browse the year</h2>
                 <span class="cal-year-pill"><?= e($yearLabel) ?></span>
             </div>
             <ul class="cal-app__stats" aria-label="Calendar statistics">
@@ -142,13 +157,15 @@ $payload = [
     </div>
 </section>
 
-<section class="relative bg-ink text-white">
-    <div class="container flex flex-col items-start gap-6 py-14 md:flex-row md:items-center md:justify-between" data-animate="fade-up">
+<section class="about-cta">
+    <div class="container about-cta__inner" data-animate="fade-up">
         <div>
             <h2 class="section-title !text-white">Questions about dates?</h2>
             <p class="mt-3 max-w-lg text-white/75">Campus offices can confirm timings, venues and any last-minute changes.</p>
         </div>
-        <a href="<?= base_url('contact') ?>" class="btn btn-accent">Contact Us <i class="fa-solid fa-arrow-right"></i></a>
+        <div class="about-cta__actions">
+            <a href="<?= base_url('contact') ?>" class="btn btn-accent">Contact Us <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
     </div>
 </section>
 
