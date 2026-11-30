@@ -504,8 +504,12 @@ html.drawer-open { overflow: hidden; }
     transition: opacity .7s var(--ease-out);
 }
 .ss-mosaic__logo.is-drawn,
-.js-no-crest-anim .ss-mosaic__logo {
+.no-js .ss-mosaic__logo {
     opacity: 1;
+}
+/* No-JS fallback: crest visible with the accent ring fully drawn */
+.no-js .ss-mosaic__ring circle {
+    stroke-dashoffset: 0;
 }
 .ss-mosaic__logo img {
     position: relative;
