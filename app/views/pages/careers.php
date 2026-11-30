@@ -46,24 +46,20 @@ $formDocx = is_file(PUBLIC_PATH . '/assets/docs/nasra-employment-form.docx');
 ?>
 
 <!-- Hero -->
-<section class="page-stage page-stage--careers">
-    <div class="page-stage__glow" aria-hidden="true"></div>
-    <p class="page-stage__watermark" aria-hidden="true">JOIN</p>
-    <div class="container relative py-16 sm:py-20 lg:py-28" data-animate="fade-up">
-        <p class="eyebrow !text-accent">
-            <span class="inline-block h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
-            Careers
-        </p>
-        <h1 class="page-stage__title mt-5">Join the Nasra family</h1>
-        <p class="mt-4 font-script text-3xl text-accent md:text-4xl">Teach. Lead. Belong.</p>
-        <p class="page-stage__lead mt-5 max-w-xl">
+<section class="about-hero about-hero--dark">
+    <div class="about-hero__mesh" aria-hidden="true"></div>
+    <div class="container about-hero__inner">
+        <p class="about-hero__kicker" data-animate="fade-up">Careers</p>
+        <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Join the Nasra family</h1>
+        <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
             We’re always looking for qualified, dedicated people who share our mission — quality education with heart.
         </p>
-        <nav class="page-stage__jump mt-10" aria-label="On this page">
-            <a href="#how-to-apply">How to apply</a>
-            <a href="#application">Online form</a>
-            <a href="#employment-form">Employment form</a>
-        </nav>
+        <p class="mt-4 font-script text-2xl text-accent" data-animate="fade-up" data-delay="180">Teach. Lead. Belong.</p>
+        <div class="about-hero__meta" data-animate="fade-up" data-delay="220">
+            <span>Online application</span>
+            <span>Employment form</span>
+            <span>HR follow-up</span>
+        </div>
     </div>
 </section>
 
@@ -219,7 +215,7 @@ $formDocx = is_file(PUBLIC_PATH . '/assets/docs/nasra-employment-form.docx');
 
             <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <p class="text-sm text-muted">After submitting, complete Step 2 (employment form + CV by email).</p>
-                <button type="submit" class="btn btn-primary !px-8">Submit application</button>
+                <button type="submit" class="btn btn-primary">Submit application</button>
             </div>
         </form>
     </div>
@@ -260,12 +256,14 @@ $formDocx = is_file(PUBLIC_PATH . '/assets/docs/nasra-employment-form.docx');
 </section>
 
 <!-- CTA -->
-<section class="relative bg-ink text-white">
-    <div class="container flex flex-col items-start gap-6 py-14 md:flex-row md:items-center md:justify-between" data-animate="fade-up">
+<section class="about-cta">
+    <div class="container about-cta__inner" data-animate="fade-up">
         <div>
             <h2 class="section-title !text-white">Questions about hiring?</h2>
             <p class="mt-3 max-w-lg text-white/75">Reach HR at careers@nasraschool.edu.pk or call the head office.</p>
         </div>
-        <a href="<?= base_url('contact') ?>" class="btn btn-accent">Contact Us <i class="fa-solid fa-arrow-right"></i></a>
+        <div class="about-cta__actions">
+            <a href="<?= base_url('contact') ?>" class="btn btn-accent">Contact Us <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
     </div>
 </section>
