@@ -84,28 +84,24 @@ $hallOfFame = [
 ?>
 
 <!-- Hero -->
-<section class="page-stage page-stage--sports">
-    <div class="page-stage__glow" aria-hidden="true"></div>
-    <p class="page-stage__watermark" aria-hidden="true">PLAY</p>
-    <div class="container relative py-16 sm:py-20 lg:py-28" data-animate="fade-up">
-        <p class="eyebrow !text-accent">
-            <span class="inline-block h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
-            Campus Life · Sports
-        </p>
-        <h1 class="page-stage__title mt-5">Sports at Nasra</h1>
-        <p class="mt-4 font-script text-3xl text-accent md:text-4xl">Skill, character, and Play for Peace</p>
-        <p class="page-stage__lead mt-5 max-w-xl">
+<section class="about-hero about-hero--dark">
+    <div class="about-hero__mesh" aria-hidden="true"></div>
+    <div class="container about-hero__inner">
+        <p class="about-hero__kicker" data-animate="fade-up">Campus Life · Sports</p>
+        <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Sports at Nasra</h1>
+        <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
             From house matches to city-wide tournaments cricket, table tennis and girls’ throwball that build resilience, teamwork and joy.
         </p>
-        <div class="mt-10 flex flex-wrap gap-3">
+        <p class="mt-4 font-script text-2xl text-accent" data-animate="fade-up" data-delay="180">Skill, character, and Play for Peace</p>
+        <div class="about-hero__meta" data-animate="fade-up" data-delay="220">
+            <span>Cricket</span>
+            <span>Table Tennis</span>
+            <span>Throw Ball</span>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-3" data-animate="fade-up" data-delay="260">
             <a href="#tournaments" class="btn btn-accent">Our tournaments <i class="fa-solid fa-arrow-down"></i></a>
             <a href="#hall-of-fame" class="btn btn-outline !border-white/35 !text-white hover:!bg-white hover:!text-primary">Hall of Fame</a>
         </div>
-        <nav class="page-stage__jump mt-10" aria-label="Sports on this page">
-            <a href="#cricket">Cricket</a>
-            <a href="#table-tennis">Table Tennis</a>
-            <a href="#throwball">Throw Ball</a>
-        </nav>
     </div>
 </section>
 
@@ -211,13 +207,13 @@ $hallOfFame = [
 </section>
 
 <!-- CTA -->
-<section class="relative bg-ink text-white">
-    <div class="container flex flex-col items-start gap-6 py-14 md:flex-row md:items-center md:justify-between" data-animate="fade-up">
+<section class="about-cta">
+    <div class="container about-cta__inner" data-animate="fade-up">
         <div>
             <h2 class="section-title !text-white">See what’s on this year</h2>
             <p class="mt-3 max-w-lg text-white/75">Check the activities calendar for sports days, tournaments and fixtures across campuses.</p>
         </div>
-        <div class="flex flex-wrap gap-3">
+        <div class="about-cta__actions">
             <a href="<?= base_url('campus-life/activities-calendar') ?>" class="btn btn-accent">Activities Calendar <i class="fa-solid fa-arrow-right"></i></a>
             <a href="<?= base_url('contact') ?>" class="btn btn-outline !border-white/40 !text-white hover:!bg-white hover:!text-primary">Contact Us</a>
         </div>
