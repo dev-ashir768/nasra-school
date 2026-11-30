@@ -373,8 +373,8 @@ unset($alum);
             <?php endforeach; ?>
         </div>
 
-        <div class="mt-10 flex flex-col items-center gap-6">
-            <div class="alumni-spotlight__thumbs" aria-label="Choose alumni">
+        <div class="mt-10 flex flex-col items-center gap-5">
+            <div class="alumni-spotlight__rail" aria-label="Choose alumni" data-alumni-rail>
                 <?php foreach ($notableAlumni as $i => $alum): ?>
                     <button
                         type="button"
@@ -382,8 +382,6 @@ unset($alum);
                         aria-pressed="<?= $i === 0 ? 'true' : 'false' ?>"
                         aria-label="<?= e($alum['name']) ?>"
                         data-index="<?= $i ?>"
-                        data-animate="fade-up"
-                        data-delay="<?= $i * 60 ?>"
                     >
                         <?php if ($alum['hasPhoto']): ?>
                             <?= photo($alum['photoPath'], '', 'alumni-spotlight__thumb-img') ?>
@@ -394,6 +392,10 @@ unset($alum);
                 <?php endforeach; ?>
             </div>
 
+            <div class="alumni-spotlight__progress" aria-hidden="true">
+                <span class="alumni-spotlight__progress-bar" data-alumni-progress></span>
+            </div>
+
             <div class="flex items-center gap-5">
                 <button type="button" class="alumni-spotlight__prev" aria-label="Previous alumnus">
                     <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
@@ -402,6 +404,12 @@ unset($alum);
                     <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                 </button>
             </div>
+
+            <a href="<?= base_url('community/alumni') ?>" class="alumni-spotlight__cta">
+                <span class="alumni-spotlight__cta-label">Register as Alumni</span>
+                <span class="alumni-spotlight__cta-sub">Join the Nasrarian network</span>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
         </div>
     </div>
 </section>
