@@ -48,14 +48,24 @@ $payload = [
 ?>
 
 <!-- Hero -->
-<section class="cal-hero border-b border-muted/10 bg-surface-soft">
-    <div class="container py-14 lg:py-20" data-animate="fade-up">
-        <p class="eyebrow">Campus Life · Calendar</p>
-        <h1 class="section-title mt-4">Activities Calendar</h1>
-        <p class="mt-3 font-display text-2xl font-extrabold tracking-tight text-primary md:text-3xl"><?= e($yearLabel) ?></p>
-        <p class="lead mt-4 max-w-2xl">
-            Everything planned for this academic year — assemblies, sports, arts, community days and holidays — in one place. Filter by category or browse by month.
+<section class="page-stage page-stage--calendar">
+    <div class="page-stage__glow" aria-hidden="true"></div>
+    <p class="page-stage__watermark" aria-hidden="true">2026</p>
+    <div class="container relative py-16 sm:py-20 lg:py-28" data-animate="fade-up">
+        <p class="eyebrow !text-accent">
+            <span class="inline-block h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+            Campus Life · Calendar
         </p>
+        <h1 class="page-stage__title mt-5">Activities Calendar</h1>
+        <p class="mt-4 font-display text-2xl font-black tracking-tight text-accent sm:text-3xl"><?= e($yearLabel) ?></p>
+        <p class="page-stage__lead mt-5 max-w-xl">
+            Assemblies, sports, arts, community days and holidays — filter by category or browse month by month.
+        </p>
+        <nav class="page-stage__jump mt-10" aria-label="On this page">
+            <a href="#cal-glance-title">At a glance</a>
+            <a href="#cal-browser-title">Month view</a>
+            <a href="#cal-agenda-title">Full list</a>
+        </nav>
     </div>
 </section>
 

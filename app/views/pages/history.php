@@ -36,24 +36,42 @@ $funFacts = [
 ?>
 
 <!-- Hero -->
-<section class="history-hero border-b border-muted/10 bg-surface-soft">
-    <div class="container py-14 lg:py-20" data-animate="fade-up">
-        <p class="eyebrow">About · History</p>
-        <h1 class="section-title mt-4">Our History</h1>
-        <p class="lead mt-4 max-w-2xl">
-            From two rooms in a Karachi bungalow in 1949 to five purpose-built campuses — a story of courage, compassion, and education as a right.
+<section class="page-stage page-stage--history">
+    <div class="page-stage__glow" aria-hidden="true"></div>
+    <p class="page-stage__watermark" aria-hidden="true">1949</p>
+    <div class="container relative py-16 sm:py-20 lg:py-28" data-animate="fade-up">
+        <p class="eyebrow !text-accent">
+            <span class="inline-block h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+            About · History
         </p>
+        <h1 class="page-stage__title mt-5">Our History</h1>
+        <p class="page-stage__lead mt-5 max-w-xl">
+            From two rooms in a Karachi bungalow to five purpose-built campuses — courage, compassion, and education as a right.
+        </p>
+        <nav class="page-stage__jump mt-10" aria-label="On this page">
+            <a href="#origin">Origins</a>
+            <a href="#founder-history-title">Founder</a>
+            <a href="#timeline-title">Timeline</a>
+            <a href="#legacy-figures-title">Legacy</a>
+        </nav>
     </div>
 </section>
 
 <!-- Origin -->
-<section class="history-origin bg-white py-16 lg:py-24">
-    <div class="container max-w-3xl" data-animate="fade-up">
-        <p class="eyebrow">Origins</p>
-        <h2 class="section-title mt-4">Two rooms. One mission.</h2>
-        <p class="body-text mt-6">
-            Established in 1949 and registered in 1950 under the Trust Act of 1882, Nasra School began in a mere two rooms of Nasra Wazir Ali’s home. Born in the post-partition era from the need for neighbourhood schooling, it has grown into five large campuses — each carrying out the founder’s mission: affordable, high-quality English-medium education for children of underserved communities, bridging education and gender gaps across Pakistan.
-        </p>
+<section id="origin" class="history-origin relative overflow-hidden bg-white py-16 lg:py-24">
+    <div class="pointer-events-none absolute -right-20 top-10 h-72 w-72 rounded-full bg-accent/15 blur-3xl" aria-hidden="true"></div>
+    <div class="container relative grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-14">
+        <div class="lg:col-span-4" data-animate="fade-up">
+            <p class="eyebrow">Origins</p>
+            <p class="mt-6 font-display text-[clamp(3.5rem,12vw,6.5rem)] font-black leading-none tracking-[-0.05em] text-primary">75+</p>
+            <p class="mt-2 text-sm font-semibold uppercase tracking-[0.16em] text-muted">Years of service</p>
+        </div>
+        <div class="lg:col-span-8" data-animate="fade-up" data-delay="80">
+            <h2 class="section-title">Two rooms. One mission.</h2>
+            <p class="body-text mt-6 max-w-2xl text-base md:text-lg">
+                Established in 1949 and registered in 1950 under the Trust Act of 1882, Nasra School began in a mere two rooms of Nasra Wazir Ali’s home. Born in the post-partition era from the need for neighbourhood schooling, it has grown into five large campuses — each carrying out the founder’s mission: affordable, high-quality English-medium education for children of underserved communities, bridging education and gender gaps across Pakistan.
+            </p>
+        </div>
     </div>
 </section>
 

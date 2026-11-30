@@ -84,18 +84,28 @@ $hallOfFame = [
 ?>
 
 <!-- Hero -->
-<section class="sports-hero border-b border-muted/10 bg-surface-soft">
-    <div class="container py-14 lg:py-20" data-animate="fade-up">
-        <p class="eyebrow">Campus Life · Sports</p>
-        <h1 class="section-title mt-4">Sports at Nasra</h1>
-        <p class="mt-3 font-script text-3xl text-primary/70 md:text-4xl">Skill, character, and Play for Peace</p>
-        <p class="lead mt-5 max-w-2xl">
-            From house matches to city-wide tournaments, sport at Nasra School builds resilience, teamwork and joy — with flagship events in cricket, table tennis and girls’ throwball.
+<section class="page-stage page-stage--sports">
+    <div class="page-stage__glow" aria-hidden="true"></div>
+    <p class="page-stage__watermark" aria-hidden="true">PLAY</p>
+    <div class="container relative py-16 sm:py-20 lg:py-28" data-animate="fade-up">
+        <p class="eyebrow !text-accent">
+            <span class="inline-block h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+            Campus Life · Sports
         </p>
-        <div class="mt-8 flex flex-wrap gap-3">
-            <a href="#tournaments" class="btn btn-primary">Our tournaments <i class="fa-solid fa-arrow-down"></i></a>
-            <a href="#hall-of-fame" class="btn btn-outline">Hall of Fame</a>
+        <h1 class="page-stage__title mt-5">Sports at Nasra</h1>
+        <p class="mt-4 font-script text-3xl text-accent md:text-4xl">Skill, character, and Play for Peace</p>
+        <p class="page-stage__lead mt-5 max-w-xl">
+            From house matches to city-wide tournaments — cricket, table tennis and girls’ throwball that build resilience, teamwork and joy.
+        </p>
+        <div class="mt-10 flex flex-wrap gap-3">
+            <a href="#tournaments" class="btn btn-accent">Our tournaments <i class="fa-solid fa-arrow-down"></i></a>
+            <a href="#hall-of-fame" class="btn btn-outline !border-white/35 !text-white hover:!bg-white hover:!text-primary">Hall of Fame</a>
         </div>
+        <nav class="page-stage__jump mt-10" aria-label="Sports on this page">
+            <a href="#cricket">Cricket</a>
+            <a href="#table-tennis">Table Tennis</a>
+            <a href="#throwball">Throw Ball</a>
+        </nav>
     </div>
 </section>
 
