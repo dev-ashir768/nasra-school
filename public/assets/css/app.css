@@ -1279,56 +1279,42 @@ html.drawer-open { overflow: hidden; }
     list-style: none;
     margin: 0;
     padding: 0;
-    position: relative;
-    max-width: 42rem;
+    max-width: 40rem;
     margin-inline: auto;
-}
-.history-timeline::before {
-    content: '';
-    position: absolute;
-    left: calc(0.75rem - 1px);   /* centred under the 1.5rem marker column */
-    top: 0.35rem;
-    bottom: 0.35rem;
-    width: 2px;
-    background: linear-gradient(180deg, #FFCC00, rgba(0, 77, 38, 0.25));
 }
 .history-timeline__item {
     position: relative;
-    display: grid;
-    grid-template-columns: 1.5rem 1fr;
-    gap: 1rem 1.25rem;
-    padding-bottom: 2rem;
+    padding: 0 0 2.75rem;
+}
+.history-timeline__item:not(:last-child)::after {
+    content: '';
+    display: block;
+    width: 3.5rem;
+    height: 2px;
+    margin-top: 2rem;
+    background: linear-gradient(90deg, #FFCC00, rgba(255, 204, 0, 0.15));
 }
 .history-timeline__item:last-child { padding-bottom: 0; }
-.history-timeline__marker {
-    width: 0.85rem;
-    height: 0.85rem;
-    justify-self: center;
-    margin-top: 0.35rem;
-    border-radius: 999px;
-    background: #FFCC00;
-    box-shadow: 0 0 0 4px rgba(255, 204, 0, 0.2);
-    z-index: 1;
-}
 .history-timeline__year {
     margin: 0;
     font-family: Montserrat, system-ui, sans-serif;
-    font-size: 0.75rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: clamp(2.25rem, 7vw, 3.75rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
     color: #004D26;
 }
 .history-timeline__title {
-    margin: 0.35rem 0 0;
+    margin: 1rem 0 0;
     font-family: Montserrat, system-ui, sans-serif;
-    font-size: 1.05rem;
+    font-size: clamp(1.05rem, 2.4vw, 1.25rem);
     font-weight: 800;
     letter-spacing: -0.02em;
     color: #00331A;
 }
 .history-timeline__copy {
-    margin: 0.5rem 0 0;
+    margin: 0.65rem 0 0;
+    max-width: 34rem;
     color: #5C5C5C;
     line-height: 1.7;
     font-size: 0.98rem;
@@ -1413,9 +1399,6 @@ html.drawer-open { overflow: hidden; }
     font-size: 0.95rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .history-timeline__marker { box-shadow: none; }
-}
 
 /* ---------- Hero: exactly one viewport below sticky header ---------- */
 .hero-banner {

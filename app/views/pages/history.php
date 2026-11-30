@@ -97,12 +97,9 @@ $funFacts = [
         <ol class="history-timeline mt-14 lg:mt-16">
             <?php foreach ($timeline as $i => [$year, $milestone, $copy]): ?>
                 <li class="history-timeline__item" data-animate="fade-up" data-delay="<?= $i * 70 ?>">
-                    <span class="history-timeline__marker" aria-hidden="true"></span>
-                    <div class="history-timeline__body">
-                        <p class="history-timeline__year"><?= e($year) ?></p>
-                        <h3 class="history-timeline__title"><?= e($milestone) ?></h3>
-                        <p class="history-timeline__copy"><?= e($copy) ?></p>
-                    </div>
+                    <p class="history-timeline__year"><?= e($year) ?></p>
+                    <h3 class="history-timeline__title"><?= e($milestone) ?></h3>
+                    <p class="history-timeline__copy"><?= e($copy) ?></p>
                 </li>
             <?php endforeach; ?>
         </ol>
