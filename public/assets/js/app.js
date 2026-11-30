@@ -314,8 +314,8 @@ $(function () {
 
         // Keyboard arrows when focus is inside the section
         $root.on('keydown', function (e) {
-            if (e.key === 'ArrowLeft') { show(index - 1); play(); }
-            if (e.key === 'ArrowRight') { show(index + 1); play(); }
+            if (e.key === 'ArrowLeft') { e.preventDefault(); show(index - 1); play(); }
+            if (e.key === 'ArrowRight') { e.preventDefault(); show(index + 1); play(); }
         });
 
         // Touch swipe on the stage
@@ -329,6 +329,11 @@ $(function () {
                 if (startX === null) return;
                 const dx = e.originalEvent.changedTouches[0].clientX - startX;
                 if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
+                startX = null;
+                play();
+            })
+            // A cancelled gesture (scroll takes over, OS interrupt) must still resume autoplay
+            .on('touchcancel', function () {
                 startX = null;
                 play();
             });
