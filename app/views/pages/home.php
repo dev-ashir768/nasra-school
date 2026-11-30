@@ -286,7 +286,10 @@ $campusPillars = [
                         <?= photo("home/{$img}.jpg", $alt, 'h-full w-full') ?>
                     </div>
                 <?php endforeach; ?>
-                <div class="ss-mosaic__logo" aria-hidden="true">
+                <div class="ss-mosaic__logo" aria-hidden="true" data-mosaic-crest>
+                    <svg class="ss-mosaic__ring" viewBox="0 0 100 100" focusable="false">
+                        <circle cx="50" cy="50" r="46" fill="none" pathLength="100" />
+                    </svg>
                     <img src="<?= asset('images/branding/logo.webp') ?>" alt="" width="96" height="96" loading="lazy" decoding="async">
                 </div>
             </div>

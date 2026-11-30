@@ -74,6 +74,24 @@ $(function () {
         $animated.addClass('is-visible');
     }
 
+    // ---------- Mosaic crest ring (one-shot) ----------
+    (function mosaicCrest() {
+        const crest = document.querySelector('[data-mosaic-crest]');
+        if (!crest) return;
+
+        if (reduceMotion || !('IntersectionObserver' in window)) {
+            crest.classList.add('is-drawn');
+            return;
+        }
+
+        const io = new IntersectionObserver(function (entries) {
+            if (!entries.some(function (e) { return e.isIntersecting; })) return;
+            io.disconnect();
+            crest.classList.add('is-drawn');
+        }, { threshold: 0.4 });
+        io.observe(crest);
+    })();
+
     // ---------- Number counters ----------
     function runCounter(el) {
         const target = Number(el.dataset.count);
