@@ -588,6 +588,224 @@ $(function () {
         });
     });
 
+    // ---------- Activities calendar ----------
+    (function activitiesCalendar() {
+        const dataEl = document.getElementById('cal-data');
+        const root = document.querySelector('[data-cal-root]');
+        if (!dataEl || !root) return;
+
+        let data;
+        try { data = JSON.parse(dataEl.textContent); } catch (err) { return; }
+
+        const events = Array.isArray(data.events) ? data.events.slice() : [];
+        const categories = {};
+        (data.categories || []).forEach(function (c) { categories[c.id] = c; });
+
+        const monthLabel = root.querySelector('[data-cal-month-label]');
+        const grid = root.querySelector('[data-cal-grid]');
+        const strip = root.querySelector('[data-cal-month-strip]');
+        const dayPanel = root.querySelector('[data-cal-day-panel]');
+        const dayDate = root.querySelector('[data-cal-day-date]');
+        const dayList = root.querySelector('[data-cal-day-list]');
+        const emptyEl = document.querySelector('[data-cal-empty]');
+
+        let activeCat = 'all';
+        let cursor = new Date(2026, 7, 1); // Aug 2026 academic start
+        let selectedKey = null;
+
+        function pad(n) { return String(n).padStart(2, '0'); }
+        function ymd(d) {
+            return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+        }
+        function parseYmd(s) {
+            const p = String(s).split('-');
+            return new Date(+p[0], +p[1] - 1, +p[2]);
+        }
+        function eventOnDay(ev, key) {
+            const start = ev.date;
+            const end = ev.endDate || ev.date;
+            return start <= key && key <= end;
+        }
+        function visibleEvents() {
+            if (activeCat === 'all') return events;
+            return events.filter(function (ev) { return ev.category === activeCat; });
+        }
+
+        function buildStrip() {
+            if (!strip) return;
+            strip.innerHTML = '';
+            const months = [];
+            const seen = {};
+            events.forEach(function (ev) {
+                const k = String(ev.date).slice(0, 7);
+                if (!seen[k]) { seen[k] = true; months.push(k); }
+            });
+            months.sort();
+            months.forEach(function (ym) {
+                const d = parseYmd(ym + '-01');
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = d.toLocaleString('en-GB', { month: 'short', year: '2-digit' });
+                btn.dataset.ym = ym;
+                btn.addEventListener('click', function () {
+                    cursor = new Date(d.getFullYear(), d.getMonth(), 1);
+                    selectedKey = null;
+                    render();
+                });
+                strip.appendChild(btn);
+            });
+        }
+
+        function renderGrid() {
+            if (!grid || !monthLabel) return;
+            const y = cursor.getFullYear();
+            const m = cursor.getMonth();
+            monthLabel.textContent = cursor.toLocaleString('en-GB', { month: 'long', year: 'numeric' });
+
+            if (strip) {
+                const ym = y + '-' + pad(m + 1);
+                strip.querySelectorAll('button').forEach(function (b) {
+                    b.classList.toggle('is-active', b.dataset.ym === ym);
+                });
+            }
+
+            const first = new Date(y, m, 1);
+            let startDow = first.getDay(); // 0 Sun
+            startDow = startDow === 0 ? 6 : startDow - 1; // Mon-first
+            const daysInMonth = new Date(y, m + 1, 0).getDate();
+            const prevDays = new Date(y, m, 0).getDate();
+            const vis = visibleEvents();
+
+            grid.innerHTML = '';
+            const totalCells = 42;
+            for (let i = 0; i < totalCells; i++) {
+                const cell = document.createElement('button');
+                cell.type = 'button';
+                cell.className = 'cal-cell';
+                let dayNum, cellDate, muted = false;
+
+                if (i < startDow) {
+                    dayNum = prevDays - startDow + i + 1;
+                    cellDate = new Date(y, m - 1, dayNum);
+                    muted = true;
+                } else if (i >= startDow + daysInMonth) {
+                    dayNum = i - startDow - daysInMonth + 1;
+                    cellDate = new Date(y, m + 1, dayNum);
+                    muted = true;
+                } else {
+                    dayNum = i - startDow + 1;
+                    cellDate = new Date(y, m, dayNum);
+                }
+
+                const key = ymd(cellDate);
+                cell.textContent = String(dayNum);
+                if (muted) cell.classList.add('is-muted');
+
+                const hits = vis.filter(function (ev) { return eventOnDay(ev, key); });
+                if (hits.length) {
+                    cell.classList.add('has-event');
+                    cell.setAttribute('aria-label', dayNum + ', ' + hits.length + ' activities');
+                    cell.addEventListener('click', function () {
+                        selectedKey = key;
+                        renderGrid();
+                        showDay(key, hits);
+                    });
+                } else {
+                    cell.disabled = muted;
+                }
+                if (selectedKey === key) cell.classList.add('is-selected');
+                grid.appendChild(cell);
+            }
+        }
+
+        function showDay(key, hits) {
+            if (!dayPanel || !dayDate || !dayList) return;
+            dayPanel.hidden = false;
+            const d = parseYmd(key);
+            dayDate.textContent = d.toLocaleString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+            dayList.innerHTML = '';
+            hits.forEach(function (ev) {
+                const li = document.createElement('li');
+                const cat = categories[ev.category];
+                if (cat) li.style.setProperty('--chip', cat.color);
+                li.innerHTML = '<strong></strong><span></span>';
+                li.querySelector('strong').textContent = ev.title;
+                li.querySelector('span').textContent = (cat ? cat.label + ' · ' : '') + (ev.campus || '');
+                dayList.appendChild(li);
+            });
+        }
+
+        function filterAgenda() {
+            const items = document.querySelectorAll('[data-cal-agenda] .cal-agenda__item');
+            let shown = 0;
+            items.forEach(function (item) {
+                const match = activeCat === 'all' || item.getAttribute('data-cal-cat') === activeCat;
+                item.classList.toggle('is-filtered-out', !match);
+                if (match) shown++;
+            });
+            document.querySelectorAll('[data-cal-agenda-month]').forEach(function (section) {
+                const any = section.querySelectorAll('.cal-agenda__item:not(.is-filtered-out)').length > 0;
+                section.classList.toggle('is-filtered-out', !any);
+            });
+            if (emptyEl) emptyEl.classList.toggle('hidden', shown > 0);
+        }
+
+        function render() {
+            renderGrid();
+            if (dayPanel) {
+                if (!selectedKey) {
+                    dayPanel.hidden = true;
+                } else {
+                    const hits = visibleEvents().filter(function (ev) { return eventOnDay(ev, selectedKey); });
+                    if (hits.length) showDay(selectedKey, hits);
+                    else dayPanel.hidden = true;
+                }
+            }
+            filterAgenda();
+        }
+
+        root.querySelector('[data-cal-prev]')?.addEventListener('click', function () {
+            cursor = new Date(cursor.getFullYear(), cursor.getMonth() - 1, 1);
+            selectedKey = null;
+            render();
+        });
+        root.querySelector('[data-cal-next]')?.addEventListener('click', function () {
+            cursor = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1);
+            selectedKey = null;
+            render();
+        });
+
+        document.querySelectorAll('[data-cal-cat]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                activeCat = btn.getAttribute('data-cal-cat') || 'all';
+                document.querySelectorAll('[data-cal-cat]').forEach(function (b) {
+                    const on = b === btn;
+                    b.classList.toggle('is-active', on);
+                    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+                });
+                selectedKey = null;
+                render();
+            });
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (!root.offsetParent) return;
+            if (e.key === 'ArrowLeft') {
+                cursor = new Date(cursor.getFullYear(), cursor.getMonth() - 1, 1);
+                selectedKey = null;
+                render();
+            }
+            if (e.key === 'ArrowRight') {
+                cursor = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1);
+                selectedKey = null;
+                render();
+            }
+        });
+
+        buildStrip();
+        render();
+    })();
+
     // ---------- Contact form via AJAX ----------
     $('#contact-form').on('submit', function (e) {
         e.preventDefault();

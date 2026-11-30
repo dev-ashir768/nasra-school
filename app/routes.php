@@ -7,10 +7,13 @@
 
 // Public pages: path => [view, title, meta description]. Also used to build sitemap.xml.
 $pages = [
-    '/'        => ['home', 'Home', null],
-    '/about'   => ['about', 'About Us', 'Since 1949, Nasra School has grown from two rooms into five purpose-built campuses serving over 11,000 students in Karachi.'],
-    '/about/history' => ['history', 'History', 'From two rooms in 1949 to five campuses across Karachi — the story of Nasra School, founder Nasra Wazir Ali (S.I.), and a legacy of affordable excellence.'],
-    '/contact' => ['contact', 'Contact Us', 'Contact Nasra School, Karachi: phone (92-21) 32361313-18, email info@nasraschool.edu.pk.'],
+    '/'                        => ['home', 'Home', null],
+    '/about'                   => ['about', 'About Us', 'Since 1949, Nasra School has grown from two rooms into five purpose-built campuses serving over 11,000 students in Karachi.'],
+    '/about/history'           => ['history', 'History', 'From two rooms in 1949 to five campuses across Karachi — the story of Nasra School, founder Nasra Wazir Ali (S.I.), and a legacy of affordable excellence.'],
+    '/about/board-of-trustees' => ['board-of-trustees', 'Board of Trustees', 'Meet the Board of Trustees of Nasra School — lifelong advocates of education guiding the school since 1949.'],
+    '/about/faculty'           => ['faculty', 'Faculty', 'Meet Nasra School’s teaching faculty — over 550 educators, continuous professional development, and campus academic leadership across Karachi.'],
+    '/campus-life/activities-calendar' => ['activities-calendar', 'Activities Calendar', 'Nasra School academic year activities calendar — sports, arts, assemblies, community days and holidays across campuses.'],
+    '/contact'                 => ['contact', 'Contact Us', 'Contact Nasra School, Karachi: phone (92-21) 32361313-18, email info@nasraschool.edu.pk.'],
 ];
 
 foreach ($pages as $path => [$view, $title, $description]) {

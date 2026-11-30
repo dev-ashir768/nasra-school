@@ -1,0 +1,41 @@
+{
+  "academicYear": "2026–2027",
+  "note": "Dates are provisional and may shift. Islamic observances are subject to moon sighting.",
+  "categories": [
+    { "id": "academic", "label": "Academic", "color": "#004D26" },
+    { "id": "sports", "label": "Sports", "color": "#0A6B3A" },
+    { "id": "arts", "label": "Creative Arts", "color": "#E6B800" },
+    { "id": "community", "label": "Community", "color": "#5C5C5C" },
+    { "id": "celebration", "label": "Celebration", "color": "#FFCC00" },
+    { "id": "holiday", "label": "Holiday", "color": "#00331A" }
+  ],
+  "events": [
+    { "id": "e01", "title": "Academic Year Begins", "date": "2026-08-03", "endDate": null, "category": "academic", "campus": "All campuses", "blurb": "Welcome assemblies and orientation for new and returning students." },
+    { "id": "e02", "title": "Parent Orientation — Pre-Primary", "date": "2026-08-08", "endDate": null, "category": "academic", "campus": "All campuses", "blurb": "Meet teachers and learn classroom routines for the year ahead." },
+    { "id": "e03", "title": "Independence Day Assembly", "date": "2026-08-14", "endDate": null, "category": "celebration", "campus": "All campuses", "blurb": "Flag hoisting, student performances, and patriotic presentations." },
+    { "id": "e04", "title": "Inter-House Football Trials", "date": "2026-08-22", "endDate": "2026-08-24", "category": "sports", "campus": "Saddar & Malir", "blurb": "House selection trials for the autumn football season." },
+    { "id": "e05", "title": "Defence Day Commemoration", "date": "2026-09-06", "endDate": null, "category": "celebration", "campus": "All campuses", "blurb": "Special assembly honouring the armed forces." },
+    { "id": "e06", "title": "Science Fair — Secondary", "date": "2026-09-18", "endDate": "2026-09-19", "category": "academic", "campus": "Saddar", "blurb": "Student projects, experiments, and guest judges." },
+    { "id": "e07", "title": "Art Exhibition Opening", "date": "2026-09-25", "endDate": null, "category": "arts", "campus": "Korangi", "blurb": "Visual arts showcase from Primary through Higher Secondary." },
+    { "id": "e08", "title": "Iqbal Day Reflections", "date": "2026-11-09", "endDate": null, "category": "academic", "campus": "All campuses", "blurb": "Poetry, speeches, and classroom discussions on Iqbal’s message." },
+    { "id": "e09", "title": "Mid-Term Assessments", "date": "2026-10-12", "endDate": "2026-10-23", "category": "academic", "campus": "All campuses", "blurb": "Scheduled assessments across grades — see campus notices for timetables." },
+    { "id": "e10", "title": "Community Service Week", "date": "2026-10-26", "endDate": "2026-10-30", "category": "community", "campus": "All campuses", "blurb": "Campus drives, neighbourhood outreach, and student-led service projects." },
+    { "id": "e11", "title": "Quaid-e-Azam Day", "date": "2026-12-25", "endDate": null, "category": "holiday", "campus": "School closed", "blurb": "Public holiday — school closed." },
+    { "id": "e12", "title": "Winter Concert", "date": "2026-12-18", "endDate": null, "category": "arts", "campus": "Super Highway", "blurb": "Music and drama evening for families." },
+    { "id": "e13", "title": "Winter Break Begins", "date": "2026-12-26", "endDate": null, "category": "holiday", "campus": "All campuses", "blurb": "Classes resume after the new year — confirm dates with your campus office." },
+    { "id": "e14", "title": "Classes Resume", "date": "2027-01-05", "endDate": null, "category": "academic", "campus": "All campuses", "blurb": "Second term begins." },
+    { "id": "e15", "title": "Table Tennis Tournament", "date": "2027-01-16", "endDate": "2027-01-18", "category": "sports", "campus": "Saddar", "blurb": "Wazir Ali Memorial Table Tennis — inter-school invitation." },
+    { "id": "e16", "title": "Open Day for Prospective Families", "date": "2027-01-24", "endDate": null, "category": "community", "campus": "All campuses", "blurb": "Campus tours, faculty meet-and-greet, and admissions desk." },
+    { "id": "e17", "title": "Kashmir Solidarity Day", "date": "2027-02-05", "endDate": null, "category": "celebration", "campus": "All campuses", "blurb": "Special morning assembly and student presentations." },
+    { "id": "e18", "title": "Literary Week", "date": "2027-02-09", "endDate": "2027-02-13", "category": "arts", "campus": "North Karachi", "blurb": "Debates, storytelling, and book displays." },
+    { "id": "e19", "title": "Pakistan Day Rehearsals", "date": "2027-03-16", "endDate": "2027-03-20", "category": "celebration", "campus": "All campuses", "blurb": "March-past and cultural programme preparations." },
+    { "id": "e20", "title": "Pakistan Day", "date": "2027-03-23", "endDate": null, "category": "holiday", "campus": "School closed", "blurb": "Public holiday — school closed." },
+    { "id": "e21", "title": "Annual Sports Day", "date": "2027-02-27", "endDate": null, "category": "sports", "campus": "Malir", "blurb": "Track events, house competition, and family picnic atmosphere." },
+    { "id": "e22", "title": "Ramadan Timings Begin", "date": "2027-02-18", "endDate": null, "category": "holiday", "campus": "All campuses", "blurb": "Adjusted school hours — details shared by each campus (dates provisional)." },
+    { "id": "e23", "title": "Eid-ul-Fitr Break", "date": "2027-03-10", "endDate": "2027-03-14", "category": "holiday", "campus": "School closed", "blurb": "Subject to moon sighting — watch campus notices." },
+    { "id": "e24", "title": "Earth Day Plantation Drive", "date": "2027-04-22", "endDate": null, "category": "community", "campus": "All campuses", "blurb": "Tree planting and sustainability workshops." },
+    { "id": "e25", "title": "Final Term Assessments", "date": "2027-05-10", "endDate": "2027-05-28", "category": "academic", "campus": "All campuses", "blurb": "Year-end assessments — detailed schedules issued by campuses." },
+    { "id": "e26", "title": "Graduation & Prize Day", "date": "2027-06-05", "endDate": null, "category": "celebration", "campus": "Saddar", "blurb": "Celebrate achievement across grades with awards and performances." },
+    { "id": "e27", "title": "Summer Break Begins", "date": "2027-06-12", "endDate": null, "category": "holiday", "campus": "All campuses", "blurb": "Have a restful summer — see you in the new academic year." }
+  ]
+}
