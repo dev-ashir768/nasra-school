@@ -15,7 +15,9 @@ $pages = [
     '/about/facilities'        => ['facilities', 'Facilities', 'Explore Nasra School facilities — modern classrooms, computer labs, digital library, robotics & STEM, sports grounds and student wellbeing across campuses.'],
     '/campus-life/activities-calendar' => ['activities-calendar', 'Activities Calendar', 'Nasra School academic year activities calendar — sports, arts, assemblies, community days and holidays across campuses.'],
     '/campus-life/sports'      => ['sports', 'Sports', 'Sports at Nasra School — cricket, table tennis and girls’ throwball tournaments, Play for Peace, and Hall of Fame alumni Wasim Bari and Arif Khan.'],
-    '/contact'                 => ['contact', 'Contact Us', 'Contact Nasra School, Karachi: phone (92-21) 32361313-18, email info@nasraschool.edu.pk.'],
+    '/careers'                 => ['careers', 'Careers', 'Join the Nasra School family — apply online for teaching and staff roles across our Karachi campuses.'],
+    '/contact'                 => ['contact', 'Contact Us', 'Contact Nasra School Head Office and five Karachi campuses — addresses, phones, Google Maps directions and visit requests.'],
+    '/contact-us'              => ['contact', 'Contact Us', 'Contact Nasra School Head Office and five Karachi campuses — addresses, phones, Google Maps directions and visit requests.'],
 ];
 foreach ($pages as $path => [$view, $title, $description]) {
     $router->get($path, fn() => view($view, ['title' => $title, 'description' => $description]));
@@ -47,11 +49,48 @@ $router->post('/contact', function () {
     $name    = trim($_POST['name'] ?? '');
     $email   = trim($_POST['email'] ?? '');
     $message = trim($_POST['message'] ?? '');
+    $phone   = trim($_POST['phone'] ?? '');
+    $campus  = trim($_POST['campus'] ?? '');
 
     if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || $message === '') {
         json_response(['ok' => false, 'message' => 'Please fill in all fields with a valid email.'], 422);
     }
 
-    // TODO: send email
+    // TODO: send email (include $phone / $campus when wiring mail)
+    unset($phone, $campus);
     json_response(['ok' => true, 'message' => 'Thank you! We will get back to you soon.']);
+});
+
+$router->post('/careers', function () {
+    if (!csrf_verify()) {
+        json_response(['ok' => false, 'message' => 'Invalid session, please reload the page.'], 419);
+    }
+
+    $fullName    = trim($_POST['full_name'] ?? '');
+    $email       = trim($_POST['email'] ?? '');
+    $phone       = trim($_POST['phone'] ?? '');
+    $position    = trim($_POST['position'] ?? '');
+    $campus      = trim($_POST['campus'] ?? '');
+    $proficiency = trim($_POST['proficiency'] ?? '');
+    $experience  = trim($_POST['experience'] ?? '');
+    $message     = trim($_POST['message'] ?? '');
+
+    if (
+        $fullName === '' ||
+        !filter_var($email, FILTER_VALIDATE_EMAIL) ||
+        $phone === '' ||
+        $position === '' ||
+        $campus === '' ||
+        $proficiency === '' ||
+        $experience === '' ||
+        $message === ''
+    ) {
+        json_response(['ok' => false, 'message' => 'Please complete all required fields with a valid email.'], 422);
+    }
+
+    // TODO: notify HR / persist application
+    json_response([
+        'ok'      => true,
+        'message' => 'Application received. Please email your completed employment form and CV to careers@nasraschool.edu.pk to finish Step 2.',
+    ]);
 });

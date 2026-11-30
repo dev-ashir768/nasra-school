@@ -806,21 +806,201 @@ $(function () {
         render();
     })();
 
-    // ---------- Contact form via AJAX ----------
-    $('#contact-form').on('submit', function (e) {
+    // ---------- Contact campus switcher + lazy map load ----------
+    $('[data-campus-switcher]').each(function () {
+        const $root = $(this);
+        const $tabs = $root.find('[data-campus-tab]');
+        const $panels = $root.find('[data-campus-panel]');
+
+        const activate = function (id) {
+            $tabs.each(function () {
+                const on = $(this).data('campus-tab') === id;
+                $(this).toggleClass('is-active', on).attr('aria-selected', on ? 'true' : 'false');
+            });
+            $panels.each(function () {
+                const on = $(this).data('campus-panel') === id;
+                $(this).toggleClass('is-active', on).prop('hidden', !on);
+                if (on) {
+                    const $iframe = $(this).find('iframe[data-map-src]');
+                    if ($iframe.length && !$iframe.attr('src')) {
+                        $iframe.attr('src', $iframe.data('map-src'));
+                    }
+                }
+            });
+        };
+
+        $tabs.on('click', function () {
+            activate(String($(this).data('campus-tab')));
+        });
+    });
+
+    // ---------- Custom notify toasts ----------
+    const toastIcons = {
+        success: 'fa-check',
+        error: 'fa-exclamation',
+        info: 'fa-info',
+    };
+
+    window.nasraNotify = function (opts) {
+        const options = typeof opts === 'string'
+            ? { message: opts, type: 'info' }
+            : (opts || {});
+        const type = options.type || 'info';
+        const title = options.title || (type === 'success' ? 'Success' : type === 'error' ? 'Error' : 'Notice');
+        const message = options.message || '';
+        const duration = options.duration == null ? 4500 : options.duration;
+        const $host = $('#nasra-toasts');
+        if (!$host.length) return;
+
+        const $toast = $(
+            '<div class="nasra-toast nasra-toast--' + type + '" role="status">' +
+                '<span class="nasra-toast__icon" aria-hidden="true"><i class="fa-solid ' + (toastIcons[type] || toastIcons.info) + '"></i></span>' +
+                '<div>' +
+                    '<p class="nasra-toast__title"></p>' +
+                    (message ? '<p class="nasra-toast__msg"></p>' : '') +
+                '</div>' +
+                '<button type="button" class="nasra-toast__close" aria-label="Dismiss"><i class="fa-solid fa-xmark"></i></button>' +
+            '</div>'
+        );
+        $toast.find('.nasra-toast__title').text(title);
+        if (message) $toast.find('.nasra-toast__msg').text(message);
+        $host.append($toast);
+        requestAnimationFrame(function () { $toast.addClass('is-in'); });
+
+        const dismiss = function () {
+            $toast.addClass('is-out').removeClass('is-in');
+            setTimeout(function () { $toast.remove(); }, 280);
+        };
+        $toast.find('.nasra-toast__close').on('click', dismiss);
+        if (duration > 0) setTimeout(dismiss, duration);
+        return $toast;
+    };
+
+    // ---------- Select2 (site-wide, Nasra theme) ----------
+    function initSelect2(scope) {
+        if (!$.fn.select2) return;
+        const $root = scope ? $(scope) : $(document);
+        $root.find('select.form-select, select.js-select2').each(function () {
+            const $el = $(this);
+            if ($el.hasClass('select2-hidden-accessible')) return;
+
+            // Append to body so options aren't clipped by overflow/transform ancestors
+            // (careers form uses data-animate + body has overflow-x-clip).
+            $el.select2({
+                width: '100%',
+                minimumResultsForSearch: 0,
+                placeholder: $el.data('placeholder') || undefined,
+                allowClear: !$el.prop('required'),
+                dropdownParent: $(document.body),
+                selectionCssClass: 'nasra-select2',
+                dropdownCssClass: 'nasra-select2-dropdown',
+            });
+
+            $el.on('select2:select select2:unselect select2:clear change', function () {
+                if ($el.parsley) {
+                    try { $el.parsley().validate(); } catch (err) { /* ignore */ }
+                }
+                // Mirror error class onto Select2 UI
+                const $container = $el.next('.select2-container');
+                $container.toggleClass('parsley-error', $el.hasClass('parsley-error'));
+                $container.toggleClass('parsley-success', $el.hasClass('parsley-success'));
+            });
+        });
+    }
+
+    initSelect2();
+
+    function resetFormSelect2($form) {
+        $form.find('select.form-select, select.js-select2').each(function () {
+            const $el = $(this);
+            if ($el.prop('required')) {
+                $el.val('').trigger('change');
+            } else {
+                $el.val(null).trigger('change');
+            }
+        });
+    }
+
+    // ---------- Parsley (all forms) ----------
+    if (window.Parsley) {
+        window.Parsley.addMessages('en', {
+            defaultMessage: 'This value seems invalid.',
+            required: 'This field is required.',
+            type: {
+                email: 'Enter a valid email address.',
+                url: 'Enter a valid URL.',
+                number: 'Enter a valid number.',
+            },
+            minlength: 'This value is too short.',
+            pattern: 'This value seems invalid.',
+        });
+        window.Parsley.setLocale('en');
+
+        window.Parsley.options.classHandler = function (field) {
+            const $el = field.$element;
+            if ($el.is('select')) {
+                return $el.next('.select2-container').length ? $el.next('.select2-container') : $el;
+            }
+            return $el;
+        };
+
+        window.Parsley.options.errorsContainer = function (field) {
+            const $el = field.$element;
+            const explicit = $el.attr('data-parsley-errors-container');
+            if (explicit) return $(explicit);
+            const $wrap = $el.closest('.form-field');
+            if ($wrap.length) {
+                let $host = $wrap.children('.parsley-errors-list-host');
+                if (!$host.length) {
+                    $host = $('<div class="parsley-errors-list-host"></div>').appendTo($wrap);
+                }
+                return $host;
+            }
+            return $el.parent();
+        };
+
+        $('form[data-parsley-validate], form.js-ajax-form').each(function () {
+            $(this).parsley({
+                triggerAfterFailure: 'input change blur',
+                focus: 'first',
+            });
+        });
+    }
+
+    // ---------- AJAX forms (Parsley-gated) ----------
+    $(document).on('submit', 'form.js-ajax-form', function (e) {
         e.preventDefault();
         const $form = $(this);
-        const $status = $('#form-status');
-        const $btn = $form.find('[type="submit"]').prop('disabled', true);
+        const parsley = $form.parsley ? $form.parsley() : null;
+        if (parsley && !parsley.isValid()) {
+            parsley.validate();
+            window.nasraNotify({
+                type: 'error',
+                title: 'Check the form',
+                message: 'Please fix the highlighted fields and try again.',
+            });
+            return;
+        }
 
+        const $btn = $form.find('[type="submit"]').prop('disabled', true);
         $.post($form.attr('action'), $form.serialize())
             .done(function (res) {
-                $status.removeClass('hidden text-red-600').addClass('text-green-600').text(res.message);
+                window.nasraNotify({
+                    type: 'success',
+                    title: 'Sent',
+                    message: res.message || 'Thank you! We will get back to you soon.',
+                });
                 $form[0].reset();
+                resetFormSelect2($form);
+                if (parsley) parsley.reset();
             })
             .fail(function (xhr) {
-                const msg = xhr.responseJSON?.message || 'Something went wrong. Please try again.';
-                $status.removeClass('hidden text-green-600').addClass('text-red-600').text(msg);
+                const msg = (xhr.responseJSON && xhr.responseJSON.message) || 'Something went wrong. Please try again.';
+                window.nasraNotify({
+                    type: 'error',
+                    title: 'Could not send',
+                    message: msg,
+                });
             })
             .always(function () {
                 $btn.prop('disabled', false);

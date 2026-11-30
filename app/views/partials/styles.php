@@ -57,10 +57,31 @@
         }
 
         .form-label {
-            @apply mb-1 block text-sm font-medium text-ink;
+            @apply mb-1.5 block text-sm font-semibold text-ink;
         }
-        .form-input {
-            @apply w-full rounded-lg border border-muted/30 px-4 py-2 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20;
+        /* Shared control chrome — inputs, textareas, native selects, Select2 */
+        .form-input,
+        .form-select {
+            @apply w-full rounded-xl border border-muted/25 bg-white px-4 py-[0.8125rem] text-[15px] leading-normal text-ink shadow-sm transition placeholder:text-muted/55 hover:border-primary/35 focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/20;
+            min-height: 3.05rem;
+        }
+        .form-select {
+            @apply appearance-none pr-11;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23004D26'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+            background-position: right 0.9rem center;
+            background-repeat: no-repeat;
+            background-size: 1rem;
+        }
+        select.form-select.select2-hidden-accessible {
+            background-image: none !important;
+        }
+        textarea.form-input {
+            @apply min-h-[8rem] resize-y leading-relaxed;
+            min-height: 8rem;
+        }
+        .form-input:disabled,
+        .form-select:disabled {
+            @apply cursor-not-allowed bg-surface-soft opacity-70;
         }
 
         .brush-word {

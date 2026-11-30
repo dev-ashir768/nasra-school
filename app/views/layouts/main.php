@@ -85,7 +85,8 @@ $schema = [
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     </noscript>
 
-    <!-- Site CSS (scrollbar, animations, etc.) -->
+    <!-- Select2 base, then site CSS (overrides keep Nasra theme) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css">
     <link rel="stylesheet" href="<?= asset('css/app.css') ?>">
 
     <!-- Tailwind CSS (CDN) -->
@@ -115,10 +116,15 @@ $schema = [
         <img src="<?= asset('images/gif/whatsapp.gif') ?>" alt="" width="64" height="64" loading="lazy" decoding="async" fetchpriority="low">
     </a>
 
+    <!-- Toast host -->
+    <div id="nasra-toasts" class="nasra-toasts" aria-live="polite" aria-relevant="additions"></div>
+
     <!-- Scripts (deferred so they never block rendering) -->
     <script defer src="https://code.jquery.com/jquery-3.7.1.min.js"
             integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
             crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/parsleyjs@2.9.2/dist/parsley.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
     <script defer src="<?= asset('js/app.js') ?>"></script>
 </body>

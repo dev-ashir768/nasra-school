@@ -21,6 +21,7 @@
                 <li><a href="<?= base_url('about') ?>">About Us</a></li>
                 <li><a href="<?= base_url('academics') ?>">Academics</a></li>
                 <li><a href="<?= base_url('admissions') ?>">Admissions</a></li>
+                <li><a href="<?= base_url('careers') ?>">Careers</a></li>
                 <li><a href="<?= base_url('contact') ?>">Contact Us</a></li>
             </ul>
         </div>
