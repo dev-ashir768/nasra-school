@@ -409,13 +409,58 @@ $(function () {
             return false;
         }
 
+        function markLoaded(item) {
+            if (item.classList.contains('is-loaded')) return;
+            item.classList.add('is-loaded');
+            const skeleton = item.querySelector('.instagram-embeds__skeleton');
+            if (!skeleton) return;
+            window.setTimeout(function () {
+                if (skeleton.parentNode) skeleton.remove();
+            }, 400);
+        }
+
+        function watchEmbed(item) {
+            if (item.classList.contains('is-loaded')) return;
+
+            const reveal = function () { markLoaded(item); };
+            const fallback = window.setTimeout(reveal, 8000);
+
+            function onIframe(iframe) {
+                let settled = false;
+                const done = function () {
+                    if (settled) return;
+                    settled = true;
+                    window.clearTimeout(fallback);
+                    reveal();
+                };
+                iframe.addEventListener('load', done, { once: true });
+                // Give the embed a beat to paint after the iframe appears
+                window.setTimeout(done, 2500);
+            }
+
+            const existing = item.querySelector('iframe');
+            if (existing) {
+                onIframe(existing);
+                return;
+            }
+
+            const mo = new MutationObserver(function () {
+                const iframe = item.querySelector('iframe');
+                if (!iframe) return;
+                mo.disconnect();
+                onIframe(iframe);
+            });
+            mo.observe(item, { childList: true, subtree: true });
+        }
+
         function injectAndLoad() {
             section.querySelectorAll('[data-ig-permalink]').forEach(function (item) {
-                if (item.querySelector('.instagram-media')) return;
+                if (item.querySelector('.instagram-media')) {
+                    watchEmbed(item);
+                    return;
+                }
                 const permalink = item.getAttribute('data-ig-permalink');
                 if (!permalink) return;
-                const skeleton = item.querySelector('.instagram-embeds__skeleton');
-                if (skeleton) skeleton.remove();
                 const bq = document.createElement('blockquote');
                 bq.className = 'instagram-media';
                 bq.setAttribute('data-instgrm-permalink', permalink);
@@ -427,6 +472,7 @@ $(function () {
                 a.textContent = 'View this post on Instagram';
                 bq.appendChild(a);
                 item.appendChild(bq);
+                watchEmbed(item);
             });
 
             if (processEmbeds()) return;

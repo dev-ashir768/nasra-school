@@ -9,8 +9,7 @@ $isHome      = Router::currentPath() === '/';
 $schema = [
     '@context'      => 'https://schema.org',
     '@type'         => 'School',
-    'name'          => 'Education Trust Nasra School',
-    'alternateName' => ['Nasra School', 'ETNS'],
+    'name'          => 'Nasra School',
     'url'           => base_url(),
     'logo'          => base_url('assets/images/branding/logo-512.png'),
     'image'         => $ogImage,

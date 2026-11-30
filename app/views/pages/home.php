@@ -20,7 +20,7 @@ $differences = [
 // Real alumni testimonials from nasraschool.edu.pk/alumni
 $testimonials = [
     ['Falak Naz', 'PhD Student, Mass Communications, Karachi University', 'My teachers were my mentors they taught me how to be an ambassador of peace, light, and knowledge. They worked on me so I could become a symbol of change, a symbol of enlightenment.'],
-    ['Mohammad Sameer Kayani', 'Senior Actuarial Consultant · National Position Holder, SSC & HSSC', 'ETNS provided me with a solid foundation which helped me in every phase of my life later on. The hard work that my teachers put into my development was unparalleled.'],
+    ['Mohammad Sameer Kayani', 'Senior Actuarial Consultant · National Position Holder, SSC & HSSC', 'Nasra School provided me with a solid foundation which helped me in every phase of my life later on. The hard work that my teachers put into my development was unparalleled.'],
     ['Urooba Adil', 'Fashion Design Student, Asian Institute of Fashion Design', 'Nasra School gave me the confidence and trust that I have in myself today. Our amazing teachers loved their students like their own children, moulding them into better people.'],
     ['M. Hozefa Haider', 'Computer Science Student, Habib University', 'One of the best things that Nasra School instilled in me is selflessness and the realization that respecting others begets respect in turn. I feel immensely proud to represent this institution.'],
     ['Alina Rizwan', 'Journalism Student, SZABIST University', 'A school is expected to provide mere education, but I applaud my alma mater, Nasra School, for aiding me along a journey of becoming a better human being — an education which only ends with life.'],
@@ -126,7 +126,7 @@ $legacyPillars = [
                             A Legacy of Pride
                         </h2>
                         <p class="mt-5 max-w-md text-[0.98rem] leading-[1.75] text-muted">
-                            For over 75 years, Education Trust Nasra School has been a beacon of knowledge, character and excellence. Our commitment is to provide quality English-medium education that inspires, empowers and prepares students for a successful future at a cost families can afford.
+                            For over 75 years, Nasra School has been a beacon of knowledge, character and excellence. Our commitment is to provide quality English-medium education that inspires, empowers and prepares students for a successful future at a cost families can afford.
                         </p>
                         <a href="<?= base_url('about/history') ?>" class="btn btn-primary mt-8 !rounded-md">
                             Learn More <i class="fa-solid fa-arrow-right"></i>
@@ -164,7 +164,7 @@ $legacyPillars = [
         <div class="mx-auto max-w-2xl text-center" data-animate="fade-up">
             <p class="eyebrow justify-center">The Nasra School System</p>
             <h2 id="difference-title" class="section-title mt-4">The Nasra Difference</h2>
-            <p class="lead mt-4">What sets Education Trust Nasra School apart — values lived every day across our campuses.</p>
+            <p class="lead mt-4">What sets Nasra School apart — values lived every day across our campuses.</p>
         </div>
 
         <ol class="difference-timeline mt-14 lg:mt-16" data-animate="fade-up">
@@ -479,7 +479,7 @@ $videoPoster = $videoCfg['poster'] ?? 'home/hero-banner.jpg';
 $youtubeId   = $videoCfg['youtube_id'] ?? '';
 $hasLocalVideo = is_file(PUBLIC_PATH . '/assets/' . ltrim($videoLocal, '/'));
 ?>
-<section class="video-section relative overflow-hidden pb-20 lg:pb-28" aria-labelledby="video-title">
+<section class="video-section relative overflow-hidden py-20 lg:py-28" aria-labelledby="video-title">
     <div class="container relative">
         <div class="mx-auto max-w-2xl text-center" data-animate="fade-up">
             <p class="eyebrow justify-center">Experience Nasra</p>
@@ -529,7 +529,7 @@ $igProfile = config('social.instagram') ?: ('https://www.instagram.com/' . $igHa
                 Instagram
             </p>
             <h2 id="instagram-title" class="section-title mt-4">@<?= e($igHandle) ?></h2>
-            <p class="lead mt-3">Moments from our campuses, classrooms and community follow Nasra for daily life at ETNS.</p>
+            <p class="lead mt-3">Moments from our campuses, classrooms and community — daily life at Nasra School.</p>
             <a href="<?= e($igProfile) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary mt-6">
                 <i class="fa-brands fa-instagram" aria-hidden="true"></i>
                 Follow on Instagram
@@ -545,7 +545,17 @@ $igProfile = config('social.instagram') ?: ('https://www.instagram.com/' . $igHa
                 $permalink = rtrim($permalink, '/') . '/';
                 ?>
                 <div class="instagram-embeds__item" data-ig-permalink="<?= e($permalink) ?>">
-                    <div class="instagram-embeds__skeleton" aria-hidden="true"></div>
+                    <div class="instagram-embeds__skeleton" aria-hidden="true">
+                        <div class="ig-skel__header">
+                            <span class="ig-skel__avatar"></span>
+                            <span class="ig-skel__meta">
+                                <span class="ig-skel__line ig-skel__line--name"></span>
+                                <span class="ig-skel__line ig-skel__line--sub"></span>
+                            </span>
+                            <span class="ig-skel__btn"></span>
+                        </div>
+                        <div class="ig-skel__media"></div>
+                    </div>
                     <a class="sr-only" href="<?= e($permalink) ?>" target="_blank" rel="noopener noreferrer">View on Instagram</a>
                 </div>
             <?php endforeach; ?>
@@ -608,11 +618,11 @@ $igProfile = config('social.instagram') ?: ('https://www.instagram.com/' . $igHa
 
         <div class="founder-section__copy order-2 grid items-center gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[1fr_auto] lg:gap-12 lg:py-20 lg:pl-14 lg:pr-10 xl:pr-16">
             <div data-animate="fade-up">
-                <p class="eyebrow">Late Founder of ETNS</p>
+                <p class="eyebrow">Late Founder of Nasra School</p>
                 <h2 id="legacy-title" class="section-title mt-4 font-display">Nasra Wazir Ali (S.I.)</h2>
                 <p class="mt-2 text-sm font-medium text-muted">Pioneer educationalist · Humanitarian · Sitara-e-Imtiaz · 1922–2015</p>
                 <p class="lead mt-6 max-w-xl">
-                    In February 1949, from the living room of a bungalow on Bunder Road, Nasra Wazir Ali began teaching neighbourhood children alongside her own daughter. That humble beginning became Education Trust Nasra School registered the following year as a not-for-profit to serve children of lower-income households.
+                    In February 1949, from the living room of a bungalow on Bunder Road, Nasra Wazir Ali began teaching neighbourhood children alongside her own daughter. That humble beginning became Nasra School, registered the following year as a not-for-profit to serve children of lower-income households.
                 </p>
                 <a href="<?= base_url('about/history') ?>" class="btn btn-primary mt-8">Full History <i class="fa-solid fa-arrow-right"></i></a>
             </div>

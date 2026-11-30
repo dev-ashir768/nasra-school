@@ -896,6 +896,7 @@ html.drawer-open { overflow: hidden; }
     gap: 1.25rem 1.5rem;
 }
 .instagram-embeds__item {
+    position: relative;
     flex: 1 1 100%;
     width: 100%;
     max-width: 340px;
@@ -923,10 +924,77 @@ html.drawer-open { overflow: hidden; }
     border-radius: 1rem !important;
     box-shadow: none !important;
 }
+.instagram-embeds__item:not(.is-loaded) .instagram-media {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    opacity: 0;
+    pointer-events: none;
+}
 .instagram-embeds__skeleton {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
     width: 100%;
-    aspect-ratio: 4 / 5;
+    overflow: hidden;
     border-radius: 1rem;
+    background: #fff;
+    border: 1px solid #dbdbdb;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    transition: opacity .35s ease;
+}
+.instagram-embeds__item.is-loaded .instagram-embeds__skeleton {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+.ig-skel__header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+}
+.ig-skel__avatar {
+    flex: 0 0 auto;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 9999px;
+    background: linear-gradient(110deg, #e8ebe8 25%, #f4f5f3 40%, #e8ebe8 55%);
+    background-size: 200% 100%;
+    animation: igShimmer 1.2s linear infinite;
+}
+.ig-skel__meta {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+}
+.ig-skel__line {
+    display: block;
+    height: 0.65rem;
+    border-radius: 9999px;
+    background: linear-gradient(110deg, #e8ebe8 25%, #f4f5f3 40%, #e8ebe8 55%);
+    background-size: 200% 100%;
+    animation: igShimmer 1.2s linear infinite;
+}
+.ig-skel__line--name { width: 42%; }
+.ig-skel__line--sub { width: 28%; }
+.ig-skel__btn {
+    flex: 0 0 auto;
+    width: 5.5rem;
+    height: 1.75rem;
+    border-radius: 0.35rem;
+    background: linear-gradient(110deg, #d6e4f7 25%, #eaf2fb 40%, #d6e4f7 55%);
+    background-size: 200% 100%;
+    animation: igShimmer 1.2s linear infinite;
+}
+.ig-skel__media {
+    width: 100%;
+    aspect-ratio: 1 / 1;
     background: linear-gradient(110deg, #eef1ee 25%, #f7f8f5 40%, #eef1ee 55%);
     background-size: 200% 100%;
     animation: igShimmer 1.2s linear infinite;

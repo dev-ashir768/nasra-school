@@ -10,7 +10,7 @@
                 <img src="<?= asset('images/branding/logo.webp') ?>" alt="Nasra School" width="80" height="80" loading="lazy" class="h-20 w-20">
             </a>
             <p class="mt-4 text-sm leading-relaxed">
-                Education Trust Nasra School (ETNS) is a not-for-profit organization established in 1949 under the Trust Act of 1882.
+                Nasra School is a not-for-profit organization established in 1949 under the Trust Act of 1882.
             </p>
             <p class="mt-5 font-script text-2xl text-accent">Rooted in Values, Ready for the Future</p>
         </div>
@@ -49,7 +49,7 @@
 
     <div class="border-t border-white/10">
         <div class="container py-5 text-center text-xs sm:text-left">
-            <span>&copy; <?= date('Y') ?> Education Trust Nasra School. All rights reserved.</span>
+            <span>&copy; <?= date('Y') ?> Nasra School. All rights reserved.</span>
         </div>
     </div>
 </footer>

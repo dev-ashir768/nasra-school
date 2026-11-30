@@ -1,7 +1,7 @@
 <section class="border-b border-muted/10 bg-surface-soft">
     <div class="container py-14 lg:py-16">
         <p class="eyebrow">About Us</p>
-        <h1 class="section-title mt-4">Education Trust Nasra School</h1>
+        <h1 class="section-title mt-4">Nasra School</h1>
         <p class="lead mt-4 max-w-3xl">
             Established in 1949 by the visionary Nasra Wazir Ali (S.I.), Nasra School believes in education as a fundamental right and necessity — relentlessly working to bridge the education gap for seven decades.
         </p>
@@ -13,7 +13,7 @@
         <div>
             <h2 class="title-sm">Our Story</h2>
             <p class="body-text mt-4">
-                Established in 1949 and registered in 1950 under the Trust Act of 1882, Education Trust Nasra School (ETNS) started from a mere two rooms in Nasra Wazir Ali’s own home. Born in the post-partition era out of the sheer necessity to accommodate the lack of educational facilities in the neighbourhood, ETNS has grown to five large purpose-built campuses.
+                Established in 1949 and registered in 1950 under the Trust Act of 1882, Nasra School started from a mere two rooms in Nasra Wazir Ali’s own home. Born in the post-partition era out of the sheer necessity to accommodate the lack of educational facilities in the neighbourhood, Nasra School has grown to five large purpose-built campuses.
             </p>
             <p class="body-text mt-4">
                 Each campus carries out our late founder’s humanitarian mission: to provide low-cost, high-quality education to the children of underserved communities, in an effort to bridge the education and gender gaps prevalent in Pakistan.

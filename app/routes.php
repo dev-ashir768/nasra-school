@@ -8,8 +8,8 @@
 // Public pages: path => [view, title, meta description]. Also used to build sitemap.xml.
 $pages = [
     '/'        => ['home', 'Home', null],
-    '/about'   => ['about', 'About Us', 'Since 1949, Education Trust Nasra School has grown from two rooms into five purpose-built campuses serving over 11,000 students in Karachi.'],
-    '/contact' => ['contact', 'Contact Us', 'Contact Education Trust Nasra School, Karachi: phone (92-21) 32361313-18, email info@nasraschool.edu.pk.'],
+    '/about'   => ['about', 'About Us', 'Since 1949, Nasra School has grown from two rooms into five purpose-built campuses serving over 11,000 students in Karachi.'],
+    '/contact' => ['contact', 'Contact Us', 'Contact Nasra School, Karachi: phone (92-21) 32361313-18, email info@nasraschool.edu.pk.'],
 ];
 
 foreach ($pages as $path => [$view, $title, $description]) {
