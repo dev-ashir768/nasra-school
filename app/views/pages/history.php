@@ -160,11 +160,11 @@ $funFacts = [
     <div class="container flex flex-col items-start gap-6 py-14 md:flex-row md:items-center md:justify-between" data-animate="fade-up">
         <div>
             <h2 class="section-title !text-white">Continue the story</h2>
-            <p class="mt-3 max-w-lg text-white/75">Explore our guiding principles, or return to About Us for mission, vision and values.</p>
+            <p class="mt-3 max-w-lg text-white/75">Return to About Us for our mission, vision and values — or get in touch to learn more about the school.</p>
         </div>
         <div class="flex flex-wrap gap-3">
             <a href="<?= base_url('about') ?>" class="btn btn-outline !border-white/40 !text-white hover:!bg-white hover:!text-primary">About Us</a>
-            <a href="<?= base_url('about/guiding-principles') ?>" class="btn btn-accent">Guiding Principles <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="<?= base_url('contact') ?>" class="btn btn-accent">Contact Us <i class="fa-solid fa-arrow-right"></i></a>
         </div>
     </div>
 </section>

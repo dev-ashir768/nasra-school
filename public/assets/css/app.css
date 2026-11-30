@@ -1286,14 +1286,11 @@ html.drawer-open { overflow: hidden; }
 .history-timeline::before {
     content: '';
     position: absolute;
-    left: 0.55rem;
+    left: calc(0.75rem - 1px);   /* centred under the 1.5rem marker column */
     top: 0.35rem;
     bottom: 0.35rem;
     width: 2px;
     background: linear-gradient(180deg, #FFCC00, rgba(0, 77, 38, 0.25));
-}
-@media (min-width: 768px) {
-    .history-timeline::before { left: 0.7rem; }
 }
 .history-timeline__item {
     position: relative;
@@ -1306,6 +1303,7 @@ html.drawer-open { overflow: hidden; }
 .history-timeline__marker {
     width: 0.85rem;
     height: 0.85rem;
+    justify-self: center;
     margin-top: 0.35rem;
     border-radius: 999px;
     background: #FFCC00;
