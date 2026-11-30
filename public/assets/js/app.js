@@ -278,29 +278,53 @@ $(function () {
         const $root = $(this);
         const $slides = $root.find('.alumni-spotlight__slide');
         const $thumbs = $root.find('.alumni-spotlight__thumb');
+        const $rail = $root.find('[data-alumni-rail]');
+        const $progress = $root.find('[data-alumni-progress]');
         const count = $slides.length;
         if (count < 2) return;
 
         let index = 0;
         let timer = null;
+        const INTERVAL = 5000;
+
+        function setProgress(running) {
+            if (!$progress.length) return;
+            $progress.css('transition', 'none');
+            $progress.css('width', '0%');
+            if (!running || reduceMotion) return;
+            // Force reflow so the width transition restarts
+            void $progress[0].offsetWidth;
+            $progress.css('transition', 'width ' + INTERVAL + 'ms linear');
+            $progress.css('width', '100%');
+        }
 
         function show(next) {
             index = ((next % count) + count) % count;
             $slides.removeClass('is-active').attr('aria-hidden', 'true');
             $slides.eq(index).addClass('is-active').removeAttr('aria-hidden');
-            // Thumb buttons are toggle buttons, so they use aria-pressed (not aria-selected)
             $thumbs.removeClass('is-active').attr('aria-pressed', 'false');
-            $thumbs.eq(index).addClass('is-active').attr('aria-pressed', 'true');
+            const $active = $thumbs.eq(index).addClass('is-active').attr('aria-pressed', 'true');
+            if ($rail.length && $active.length && $active[0].scrollIntoView) {
+                $active[0].scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+            }
         }
 
         function play() {
             stop();
-            if (reduceMotion) return;
-            timer = setInterval(function () { show(index + 1); }, 5000);
+            if (reduceMotion) {
+                setProgress(false);
+                return;
+            }
+            setProgress(true);
+            timer = setInterval(function () {
+                show(index + 1);
+                setProgress(true);
+            }, INTERVAL);
         }
         function stop() {
             if (timer) clearInterval(timer);
             timer = null;
+            setProgress(false);
         }
 
         $root.find('.alumni-spotlight__prev').on('click', function () { show(index - 1); play(); });
@@ -309,16 +333,13 @@ $(function () {
             $(this).on('click', function () { show(n); play(); });
         });
 
-        // Pause while the visitor is hovering or has focus inside the spotlight
         $root.on('mouseenter focusin', stop).on('mouseleave focusout', play);
 
-        // Keyboard arrows when focus is inside the section
         $root.on('keydown', function (e) {
             if (e.key === 'ArrowLeft') { e.preventDefault(); show(index - 1); play(); }
             if (e.key === 'ArrowRight') { e.preventDefault(); show(index + 1); play(); }
         });
 
-        // Touch swipe on the stage
         let startX = null;
         $root.find('.alumni-spotlight__stage')
             .on('touchstart', function (e) {
@@ -332,7 +353,6 @@ $(function () {
                 startX = null;
                 play();
             })
-            // A cancelled gesture (scroll takes over, OS interrupt) must still resume autoplay
             .on('touchcancel', function () {
                 startX = null;
                 play();
