@@ -36,24 +36,19 @@ $funFacts = [
 ?>
 
 <!-- Hero -->
-<section class="page-stage page-stage--history">
-    <div class="page-stage__glow" aria-hidden="true"></div>
-    <p class="page-stage__watermark" aria-hidden="true">1949</p>
-    <div class="container relative py-16 sm:py-20 lg:py-28" data-animate="fade-up">
-        <p class="eyebrow !text-accent">
-            <span class="inline-block h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
-            About · History
-        </p>
-        <h1 class="page-stage__title mt-5">Our History</h1>
-        <p class="page-stage__lead mt-5 max-w-xl">
+<section class="about-hero about-hero--dark">
+    <div class="about-hero__mesh" aria-hidden="true"></div>
+    <div class="container about-hero__inner">
+        <p class="about-hero__kicker" data-animate="fade-up">About · History</p>
+        <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Our History</h1>
+        <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
             From two rooms in a Karachi bungalow to five purpose-built campuses courage, compassion, and education as a right.
         </p>
-        <nav class="page-stage__jump mt-10" aria-label="On this page">
-            <a href="#origin">Origins</a>
-            <a href="#founder-history-title">Founder</a>
-            <a href="#timeline-title">Timeline</a>
-            <a href="#legacy-figures-title">Legacy</a>
-        </nav>
+        <div class="about-hero__meta" data-animate="fade-up" data-delay="220">
+            <span>Est. 1949</span>
+            <span>Five campuses</span>
+            <span>Sitara-e-Imtiaz</span>
+        </div>
     </div>
 </section>
 
@@ -87,7 +82,7 @@ $funFacts = [
             <p class="eyebrow">Late founder</p>
             <h2 id="founder-history-title" class="section-title mt-4">Nasra Wazir Ali (S.I.)</h2>
             <p class="mt-2 text-sm font-medium text-muted">Pioneer educationalist · Humanitarian · Sitara-e-Imtiaz · 1922–2015</p>
-            <p class="mt-3 font-script text-2xl text-primary/70 md:text-3xl">A child’s thinking, a nation’s hope</p>
+            <p class="mt-3 font-script text-2xl text-primary/70">A child’s thinking, a nation’s hope</p>
             <div class="mt-6 space-y-4 body-text max-w-xl">
                 <p>
                     Born on 28 May 1922, Nasra was the youngest daughter of Malik Maula Buksh of Goorali, Gujrat. She attended the village school her father built often the only girl among thirty then Lady McLagan High School in Lahore as a boarder, and graduated with Honours in English Literature from Lahore College for Women.
@@ -179,13 +174,13 @@ $funFacts = [
 </section>
 
 <!-- CTA -->
-<section class="history-cta relative bg-ink text-white">
-    <div class="container flex flex-col items-start gap-6 py-14 md:flex-row md:items-center md:justify-between" data-animate="fade-up">
+<section class="about-cta">
+    <div class="container about-cta__inner" data-animate="fade-up">
         <div>
             <h2 class="section-title !text-white">Continue the story</h2>
             <p class="mt-3 max-w-lg text-white/75">Return to About Us for our mission, vision and values or get in touch to learn more about the school.</p>
         </div>
-        <div class="flex flex-wrap gap-3">
+        <div class="about-cta__actions">
             <a href="<?= base_url('about') ?>" class="btn btn-outline !border-white/40 !text-white hover:!bg-white hover:!text-primary">About Us</a>
             <a href="<?= base_url('contact') ?>" class="btn btn-accent">Contact Us <i class="fa-solid fa-arrow-right"></i></a>
         </div>
