@@ -64,14 +64,28 @@
         }
 
         .brush-word {
-            @apply relative isolate inline-block px-2 text-ink;
+            @apply relative isolate inline-block px-2.5 font-black uppercase tracking-tight text-ink;
         }
         .brush-word::before {
             content: '';
-            @apply absolute inset-x-0 bottom-[0.15em] -z-10 h-[0.55em] -skew-x-3 rounded-sm bg-accent;
+            position: absolute;
+            z-index: -1;
+            left: -0.12em;
+            right: -0.12em;
+            bottom: 0.06em;
+            height: 0.82em;
+            background: #FFCC00;
+            transform: skewX(-8deg) rotate(-1deg);
+            border-radius: 0.12em 0.35em 0.18em 0.28em;
+            box-shadow: 0 2px 0 rgba(0, 51, 26, .18);
         }
         .brush-word-light {
-            @apply text-white;
+            color: #fff;
+            -webkit-text-stroke: 0.045em #00331A;
+            paint-order: stroke fill;
+            text-shadow:
+                0 2px 0 #00331A,
+                0 3px 10px rgba(0, 0, 0, .35);
         }
     }
 </style>
