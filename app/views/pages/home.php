@@ -286,7 +286,10 @@ $campusPillars = [
                         <?= photo("home/{$img}.jpg", $alt, 'h-full w-full') ?>
                     </div>
                 <?php endforeach; ?>
-                <div class="ss-mosaic__logo" aria-hidden="true">
+                <div class="ss-mosaic__logo" aria-hidden="true" data-mosaic-crest>
+                    <svg class="ss-mosaic__ring" viewBox="0 0 100 100" focusable="false">
+                        <circle cx="50" cy="50" r="46" fill="none" pathLength="100" />
+                    </svg>
                     <img src="<?= asset('images/branding/logo.webp') ?>" alt="" width="96" height="96" loading="lazy" decoding="async">
                 </div>
             </div>
@@ -313,6 +316,157 @@ $campusPillars = [
             </ul>
 
             <a href="<?= base_url('campus-life') ?>" class="btn btn-primary mt-10">Explore Campus Life <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- ============ NOTABLE NASRARIANS ============ -->
+<?php
+$notableAlumni = [
+    [
+        'slug'  => 'humayun-saeed',
+        'name'  => 'Humayun Saeed',
+        'role'  => 'Actor, producer & co-founder — among Pakistan’s highest-grossing film careers',
+        'field' => 'Film & Television',
+        'initials' => 'HS',
+    ],
+    [
+        'slug'  => 'saife-hassan',
+        'name'  => 'Saife Hassan',
+        'role'  => 'Pakistani actor and producer',
+        'field' => 'Film & Television',
+        'initials' => 'SH',
+    ],
+    [
+        'slug'  => 'shakeel',
+        'name'  => 'Shakeel (Yusuf Kamal)',
+        'role'  => 'Acclaimed actor of film and television, including Uncle Urfi and Kangan Terha',
+        'field' => 'Film & Television',
+        'initials' => 'SK',
+    ],
+    [
+        'slug'  => 'wasim-bari',
+        'name'  => 'Wasim Bari',
+        'role'  => 'Former Pakistan cricket team wicket-keeper (1967–1984)',
+        'field' => 'Cricket',
+        'initials' => 'WB',
+    ],
+    [
+        'slug'  => 'arif-khan',
+        'name'  => 'Arif Khan',
+        'role'  => 'International table tennis champion and coach',
+        'field' => 'Table Tennis',
+        'initials' => 'AK',
+    ],
+    [
+        'slug'  => 'mushir-alam',
+        'name'  => 'Justice Mushir Alam',
+        'role'  => 'Judge of the Supreme Court of Pakistan; former Chief Justice of Sindh High Court',
+        'field' => 'Law',
+        'initials' => 'MA',
+    ],
+    [
+        'slug'  => 'junaid-razzaq',
+        'name'  => 'Dr. Junaid Razzaq',
+        'role'  => 'Professor and Director of Telemedicine, Johns Hopkins, USA',
+        'field' => 'Medicine',
+        'initials' => 'JR',
+    ],
+    [
+        'slug'  => 'shahnaz-wazir-ali',
+        'name'  => 'Shahnaz Wazir Ali (S.I.)',
+        'role'  => 'President of SZABIST University; ETNS Trustee & Treasurer',
+        'field' => 'Education & Leadership',
+        'initials' => 'SW',
+    ],
+];
+
+foreach ($notableAlumni as &$alum) {
+    $alum['photoPath'] = 'alumni/' . $alum['slug'] . '.jpg';
+    $alum['hasPhoto']  = is_file(PUBLIC_PATH . '/assets/images/' . $alum['photoPath']);
+}
+unset($alum);
+?>
+<section
+    class="alumni-spotlight relative overflow-hidden text-white"
+    aria-labelledby="alumni-spotlight-title"
+    data-alumni-spotlight
+    data-animate="fade-up"
+>
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+        <p class="alumni-spotlight__watermark">NASRARIANS</p>
+        <div class="alumni-spotlight__hairline"></div>
+    </div>
+
+    <div class="container relative py-20 lg:py-28">
+        <div class="mx-auto max-w-2xl text-center">
+            <p class="eyebrow justify-center !text-accent">
+                <span class="inline-block h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+                Notable Nasrarians
+            </p>
+            <h2 id="alumni-spotlight-title" class="section-title mt-4 !text-white">They Walked These Halls</h2>
+            <p class="lead mt-4 text-white/75">
+                From these classrooms to stages, stadiums, courtrooms and labs — Nasra graduates making their mark across the world.
+            </p>
+        </div>
+
+        <div class="alumni-spotlight__stage relative mx-auto mt-12 max-w-3xl">
+            <?php foreach ($notableAlumni as $i => $alum): ?>
+                <article
+                    class="alumni-spotlight__slide<?= $i === 0 ? ' is-active' : '' ?>"
+                    data-index="<?= $i ?>"
+                    <?= $i === 0 ? '' : 'aria-hidden="true"' ?>
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label="<?= $i + 1 ?> of <?= count($notableAlumni) ?>: <?= e($alum['name']) ?>"
+                >
+                    <div class="alumni-spotlight__portrait">
+                        <?php if ($alum['hasPhoto']): ?>
+                            <?= photo($alum['photoPath'], $alum['name'], 'alumni-spotlight__img') ?>
+                        <?php else: ?>
+                            <div class="alumni-spotlight__monogram" aria-hidden="true">
+                                <span><?= e($alum['initials']) ?></span>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                    <div class="alumni-spotlight__meta">
+                        <p class="alumni-spotlight__field"><?= e($alum['field']) ?></p>
+                        <h3 class="alumni-spotlight__name"><?= e($alum['name']) ?></h3>
+                        <p class="alumni-spotlight__role"><?= e($alum['role']) ?></p>
+                    </div>
+                </article>
+            <?php endforeach; ?>
+        </div>
+
+        <div class="mt-10 flex flex-col items-center gap-6">
+            <div class="alumni-spotlight__thumbs" aria-label="Choose alumni">
+                <?php foreach ($notableAlumni as $i => $alum): ?>
+                    <button
+                        type="button"
+                        class="alumni-spotlight__thumb<?= $i === 0 ? ' is-active' : '' ?>"
+                        aria-pressed="<?= $i === 0 ? 'true' : 'false' ?>"
+                        aria-label="<?= e($alum['name']) ?>"
+                        data-index="<?= $i ?>"
+                        data-animate="fade-up"
+                        data-delay="<?= $i * 60 ?>"
+                    >
+                        <?php if ($alum['hasPhoto']): ?>
+                            <?= photo($alum['photoPath'], '', 'alumni-spotlight__thumb-img') ?>
+                        <?php else: ?>
+                            <span class="alumni-spotlight__thumb-mono" aria-hidden="true"><?= e($alum['initials']) ?></span>
+                        <?php endif; ?>
+                    </button>
+                <?php endforeach; ?>
+            </div>
+
+            <div class="flex items-center gap-5">
+                <button type="button" class="alumni-spotlight__prev" aria-label="Previous alumnus">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="alumni-spotlight__next" aria-label="Next alumnus">
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+            </div>
         </div>
     </div>
 </section>

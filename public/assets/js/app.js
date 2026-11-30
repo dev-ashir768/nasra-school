@@ -74,6 +74,24 @@ $(function () {
         $animated.addClass('is-visible');
     }
 
+    // ---------- Mosaic crest ring (one-shot) ----------
+    (function mosaicCrest() {
+        const crest = document.querySelector('[data-mosaic-crest]');
+        if (!crest) return;
+
+        if (reduceMotion || !('IntersectionObserver' in window)) {
+            crest.classList.add('is-drawn');
+            return;
+        }
+
+        const io = new IntersectionObserver(function (entries) {
+            if (!entries.some(function (e) { return e.isIntersecting; })) return;
+            io.disconnect();
+            crest.classList.add('is-drawn');
+        }, { threshold: 0.4 });
+        io.observe(crest);
+    })();
+
     // ---------- Number counters ----------
     function runCounter(el) {
         const target = Number(el.dataset.count);
@@ -252,6 +270,75 @@ $(function () {
 
         move(false);
         update();
+        play();
+    });
+
+    // ---------- Notable Nasrarians spotlight ----------
+    $('[data-alumni-spotlight]').each(function () {
+        const $root = $(this);
+        const $slides = $root.find('.alumni-spotlight__slide');
+        const $thumbs = $root.find('.alumni-spotlight__thumb');
+        const count = $slides.length;
+        if (count < 2) return;
+
+        let index = 0;
+        let timer = null;
+
+        function show(next) {
+            index = ((next % count) + count) % count;
+            $slides.removeClass('is-active').attr('aria-hidden', 'true');
+            $slides.eq(index).addClass('is-active').removeAttr('aria-hidden');
+            // Thumb buttons are toggle buttons, so they use aria-pressed (not aria-selected)
+            $thumbs.removeClass('is-active').attr('aria-pressed', 'false');
+            $thumbs.eq(index).addClass('is-active').attr('aria-pressed', 'true');
+        }
+
+        function play() {
+            stop();
+            if (reduceMotion) return;
+            timer = setInterval(function () { show(index + 1); }, 5000);
+        }
+        function stop() {
+            if (timer) clearInterval(timer);
+            timer = null;
+        }
+
+        $root.find('.alumni-spotlight__prev').on('click', function () { show(index - 1); play(); });
+        $root.find('.alumni-spotlight__next').on('click', function () { show(index + 1); play(); });
+        $thumbs.each(function (n) {
+            $(this).on('click', function () { show(n); play(); });
+        });
+
+        // Pause while the visitor is hovering or has focus inside the spotlight
+        $root.on('mouseenter focusin', stop).on('mouseleave focusout', play);
+
+        // Keyboard arrows when focus is inside the section
+        $root.on('keydown', function (e) {
+            if (e.key === 'ArrowLeft') { e.preventDefault(); show(index - 1); play(); }
+            if (e.key === 'ArrowRight') { e.preventDefault(); show(index + 1); play(); }
+        });
+
+        // Touch swipe on the stage
+        let startX = null;
+        $root.find('.alumni-spotlight__stage')
+            .on('touchstart', function (e) {
+                startX = e.originalEvent.touches[0].clientX;
+                stop();
+            })
+            .on('touchend', function (e) {
+                if (startX === null) return;
+                const dx = e.originalEvent.changedTouches[0].clientX - startX;
+                if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
+                startX = null;
+                play();
+            })
+            // A cancelled gesture (scroll takes over, OS interrupt) must still resume autoplay
+            .on('touchcancel', function () {
+                startX = null;
+                play();
+            });
+
+        show(0);
         play();
     });
 
