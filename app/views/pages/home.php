@@ -410,12 +410,12 @@ unset($alum);
             </p>
         </div>
 
-        <div class="alumni-spotlight__stage relative mx-auto mt-12 max-w-3xl" aria-live="polite">
+        <div class="alumni-spotlight__stage relative mx-auto mt-12 max-w-3xl">
             <?php foreach ($notableAlumni as $i => $alum): ?>
                 <article
                     class="alumni-spotlight__slide<?= $i === 0 ? ' is-active' : '' ?>"
                     data-index="<?= $i ?>"
-                    <?= $i === 0 ? '' : ' aria-hidden="true"' ?>
+                    <?= $i === 0 ? '' : 'aria-hidden="true"' ?>
                     role="group"
                     aria-roledescription="slide"
                     aria-label="<?= $i + 1 ?> of <?= count($notableAlumni) ?>: <?= e($alum['name']) ?>"
@@ -439,13 +439,12 @@ unset($alum);
         </div>
 
         <div class="mt-10 flex flex-col items-center gap-6">
-            <div class="alumni-spotlight__thumbs" role="tablist" aria-label="Choose alumni">
+            <div class="alumni-spotlight__thumbs" aria-label="Choose alumni">
                 <?php foreach ($notableAlumni as $i => $alum): ?>
                     <button
                         type="button"
                         class="alumni-spotlight__thumb<?= $i === 0 ? ' is-active' : '' ?>"
-                        role="tab"
-                        aria-selected="<?= $i === 0 ? 'true' : 'false' ?>"
+                        aria-pressed="<?= $i === 0 ? 'true' : 'false' ?>"
                         aria-label="<?= e($alum['name']) ?>"
                         data-index="<?= $i ?>"
                         data-animate="fade-up"
