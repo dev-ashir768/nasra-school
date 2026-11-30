@@ -1,10 +1,16 @@
-<section class="border-b border-muted/10 bg-surface-soft">
-    <div class="container py-14 lg:py-16">
-        <p class="eyebrow">About Us</p>
-        <h1 class="section-title mt-4">Nasra School</h1>
-        <p class="lead mt-4 max-w-3xl">
+<section class="about-hero about-hero--dark">
+    <div class="about-hero__mesh" aria-hidden="true"></div>
+    <div class="container about-hero__inner">
+        <p class="about-hero__kicker" data-animate="fade-up">About Us</p>
+        <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Nasra School</h1>
+        <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
             Established in 1949 by the visionary Nasra Wazir Ali (S.I.), Nasra School believes in education as a fundamental right and necessity relentlessly working to bridge the education gap for seven decades.
         </p>
+        <div class="about-hero__meta" data-animate="fade-up" data-delay="220">
+            <span>Since 1949</span>
+            <span>Five campuses</span>
+            <span>Karachi</span>
+        </div>
     </div>
 </section>
 
@@ -69,6 +75,19 @@
 
         <div class="mt-10 text-center">
             <a href="<?= base_url('about/guiding-principles') ?>" class="btn btn-outline">Guiding Principles <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<section class="about-cta">
+    <div class="container about-cta__inner" data-animate="fade-up">
+        <div>
+            <h2 class="section-title !text-white">Continue exploring</h2>
+            <p class="mt-3 max-w-lg text-white/75">Read our history or talk to a campus — we are happy to help families find the right fit.</p>
+        </div>
+        <div class="about-cta__actions">
+            <a href="<?= base_url('about/history') ?>" class="btn btn-outline !border-white/40 !text-white hover:!bg-white hover:!text-primary">Our History</a>
+            <a href="<?= base_url('contact') ?>" class="btn btn-accent">Contact Us <i class="fa-solid fa-arrow-right"></i></a>
         </div>
     </div>
 </section>
