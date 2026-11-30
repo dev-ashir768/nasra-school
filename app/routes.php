@@ -12,10 +12,11 @@ $pages = [
     '/about/history'           => ['history', 'History', 'From two rooms in 1949 to five campuses across Karachi — the story of Nasra School, founder Nasra Wazir Ali (S.I.), and a legacy of affordable excellence.'],
     '/about/board-of-trustees' => ['board-of-trustees', 'Board of Trustees', 'Meet the Board of Trustees of Nasra School — lifelong advocates of education guiding the school since 1949.'],
     '/about/faculty'           => ['faculty', 'Faculty', 'Meet Nasra School’s teaching faculty — over 550 educators, continuous professional development, and campus academic leadership across Karachi.'],
+    '/about/facilities'        => ['facilities', 'Facilities', 'Explore Nasra School facilities — modern classrooms, computer labs, digital library, robotics & STEM, sports grounds and student wellbeing across campuses.'],
     '/campus-life/activities-calendar' => ['activities-calendar', 'Activities Calendar', 'Nasra School academic year activities calendar — sports, arts, assemblies, community days and holidays across campuses.'],
+    '/campus-life/sports'      => ['sports', 'Sports', 'Sports at Nasra School — cricket, table tennis and girls’ throwball tournaments, Play for Peace, and Hall of Fame alumni Wasim Bari and Arif Khan.'],
     '/contact'                 => ['contact', 'Contact Us', 'Contact Nasra School, Karachi: phone (92-21) 32361313-18, email info@nasraschool.edu.pk.'],
 ];
-
 foreach ($pages as $path => [$view, $title, $description]) {
     $router->get($path, fn() => view($view, ['title' => $title, 'description' => $description]));
 }

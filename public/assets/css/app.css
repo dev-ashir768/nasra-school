@@ -1517,6 +1517,178 @@ html.drawer-open { overflow: hidden; }
     50% { opacity: 1; transform: scaleY(1); }
 }
 
+/* ---------- Sports page ---------- */
+.sports-pillars__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+}
+@media (min-width: 768px) {
+    .sports-pillars__grid { grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+}
+.sports-pillars__item {
+    padding: 1.5rem 0 0;
+    border-top: 2px solid #FFCC00;
+}
+.sports-pillars__icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    background: rgba(0, 77, 38, 0.1);
+    color: #004D26;
+    margin-bottom: 1rem;
+}
+.sports-pillars__title {
+    margin: 0;
+    font-family: Montserrat, system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: #00331A;
+}
+.sports-pillars__copy {
+    margin: 0.65rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: #5C5C5C;
+}
+
+.sports-block {
+    display: grid;
+    gap: 1.75rem;
+    align-items: center;
+}
+@media (min-width: 1024px) {
+    .sports-block {
+        grid-template-columns: 1fr 1.05fr;
+        gap: 3rem;
+    }
+    .sports-block--flip .sports-block__media { order: 2; }
+    .sports-block--flip .sports-block__copy { order: 1; }
+}
+.sports-block__media {
+    overflow: hidden;
+    border-radius: 1.25rem;
+    aspect-ratio: 4 / 3;
+    background: #dfe4df;
+}
+.sports-block__img,
+.sports-block__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.sports-block__stats {
+    list-style: none;
+    margin: 1.75rem 0 0;
+    padding: 1.25rem 0 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+}
+.sports-block__stat-value {
+    display: block;
+    font-family: Montserrat, system-ui, sans-serif;
+    font-weight: 900;
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+    color: #004D26;
+}
+.sports-block__stat-label {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #5C5C5C;
+}
+
+.sports-fame__grid {
+    display: grid;
+    gap: 2rem;
+}
+@media (min-width: 900px) {
+    .sports-fame__grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+}
+.sports-fame__card {
+    display: grid;
+    gap: 1.25rem;
+}
+@media (min-width: 480px) {
+    .sports-fame__card {
+        grid-template-columns: 8.5rem 1fr;
+        gap: 1.5rem;
+        align-items: start;
+    }
+}
+.sports-fame__portrait {
+    width: 8.5rem;
+    height: 8.5rem;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid rgba(255, 204, 0, 0.55);
+    box-shadow: 0 0 0 6px rgba(255, 204, 0, 0.08);
+    background: #004D26;
+}
+.sports-fame__img,
+.sports-fame__portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.sports-fame__mono {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, #0A6B3A, #004D26 55%, #00331A);
+}
+.sports-fame__mono span {
+    font-family: Montserrat, system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 1.75rem;
+    color: #FFCC00;
+    letter-spacing: 0.04em;
+}
+.sports-fame__sport {
+    margin: 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #FFCC00;
+    background: #004D26;
+    display: inline-block;
+    padding: 0.25rem 0.55rem;
+    border-radius: 999px;
+}
+.sports-fame__name {
+    margin: 0.65rem 0 0;
+    font-family: Montserrat, system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 1.35rem;
+    color: #00331A;
+}
+.sports-fame__role {
+    margin: 0.35rem 0 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #0A6B3A;
+}
+.sports-fame__copy {
+    margin: 0.75rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #5C5C5C;
+}
+
 /* ---------- Activities calendar ---------- */
 .cal-glance__stats {
     list-style: none;
