@@ -51,39 +51,39 @@ Remove:
 
 ### 1. Header bar
 
-- Title: **Annual Activity Calendar** (or keep “Activities Calendar” — prefer **Activities Calendar** for nav consistency)
+- Title: **Activities Calendar** (matches nav)
 - Year pill: `2026 – 2027` (static, brand green fill / gold edge)
-- Stats (derived from JSON): **Activities** count, **Streams** (= categories) count, **Months** (= distinct `YYYY-MM` in events, or fixed 12 for academic year — use **distinct months with ≥1 event**, label “Months”)
+- Stats (derived from JSON): **Activities** = event count; **Streams** = category count; **Months** = distinct `YYYY-MM` with ≥1 event
 
 ### 2. Search + actions
 
-- Text input: placeholder e.g. `Search activities, e.g. 'Sports Day' or 'Iqbal'`
-- **Show All** — clears search + category filter (activeCat = all)
-- **Clear** — clears search text only (or both search + selection; prefer: Clear = search text + resets day selection to none, keeps category)
+- Text input: placeholder `Search activities, e.g. 'Sports Day' or 'Iqbal'`
+- **Show All** — clears search + sets category filter to all
+- **Clear** — clears search text and clears day selection; keeps active category
 
 ### 3. Stream chips
 
-- One chip per category from JSON + optional “All”
-- Each chip shows **label + count** (events in that category, counting multi-day once)
+- Chips for every category from JSON, plus an **All** chip
+- Each category chip shows **label + count** (events in that category; multi-day events count once)
 - Chip color from `category.color`
 - Active chip: filled / strong border; others outline
-- Click toggles filter; re-renders grid dots + day list + search intersection
+- Click sets filter; re-renders grid dots + day list intersected with search
 
 ### 4. Month pills
 
-- Academic year strip: Aug 2026 → Jul 2027 (12 months), even if some months have zero events
+- Fixed academic year strip: Aug 2026 → Jul 2027 (12 months), including empty months
 - Active month: primary green pill
 - Click sets cursor month, clears day selection, re-renders grid
-- Keep prev/next month arrows optional (recommended: keep for a11y)
+- Include prev/next month arrow buttons for a11y
 
 ### 5. Month grid (left)
 
 - Mon-first week headers
-- Day cells: date number + up to ~3–4 **category color dots** for events that day (unique categories; overflow “+N” if needed)
-- Weekend cells: subtle muted background (green-tint, not beige cream)
+- Day cells: date number + up to 4 **category color dots** for events that day (unique categories; if more, show 3 dots + “+N”)
+- Weekend cells: subtle muted green-tint background (not cream)
 - Selected day: primary green fill, white number
-- Days outside month: muted; still selectable if they have events (or disable — prefer mute + allow if in academic year)
-- Click day → select + populate right panel (even if 0 events → empty state)
+- Outside-month cells: muted; clickable only when they have visible events
+- Click day → select + populate right panel (0 matches → empty state)
 
 ### 6. Day activity list (right)
 
@@ -132,20 +132,20 @@ Keep file: `public/assets/data/activities-calendar-2026-27.json`
 
 ### Category expansion (streams)
 
-Expand beyond the current 6 toward ~8–10 distinct Nasra-relevant streams, e.g.:
+Use exactly these **10** streams:
 
-- Academic  
-- Sports  
-- Creative Arts  
-- Community  
-- Celebration / National Days  
-- Holiday  
-- Assemblies  
-- Open Days / Admissions  
-- Library / Literary *(optional)*  
-- Green School / Environment *(optional)*
+1. Academic  
+2. Sports  
+3. Creative Arts  
+4. Community  
+5. National Days  
+6. Holiday  
+7. Assemblies  
+8. Open Days  
+9. Library  
+10. Green School  
 
-Colors: distinct but on-brand (greens, gold, charcoal, deep forest, warm amber) — avoid purple-primary UI chrome. Stream dot colors may use a wider accent set for scanability.
+Colors: distinct on-brand accents (greens, gold, charcoal, deep forest, warm amber, teal). UI chrome stays Nasra green/gold — no purple month pills or navy selected cells.
 
 ### Event expansion
 
@@ -158,8 +158,8 @@ Rebuild `activitiesCalendar()` in `public/assets/js/app.js`:
 1. Parse `#cal-data` JSON  
 2. State: `activeCat`, `query`, `cursor` (month), `selectedKey` (YYYY-MM-DD)  
 3. `visibleEvents()` = category ∩ search (title, blurb, campus, category label)  
-4. Render: stats (optional live), chips+counts, month pills, grid+dots, day cards  
-5. Default: first month with events (or Aug 2026); auto-select first day-with-events in that month on load  
+4. Render: chips+counts, month pills, grid+dots, day cards (header stats stay PHP-rendered from full JSON)  
+5. Default cursor: August 2026; on load auto-select the first day-with-visible-events in that month (else leave unselected)  
 6. Filters update dots/cards without full page reload  
 7. Preserve keyboard: buttons focusable; selected day `aria-pressed` / `aria-selected`
 
