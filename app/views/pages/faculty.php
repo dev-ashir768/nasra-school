@@ -1,6 +1,6 @@
 <?php
 /**
- * Faculty — drivers of progress, CPD, campus academic leadership.
+ * Faculty drivers of progress, CPD, campus academic leadership.
  */
 
 $stats = [
@@ -59,7 +59,7 @@ $facultyImage = static function (string $slug): ?string {
         <p class="about-hero__kicker" data-animate="fade-up">About · Faculty</p>
         <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Our Faculty</h1>
         <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
-            The inspirational backbone of the Nasra family — educators who drive student success every day across Karachi.
+            The inspirational backbone of the Nasra family educators who drive student success every day across Karachi.
         </p>
         <div class="about-hero__meta" data-animate="fade-up" data-delay="220">
             <span>550+ teachers</span>
@@ -76,7 +76,7 @@ $facultyImage = static function (string $slug): ?string {
             <h2 class="section-title mt-4">Teachers at the heart of Nasra</h2>
             <p class="mt-4 font-script text-2xl text-primary/70 md:text-3xl">Extraordinary faculty create extraordinary students</p>
             <p class="body-text mt-6">
-                Constituting the most fundamental component of the Nasra family — our inspirational heroes, idols and unyielding backbone — the assiduous teachers of ETNS are the true drivers of student success.
+                Constituting the most fundamental component of the Nasra family our inspirational heroes, idols and unyielding backbone the assiduous teachers of ETNS are the true drivers of student success.
             </p>
             <p class="body-text mt-4">
                 With over 550 teaching faculty (of which nearly 90% are female), we keep our teacher–student ratio as small as economically possible, especially in the foundational pre-primary and primary years, to ensure individualised attention and close monitoring of progress in every area.
@@ -113,7 +113,7 @@ $facultyImage = static function (string $slug): ?string {
                 To enhance the competency and expertise of our Primary and Secondary teachers, Nasra School prioritises Continuous Professional Development (CPD). Regular training programmes, tailored to specific needs, run throughout the year.
             </p>
             <p class="body-text mt-4 max-w-xl">
-                ETNS conducts weekly CPD sessions every Saturday at each campus, covering a range of subjects. Our teachers — often recruited from the local community — build stronger pedagogical skills for the ultimate benefit of students.
+                ETNS conducts weekly CPD sessions every Saturday at each campus, covering a range of subjects. Our teachers often recruited from the local community build stronger pedagogical skills for the ultimate benefit of students.
             </p>
             <ul class="faculty-cpd__list">
                 <li>Weekly Saturday CPD at every campus</li>
@@ -130,7 +130,7 @@ $facultyImage = static function (string $slug): ?string {
             <p class="eyebrow">Campus leadership</p>
             <h2 id="leadership-title" class="section-title mt-4">Principals &amp; headmistresses</h2>
             <p class="lead mt-4">
-                Academic leaders who guide teaching and learning on each campus — the people closest to our classrooms.
+                Academic leaders who guide teaching and learning on each campus the people closest to our classrooms.
             </p>
             <nav class="faculty-nav" aria-label="Campuses">
                 <?php foreach ($campuses as $campus): ?>
@@ -177,7 +177,7 @@ $facultyImage = static function (string $slug): ?string {
         <div>
             <h2 class="section-title !text-white">Join the Nasra family</h2>
             <p class="mt-3 max-w-lg text-white/75">
-                Extraordinary faculty create extraordinary students. Questions about campuses, teaching careers, or a visit — we would love to hear from you.
+                Extraordinary faculty create extraordinary students. Questions about campuses, teaching careers, or a visit we would love to hear from you.
             </p>
         </div>
         <div class="about-cta__actions">

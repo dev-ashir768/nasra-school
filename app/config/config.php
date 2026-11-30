@@ -17,7 +17,7 @@ return [
     // Defaults for <meta> tags and structured data (pages can override title/description/image)
     'seo' => [
         'title_suffix' => 'Nasra School | Karachi',
-        'description'  => 'Nasra School, founded in 1949 by Nasra Wazir Ali (S.I.), provides affordable high-quality English-medium education across five campuses in Karachi — bridging education and gender gaps.',
+        'description'  => 'Nasra School, founded in 1949 by Nasra Wazir Ali (S.I.), provides affordable high-quality English-medium education across five campuses in Karachi bridging education and gender gaps.',
         'image'        => 'images/branding/logo-512.png',
         'locale'       => 'en_PK',
     ],
@@ -38,14 +38,14 @@ return [
         'whatsapp'  => 'https://wa.me/922132361313',
     ],
 
-    // Homepage video — local file wins if present, else YouTube
+    // Homepage video local file wins if present, else YouTube
     'video' => [
         'youtube_id' => '3G0XLEaSd2o', // from nasraschool.edu.pk
         'local'      => 'videos/campus.mp4',
         'poster'     => 'home/hero-banner.jpg',
     ],
 
-    // Homepage Instagram embeds — paste post permalinks (Share → Embed / Copy link)
+    // Homepage Instagram embeds paste post permalinks (Share → Embed / Copy link)
     'instagram_feed' => [
         'handle' => 'nasraschools',
         'posts'  => [

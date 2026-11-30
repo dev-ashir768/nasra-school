@@ -1,7 +1,7 @@
 <?php
 $pillars = [
     ['fa-handshake', 'Play for Peace', 'Competition that builds respect, friendship and fair play across campuses and schools.'],
-    ['fa-venus', 'Girls in sport', 'Equal opportunity, coaching and stage time — from throwball finals to open tournaments.'],
+    ['fa-venus', 'Girls in sport', 'Equal opportunity, coaching and stage time from throwball finals to open tournaments.'],
     ['fa-trophy', 'City-wide stage', 'Flagship events that draw dozens of schools, media attention and national sporting guests.'],
 ];
 
@@ -14,9 +14,9 @@ $sports = [
         'image'    => 'home/sportsmanship.jpg',
         'imageAlt' => 'Nasra School students playing cricket',
         'copy'     => [
-            'Named to honour Zafrullah Khan Malik — older brother of founder Nasra Wazir Ali — this annual cricket tournament is a highlight of campus sporting life. Matches are played in a spirit of excellence and peace, echoing the founder’s belief that sport shapes character as much as skill.',
+            'Named to honour Zafrullah Khan Malik older brother of founder Nasra Wazir Ali this annual cricket tournament is a highlight of campus sporting life. Matches are played in a spirit of excellence and peace, echoing the founder’s belief that sport shapes character as much as skill.',
             'Each final is graced by a Chief Guest of Honour. Past guests have included Zaka Ashraf (then Chairman of the PCB), Wasim Akram, Fawad Alam, Ejaz Ahmed Farooqui (President of KCCA), Jalal-ud-din, and other leaders of Pakistan cricket.',
-            'Nasra continues to grow the tournament’s reach — carrying the message at the heart of our founder’s philosophy: Play for Peace.',
+            'Nasra continues to grow the tournament’s reach carrying the message at the heart of our founder’s philosophy: Play for Peace.',
         ],
         'stats'    => [
             ['Since', '2012'],
@@ -32,7 +32,7 @@ $sports = [
         'image'    => 'facilities/sports.webp',
         'imageAlt' => 'Sports facilities at Nasra School',
         'copy'     => [
-            'Named to honour Malik Wazir Ali — husband of late Nasra Wazir Ali — this annual inter-school competition began in 1993 and has grown into the largest school table tennis tournament in Karachi.',
+            'Named to honour Malik Wazir Ali husband of late Nasra Wazir Ali this annual inter-school competition began in 1993 and has grown into the largest school table tennis tournament in Karachi.',
             'Over three days at Islamia Club, the event typically draws 40+ schools, nearly 90 teams and around 400 students (including about 200 girls), with strong spectator and media presence.',
             'Participating schools have included The City School, Beaconhouse, Lyceum, Bay View, Karachi Grammar School, Habib Public School, Army Public School and many more across the city.',
         ],
@@ -51,9 +51,9 @@ $sports = [
         'image'    => 'home/sports-girl.jpg',
         'imageAlt' => 'Nasra School girls in sports',
         'copy'     => [
-            'What began in 2011 as the Inter-Nasra Girls’ Throwball Tournament was renamed in 2018 to honour former trustee Kaniz Sakina Wajid Khan — a lifelong supporter of Nasra School and close friend of Nasra Wazir Ali (S.I.).',
+            'What began in 2011 as the Inter-Nasra Girls’ Throwball Tournament was renamed in 2018 to honour former trustee Kaniz Sakina Wajid Khan a lifelong supporter of Nasra School and close friend of Nasra Wazir Ali (S.I.).',
             'Free of gender bias since inception, Nasra invests in coaching, practice time and recognition so girls can excel on the court as confidently as in the classroom.',
-            'Ten teams from five campuses compete, with players aged 12–17 — an annual showcase of high-octane matches and competitive spirit.',
+            'Ten teams from five campuses compete, with players aged 12–17 an annual showcase of high-octane matches and competitive spirit.',
         ],
         'stats'    => [
             ['Since', '2011'],
@@ -95,7 +95,7 @@ $hallOfFame = [
         <h1 class="page-stage__title mt-5">Sports at Nasra</h1>
         <p class="mt-4 font-script text-3xl text-accent md:text-4xl">Skill, character, and Play for Peace</p>
         <p class="page-stage__lead mt-5 max-w-xl">
-            From house matches to city-wide tournaments — cricket, table tennis and girls’ throwball that build resilience, teamwork and joy.
+            From house matches to city-wide tournaments cricket, table tennis and girls’ throwball that build resilience, teamwork and joy.
         </p>
         <div class="mt-10 flex flex-wrap gap-3">
             <a href="#tournaments" class="btn btn-accent">Our tournaments <i class="fa-solid fa-arrow-down"></i></a>
@@ -115,7 +115,7 @@ $hallOfFame = [
         <div class="mx-auto max-w-2xl text-center" data-animate="fade-up">
             <p class="eyebrow justify-center">How we play</p>
             <h2 id="sports-pillars-title" class="section-title mt-4">More than medals</h2>
-            <p class="lead mt-4">Every fixture is a chance to practise tolerance, courage and respect — on and off the field.</p>
+            <p class="lead mt-4">Every fixture is a chance to practise tolerance, courage and respect on and off the field.</p>
         </div>
         <ul class="sports-pillars__grid mt-12">
             <?php foreach ($pillars as $i => [$icon, $title, $copy]): ?>
@@ -135,7 +135,7 @@ $hallOfFame = [
         <div class="mx-auto max-w-2xl text-center" data-animate="fade-up">
             <p class="eyebrow justify-center">Flagship events</p>
             <h2 id="tournaments-title" class="section-title mt-4">Signature tournaments</h2>
-            <p class="lead mt-4">Three competitions that define the Nasra sporting calendar — and welcome schools across Karachi.</p>
+            <p class="lead mt-4">Three competitions that define the Nasra sporting calendar and welcome schools across Karachi.</p>
         </div>
 
         <div class="mt-14 space-y-16 lg:space-y-24">
@@ -181,7 +181,7 @@ $hallOfFame = [
         <div class="mx-auto max-w-2xl text-center" data-animate="fade-up">
             <p class="eyebrow justify-center">Nasra Hall of Fame</p>
             <h2 id="fame-title" class="section-title mt-4">Champions who walked these halls</h2>
-            <p class="lead mt-4">Alumni who carried Nasra colours onto the national and international stage — and still give back.</p>
+            <p class="lead mt-4">Alumni who carried Nasra colours onto the national and international stage and still give back.</p>
         </div>
 
         <div class="sports-fame__grid mt-14">

@@ -8,7 +8,7 @@ $heroSlides = [
     ['home/hero-banner-06.jpg',    'Nasra School students on campus'],
 ];
 
-// From nasraschool.edu.pk — The Nasra Difference
+// From nasraschool.edu.pk The Nasra Difference
 $differences = [
     ['fa-star',          'Individuality', 'We celebrate individuality amongst our diversity and actively promote inclusion of every individual by empowering our students to be the best, most authentic version of themselves.'],
     ['fa-book-open',     'Learning',      'The dedication of our faculty serves to galvanize our students to learn, grow and develop into positive, productive and pro-active assets of society. Extraordinary faculty create extraordinary students!'],
@@ -23,7 +23,7 @@ $testimonials = [
     ['Mohammad Sameer Kayani', 'Senior Actuarial Consultant · National Position Holder, SSC & HSSC', 'Nasra School provided me with a solid foundation which helped me in every phase of my life later on. The hard work that my teachers put into my development was unparalleled.'],
     ['Urooba Adil', 'Fashion Design Student, Asian Institute of Fashion Design', 'Nasra School gave me the confidence and trust that I have in myself today. Our amazing teachers loved their students like their own children, moulding them into better people.'],
     ['M. Hozefa Haider', 'Computer Science Student, Habib University', 'One of the best things that Nasra School instilled in me is selflessness and the realization that respecting others begets respect in turn. I feel immensely proud to represent this institution.'],
-    ['Alina Rizwan', 'Journalism Student, SZABIST University', 'A school is expected to provide mere education, but I applaud my alma mater, Nasra School, for aiding me along a journey of becoming a better human being — an education which only ends with life.'],
+    ['Alina Rizwan', 'Journalism Student, SZABIST University', 'A school is expected to provide mere education, but I applaud my alma mater, Nasra School, for aiding me along a journey of becoming a better human being an education which only ends with life.'],
 ];
 
 $stages = [
@@ -164,7 +164,7 @@ $legacyPillars = [
         <div class="mx-auto max-w-2xl text-center" data-animate="fade-up">
             <p class="eyebrow justify-center">The Nasra School System</p>
             <h2 id="difference-title" class="section-title mt-4">The Nasra Difference</h2>
-            <p class="lead mt-4">What sets Nasra School apart — values lived every day across our campuses.</p>
+            <p class="lead mt-4">What sets Nasra School apart values lived every day across our campuses.</p>
         </div>
 
         <ol class="difference-timeline mt-14 lg:mt-16" data-animate="fade-up">
@@ -326,7 +326,7 @@ $notableAlumni = [
     [
         'slug'  => 'humayun-saeed',
         'name'  => 'Humayun Saeed',
-        'role'  => 'Actor, producer & co-founder — among Pakistan’s highest-grossing film careers',
+        'role'  => 'Actor, producer & co-founder among Pakistan’s highest-grossing film careers',
         'field' => 'Film & Television',
         'initials' => 'HS',
     ],
@@ -406,7 +406,7 @@ unset($alum);
             </p>
             <h2 id="alumni-spotlight-title" class="section-title mt-4 !text-white">They Walked These Halls</h2>
             <p class="lead mt-4 text-white/75">
-                From these classrooms to stages, stadiums, courtrooms and labs — Nasra graduates making their mark across the world.
+                From these classrooms to stages, stadiums, courtrooms and labs Nasra graduates making their mark across the world.
             </p>
         </div>
 
@@ -529,7 +529,7 @@ $igProfile = config('social.instagram') ?: ('https://www.instagram.com/' . $igHa
                 Instagram
             </p>
             <h2 id="instagram-title" class="section-title mt-4">@<?= e($igHandle) ?></h2>
-            <p class="lead mt-3">Moments from our campuses, classrooms and community — daily life at Nasra School.</p>
+            <p class="lead mt-3">Moments from our campuses, classrooms and community daily life at Nasra School.</p>
             <a href="<?= e($igProfile) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary mt-6">
                 <i class="fa-brands fa-instagram" aria-hidden="true"></i>
                 Follow on Instagram
@@ -637,7 +637,7 @@ $igProfile = config('social.instagram') ?: ('https://www.instagram.com/' . $igHa
         </div>
     </div>
 
-    <!-- Ink wave overlays photo + copy so the image is cut organically — no white gap -->
+    <!-- Ink wave overlays photo + copy so the image is cut organically no white gap -->
     <svg class="founder-section__wave text-ink" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
         <path fill="currentColor" d="M0 64V30c200 26 400-26 620-6 220 20 420 40 620 2 100-18 160-28 200-34V64H0z"/>
     </svg>

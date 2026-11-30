@@ -3,7 +3,7 @@
         <p class="eyebrow">About Us</p>
         <h1 class="section-title mt-4">Nasra School</h1>
         <p class="lead mt-4 max-w-3xl">
-            Established in 1949 by the visionary Nasra Wazir Ali (S.I.), Nasra School believes in education as a fundamental right and necessity — relentlessly working to bridge the education gap for seven decades.
+            Established in 1949 by the visionary Nasra Wazir Ali (S.I.), Nasra School believes in education as a fundamental right and necessity relentlessly working to bridge the education gap for seven decades.
         </p>
     </div>
 </section>
@@ -37,7 +37,7 @@
             <div class="border-l-4 border-accent pl-5">
                 <h3 class="card-title">Motto</h3>
                 <p class="mt-2 text-muted leading-relaxed">
-                    Tolerance — the hallmark of an educated, elevated and enlightened mindset.
+                    Tolerance the hallmark of an educated, elevated and enlightened mindset.
                 </p>
             </div>
         </div>

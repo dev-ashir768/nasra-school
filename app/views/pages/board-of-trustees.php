@@ -1,6 +1,6 @@
 <?php
 /**
- * Board of Trustees — editorial profiles.
+ * Board of Trustees editorial profiles.
  * Drop portraits into public/assets/images/trustees/{slug}.webp (or .jpg).
  */
 
@@ -23,8 +23,8 @@ $trustees = [
         'slug'  => 'amir-fancy',
         'initials' => 'AF',
         'bio'   => [
-            'Entrepreneur, educationist and philanthropist, Amir draws upon his experience of 25 years in working for and establishing successful business ventures in the Middle East and Pakistan. He is an Oxford Business Alumni — having completed the Oxford University Social Finance, Impact Investing and Impact Measurement Programs at Saïd Business School. He is a SECP Certified Director having completed the Director Training program by Pakistan Institute for Corporate Governance.',
-            'His vision is simple — to continue and further build the dual legacy established by his grandparents: his late paternal grandfather, Amir Ali Fancy, patriarch of the Fancy family, as well as his late maternal grandmother, Nasra Wazir Ali. An entrepreneurial spirit inherited from both sides of his lineage gives him a unique advantage and a deep personal insight towards building organizations and institutions with a core focus to lead for the future. Amir is the founder/CEO of Nasra Public School, Chemco, Fancy Industrial Management Services, and has led the growth, development and execution of their long-term strategies and continues to be responsible for delivering on future expansion in the region.',
+            'Entrepreneur, educationist and philanthropist, Amir draws upon his experience of 25 years in working for and establishing successful business ventures in the Middle East and Pakistan. He is an Oxford Business Alumni having completed the Oxford University Social Finance, Impact Investing and Impact Measurement Programs at Saïd Business School. He is a SECP Certified Director having completed the Director Training program by Pakistan Institute for Corporate Governance.',
+            'His vision is simple to continue and further build the dual legacy established by his grandparents: his late paternal grandfather, Amir Ali Fancy, patriarch of the Fancy family, as well as his late maternal grandmother, Nasra Wazir Ali. An entrepreneurial spirit inherited from both sides of his lineage gives him a unique advantage and a deep personal insight towards building organizations and institutions with a core focus to lead for the future. Amir is the founder/CEO of Nasra Public School, Chemco, Fancy Industrial Management Services, and has led the growth, development and execution of their long-term strategies and continues to be responsible for delivering on future expansion in the region.',
             'As Chairman of the Fancy Foundation (est. 1960), he promoted and supported educational and health initiatives for the deserving and needy in Pakistan, having established a first-of-its-kind endowment for higher secondary education scholarships with the Aga Khan University Foundation. He continues to remain involved and support these initiatives for deserving students from Karachi to Gilgit-Baltistan & Chitral in the north of Pakistan.',
             'A member of the Rotary Club of Pakistan Sunset Millennium, Amir served as President in 2009–10. He was recognized with the Best President Award for Pakistan & his club voted the Best Club in Pakistan for their valuable contribution through innovative community outreach programs. He is a Paul Harris Fellow in Rotary International.',
             'He is a founding member of YPO Capital Pakistan Chapter and a member of YPO Gold Pakistan. Amir is passionate about creating social impact with a quest to grow, earn, learn and give back. His various personal commitments to actively serving on several boards is a testimony of his personal mandate.',
@@ -85,7 +85,7 @@ $trustees = [
         'slug'  => 'asif-peer',
         'initials' => 'AP',
         'bio'   => [
-            'Mr. Asif Peer is Group CEO and Board Member at Systems Limited, where he leads a global workforce of over 7,000 professionals across multiple markets. A pioneer in Pakistan’s technology sector, he has built Systems Limited into one of the country’s most recognised IT enterprises — earning its place on the Forbes Asia Best Under A Billion list and within the Microsoft Inner Circle.',
+            'Mr. Asif Peer is Group CEO and Board Member at Systems Limited, where he leads a global workforce of over 7,000 professionals across multiple markets. A pioneer in Pakistan’s technology sector, he has built Systems Limited into one of the country’s most recognised IT enterprises earning its place on the Forbes Asia Best Under A Billion list and within the Microsoft Inner Circle.',
             'A proud alumnus of Nasra School, Mr. Peer brings to the Board a deep personal connection to the institution alongside a distinguished career in technology leadership, corporate governance, and international business. His appointment reflects the Trust’s commitment to strengthening institutional governance through leaders who combine professional excellence with a commitment to education.',
         ],
     ],
@@ -178,10 +178,10 @@ $renderProfile = static function (array $person, int $index) use ($trusteeImage)
         <div>
             <p class="eyebrow">Current board</p>
             <h2 class="section-title mt-4">Leaders who hold the mission</h2>
-            <p class="bot-intro__script">Education for all — with courage and care</p>
+            <p class="bot-intro__script">Education for all with courage and care</p>
         </div>
         <p class="body-text">
-            The Board of Trustees of Education Trust Nasra School brings together expertise in finance, education, technology, policy and community service — ensuring ETNS remains true to its founder’s vision.
+            The Board of Trustees of Education Trust Nasra School brings together expertise in finance, education, technology, policy and community service ensuring ETNS remains true to its founder’s vision.
         </p>
     </div>
 </section>
@@ -199,7 +199,7 @@ $renderProfile = static function (array $person, int $index) use ($trusteeImage)
         <div class="max-w-2xl" data-animate="fade-up">
             <p class="eyebrow">Governance support</p>
             <h2 class="section-title mt-3">Advisors</h2>
-            <p class="lead mt-3">Counsel on finance and academics — strengthening the Board’s work.</p>
+            <p class="lead mt-3">Counsel on finance and academics strengthening the Board’s work.</p>
         </div>
         <div class="mt-6">
             <?php foreach ($advisors as $i => $person): ?>
@@ -214,7 +214,7 @@ $renderProfile = static function (array $person, int $index) use ($trusteeImage)
         <div>
             <h2 class="section-title !text-white">Education Trust Nasra School</h2>
             <p class="mt-3 max-w-lg text-white/75">
-                ETNS is a not-for-profit organization established in 1949 under the Trust Act of 1882 — committed to affordable, high-quality education for underserved communities.
+                ETNS is a not-for-profit organization established in 1949 under the Trust Act of 1882 committed to affordable, high-quality education for underserved communities.
             </p>
         </div>
         <div class="about-cta__actions">

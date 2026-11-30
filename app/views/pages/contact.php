@@ -1,6 +1,6 @@
 <?php
 /**
- * Contact — head office, five campuses with Google Maps, inquiry form.
+ * Contact head office, five campuses with Google Maps, inquiry form.
  */
 
 $mapEmbed = static function (string $query): string {
@@ -83,7 +83,7 @@ $campuses = [
         <p class="about-hero__kicker" data-animate="fade-up">Nasra School · Karachi</p>
         <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Contact Us</h1>
         <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
-            Questions, information, or a campus visit request — reach Head Office or any of our five campuses across Karachi.
+            Questions, information, or a campus visit request reach Head Office or any of our five campuses across Karachi.
         </p>
         <div class="about-hero__meta" data-animate="fade-up" data-delay="220">
             <span>Head Office</span>

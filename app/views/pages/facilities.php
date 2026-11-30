@@ -1,6 +1,6 @@
 <?php
 /**
- * Facilities — campus environment, ICT, digital library, robotics & STEM.
+ * Facilities campus environment, ICT, digital library, robotics & STEM.
  */
 
 $amenities = [
@@ -31,7 +31,7 @@ $techStack = [
         <p class="about-hero__kicker" data-animate="fade-up">About · Facilities</p>
         <h1 class="about-hero__title !text-white !max-w-none" data-animate="fade-up" data-delay="80">Our Facilities</h1>
         <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
-            21st-century tools for intellectual and physical well-being — environments where Nasrarians learn, explore and thrive.
+            21st-century tools for intellectual and physical well-being environments where Nasrarians learn, explore and thrive.
         </p>
         <div class="about-hero__meta" data-animate="fade-up" data-delay="220">
             <span>Labs &amp; libraries</span>
@@ -86,7 +86,7 @@ $techStack = [
                     ETNS offers computer studies programmes for Primary and Secondary students. Over the past few years we have established a computer department at each campus, with nearly 6,000 students taught by faculty trained by IT professionals through partnerships with SZABIST University.
                 </p>
                 <p class="body-text mt-4 max-w-xl">
-                    Every campus has a computer lab where students learn to use information technology safely and responsibly — for academic success and global awareness.
+                    Every campus has a computer lab where students learn to use information technology safely and responsibly for academic success and global awareness.
                 </p>
                 <p class="mt-8 font-display text-sm font-bold uppercase tracking-[0.14em] text-primary">
                     ~6,000 students · campus-wide labs · SZABIST-trained faculty
@@ -103,7 +103,7 @@ $techStack = [
             <p class="eyebrow !text-accent">Smart learning</p>
             <h2 class="section-title mt-4 !text-white">Digital Library</h2>
             <p class="mt-6 max-w-xl text-base leading-relaxed text-white/75">
-                Nasra Schools’ digital library moves beyond shelves alone — books, articles and stories online, with pictures, video and collaborative tools that deepen understanding.
+                Nasra Schools’ digital library moves beyond shelves alone books, articles and stories online, with pictures, video and collaborative tools that deepen understanding.
             </p>
             <p class="mt-4 max-w-xl text-base leading-relaxed text-white/75">
                 It is like having a library on every device. We use contemporary approaches to make learning clearer, more connected and more engaging for every Nasrarian.
@@ -174,7 +174,7 @@ $techStack = [
         <div>
             <h2 class="section-title !text-white">See our campuses in person</h2>
             <p class="mt-3 max-w-lg text-white/75">
-                From labs and libraries to sports grounds — experience the environment that supports every Nasrarian. Get in touch to plan a visit.
+                From labs and libraries to sports grounds experience the environment that supports every Nasrarian. Get in touch to plan a visit.
             </p>
         </div>
         <div class="about-cta__actions">
