@@ -549,6 +549,244 @@ html.drawer-open { overflow: hidden; }
     }
 }
 
+/* ---------- Notable Nasrarians spotlight ---------- */
+.alumni-spotlight {
+    background: #00331A;
+    background: linear-gradient(165deg, #004D26 0%, #00331A 55%, #002616 100%);
+}
+.alumni-spotlight__watermark {
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    font-family: Montserrat, system-ui, sans-serif;
+    font-weight: 900;
+    font-size: clamp(3.5rem, 18vw, 9rem);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.04);
+    white-space: nowrap;
+    user-select: none;
+}
+.alumni-spotlight__hairline {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 10rem;
+    height: 1px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, transparent, #FFCC00, transparent);
+}
+.alumni-spotlight__stage {
+    min-height: 22rem;
+}
+@media (min-width: 768px) {
+    .alumni-spotlight__stage { min-height: 26rem; }
+}
+.alumni-spotlight__slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.96);
+    transition: opacity .7s var(--ease-out), transform .7s var(--ease-out), visibility .7s;
+    pointer-events: none;
+}
+.alumni-spotlight__slide.is-active {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    pointer-events: auto;
+}
+.alumni-spotlight__portrait {
+    width: clamp(10.5rem, 38vw, 16rem);
+    height: clamp(10.5rem, 38vw, 16rem);
+    flex: none;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid rgba(255, 204, 0, 0.55);
+    box-shadow: 0 0 0 8px rgba(255, 204, 0, 0.08);
+    background: rgba(0, 77, 38, 0.5);
+}
+.alumni-spotlight__img,
+.alumni-spotlight__portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.alumni-spotlight__monogram {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, #0A6B3A, #004D26 60%, #00331A);
+}
+.alumni-spotlight__monogram span {
+    font-family: Montserrat, system-ui, sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.25rem, 8vw, 3.25rem);
+    letter-spacing: 0.04em;
+    color: #FFCC00;
+}
+.alumni-spotlight__meta {
+    max-width: 36rem;
+    padding-inline: 0.5rem;
+}
+.alumni-spotlight__field {
+    margin: 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #FFCC00;
+}
+.alumni-spotlight__name {
+    margin: 0.65rem 0 0;
+    font-family: Montserrat, system-ui, sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.35rem, 3.5vw, 1.85rem);
+    letter-spacing: -0.02em;
+    color: #fff;
+}
+.alumni-spotlight__role {
+    margin: 0.55rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.72);
+}
+.alumni-spotlight__meta .alumni-spotlight__name,
+.alumni-spotlight__meta .alumni-spotlight__role,
+.alumni-spotlight__meta .alumni-spotlight__field {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity .55s var(--ease-out), transform .55s var(--ease-out);
+}
+.alumni-spotlight__slide.is-active .alumni-spotlight__field {
+    opacity: 1;
+    transform: none;
+    transition-delay: .08s;
+}
+.alumni-spotlight__slide.is-active .alumni-spotlight__name {
+    opacity: 1;
+    transform: none;
+    transition-delay: .14s;
+}
+.alumni-spotlight__slide.is-active .alumni-spotlight__role {
+    opacity: 1;
+    transform: none;
+    transition-delay: .2s;
+}
+.alumni-spotlight__thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+}
+.alumni-spotlight__thumb {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+    transition: border-color .3s var(--ease-out), transform .3s var(--ease-out), box-shadow .3s;
+}
+.alumni-spotlight__thumb:hover,
+.alumni-spotlight__thumb:focus-visible {
+    transform: translateY(-2px);
+    outline: none;
+}
+.alumni-spotlight__thumb.is-active {
+    border-color: #FFCC00;
+    box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.25);
+}
+/* Outline is suppressed above, so keyboard focus needs a visible ring of its own */
+.alumni-spotlight__thumb:focus-visible:not(.is-active) {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55);
+}
+/* Thumbs also carry [data-animate]; its reveal rule pins `transform: none` at
+   higher specificity, which would cancel the hover lift. Opt them out of the
+   fade-up transform (they still fade in via opacity) and keep the ring snappy. */
+.js [data-animate].alumni-spotlight__thumb,
+.js [data-animate].alumni-spotlight__thumb.is-visible {
+    transform: none;
+}
+.js [data-animate].alumni-spotlight__thumb.is-visible {
+    transition: opacity .9s var(--ease-out) var(--delay, 0ms),
+                transform .3s var(--ease-out),
+                border-color .3s var(--ease-out),
+                box-shadow .3s var(--ease-out);
+}
+.js [data-animate].alumni-spotlight__thumb.is-visible:hover,
+.js [data-animate].alumni-spotlight__thumb.is-visible:focus-visible {
+    transform: translateY(-2px);
+}
+.alumni-spotlight__thumb-img,
+.alumni-spotlight__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.alumni-spotlight__thumb-mono {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    font-family: Montserrat, system-ui, sans-serif;
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: #FFCC00;
+    letter-spacing: 0.04em;
+}
+.alumni-spotlight__prev,
+.alumni-spotlight__next {
+    width: 2.75rem;
+    height: 2.75rem;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    cursor: pointer;
+    transition: background .25s ease, color .25s ease, transform .25s ease;
+}
+.alumni-spotlight__prev:hover,
+.alumni-spotlight__next:hover,
+.alumni-spotlight__prev:focus-visible,
+.alumni-spotlight__next:focus-visible {
+    background: #FFCC00;
+    color: #00331A;
+    outline: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .alumni-spotlight__slide {
+        transition: none;
+        transform: none;
+    }
+    .alumni-spotlight__meta .alumni-spotlight__name,
+    .alumni-spotlight__meta .alumni-spotlight__role,
+    .alumni-spotlight__meta .alumni-spotlight__field {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
 /* ---------- Homepage video ---------- */
 .video-section {
     background: linear-gradient(180deg, #FFFFFF 0%, #F4F6F2 45%, #FFFFFF 100%);
