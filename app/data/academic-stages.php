@@ -304,7 +304,7 @@ return [
                     'title'   => 'AKU-EB HSSC',
                     'copy'    => 'Concept-based assessment aligned with national curriculum standards and transparent marking.',
                     'tag'     => 'AKU-EB',
-                    'image'   => 'home/legacy-award.jpg',
+                    'image'   => 'home/legacy-award.png',
                     'alt'     => 'Nasra School plaque marking 75+ years of excellence',
                 ],
                 [

@@ -105,7 +105,7 @@ $legacyPillars = [
             <div class="order-1 lg:col-span-4" data-animate="fade-right">
                 <div class="legacy-frame relative mx-auto max-w-md lg:mx-0 lg:max-w-none">
                     <div class="legacy-frame__media overflow-hidden rounded-2xl">
-                        <?= photo('home/legacy-award.jpg', 'Nasra School campus building', 'aspect-[4/5] w-full sm:aspect-[5/6]') ?>
+                        <?= photo('home/legacy-award.png', 'Nasra School campus building', 'aspect-[4/5] w-full sm:aspect-[5/6]') ?>
                     </div>
                 </div>
             </div>
