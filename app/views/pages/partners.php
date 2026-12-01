@@ -21,7 +21,7 @@ unset($logo);
 
 $mailHref = 'mailto:' . $partnersContact['email']
     . '?subject=' . rawurlencode('Partnership enquiry — Nasra School');
-$telHref = 'tel:' . preg_replace('/[^\d+]/', '', str_replace('-', '', $partnersContact['phone']));
+$telHref = 'tel:' . config('contact.tel');
 ?>
 
 <section class="about-hero about-hero--dark">
@@ -30,7 +30,7 @@ $telHref = 'tel:' . preg_replace('/[^\d+]/', '', str_replace('-', '', $partnersC
         <p class="about-hero__kicker" data-animate="fade-up">Community · Partners</p>
         <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Meaningful collaborations</h1>
         <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
-            Reputable organizations sharing knowledge, resources and time — so Nasra School students and teachers thrive in a fast-paced world.
+            Reputable organizations sharing knowledge, resources and time so Nasra School students and teachers thrive in a fast-paced world.
         </p>
         <div class="about-hero__meta" data-animate="fade-up" data-delay="220">
             <span>STEM</span>
