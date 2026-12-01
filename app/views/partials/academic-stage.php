@@ -1,6 +1,6 @@
 <?php
 /**
- * Shared academic stage page shell — editorial layout.
+ * Shared academic stage page shell — editorial layout with intentional imagery.
  *
  * @var array $stage Stage config from app/data/academic-stages.php
  */
@@ -24,9 +24,17 @@ $experiences = $stage['experiences'];
 $admit       = $stage['admit'];
 $cta         = $stage['cta'];
 $subjects    = $stage['subjects'] ?? null;
-$feature     = $stage['feature'] ?? null;
-$gallery     = $stage['gallery'] ?? [];
+$portrait    = $stage['portrait'] ?? null;
+$scene       = $stage['scene'] ?? null;
 $idPrefix    = preg_replace('/[^a-z0-9]+/', '-', strtolower($stage['slug']));
+
+$experienceHasMedia = false;
+foreach ($experiences['items'] as $expItem) {
+    if (!empty($expItem['image'])) {
+        $experienceHasMedia = true;
+        break;
+    }
+}
 ?>
 
 <section class="acad-hero">
@@ -96,25 +104,8 @@ $idPrefix    = preg_replace('/[^a-z0-9]+/', '-', strtolower($stage['slug']));
 
 <section class="acad-learning" id="<?= e($idPrefix) ?>-learning" aria-labelledby="<?= e($idPrefix) ?>-learning-title">
     <div class="container">
-        <?php if ($feature): ?>
-            <article class="acad-feature">
-                <div class="acad-feature__media" data-animate="fade-right">
-                    <span class="acad-feature__accent" aria-hidden="true"></span>
-                    <div class="acad-feature__frame">
-                        <?= photo($feature[0], $feature[1], 'h-full w-full') ?>
-                    </div>
-                </div>
-                <div class="acad-feature__copy" data-animate="fade-up">
-                    <p class="eyebrow"><?= e($learning['eyebrow']) ?></p>
-                    <h2 id="<?= e($idPrefix) ?>-learning-title" class="section-title mt-4"><?= e($learning['title']) ?></h2>
-                    <p class="mt-4 font-script text-2xl text-primary/70"><?= e($learning['script']) ?></p>
-                    <?php foreach ($learning['paras'] as $pi => $para): ?>
-                        <p class="body-text <?= $pi === 0 ? 'mt-6' : 'mt-4' ?>"><?= e($para) ?></p>
-                    <?php endforeach; ?>
-                </div>
-            </article>
-        <?php else: ?>
-            <div class="max-w-2xl" data-animate="fade-up">
+        <div class="acad-learning__intro<?= $portrait ? ' acad-learning__intro--split' : '' ?>">
+            <div class="acad-learning__copy" data-animate="fade-up">
                 <p class="eyebrow"><?= e($learning['eyebrow']) ?></p>
                 <h2 id="<?= e($idPrefix) ?>-learning-title" class="section-title mt-4"><?= e($learning['title']) ?></h2>
                 <p class="mt-4 font-script text-2xl text-primary/70"><?= e($learning['script']) ?></p>
@@ -122,9 +113,20 @@ $idPrefix    = preg_replace('/[^a-z0-9]+/', '-', strtolower($stage['slug']));
                     <p class="body-text <?= $pi === 0 ? 'mt-6' : 'mt-4' ?>"><?= e($para) ?></p>
                 <?php endforeach; ?>
             </div>
-        <?php endif; ?>
 
-        <ul class="acad-points<?= $feature ? ' acad-points--below' : '' ?>">
+            <?php if ($portrait): ?>
+                <figure class="acad-portrait" data-animate="fade-up" data-delay="100">
+                    <div class="acad-portrait__frame">
+                        <?= photo($portrait['image'], $portrait['alt'], 'h-full w-full') ?>
+                    </div>
+                    <?php if (!empty($portrait['caption'])): ?>
+                        <figcaption class="acad-portrait__caption"><?= e($portrait['caption']) ?></figcaption>
+                    <?php endif; ?>
+                </figure>
+            <?php endif; ?>
+        </div>
+
+        <ul class="acad-points<?= $portrait ? ' acad-points--below' : '' ?>">
             <?php foreach ($learning['items'] as $i => [$icon, $title, $copy]): ?>
                 <li class="acad-points__item" data-animate="fade-up" data-delay="<?= min($i * 40, 200) ?>">
                     <span class="acad-points__num" aria-hidden="true"></span>
@@ -138,7 +140,21 @@ $idPrefix    = preg_replace('/[^a-z0-9]+/', '-', strtolower($stage['slug']));
     </div>
 </section>
 
-<section class="acad-stories" aria-labelledby="<?= e($idPrefix) ?>-exp-title">
+<?php if ($scene): ?>
+<section class="acad-scene" aria-labelledby="<?= e($idPrefix) ?>-scene-title">
+    <div class="acad-scene__media" aria-hidden="true">
+        <?= photo($scene['image'], '', 'h-full w-full') ?>
+    </div>
+    <div class="acad-scene__scrim" aria-hidden="true"></div>
+    <div class="container acad-scene__content" data-animate="fade-up">
+        <p class="acad-scene__eyebrow"><?= e($scene['eyebrow']) ?></p>
+        <h2 id="<?= e($idPrefix) ?>-scene-title" class="acad-scene__title"><?= e($scene['title']) ?></h2>
+        <p class="acad-scene__copy"><?= e($scene['copy']) ?></p>
+    </div>
+</section>
+<?php endif; ?>
+
+<section class="acad-stories<?= $experienceHasMedia ? ' acad-stories--rich' : '' ?>" aria-labelledby="<?= e($idPrefix) ?>-exp-title">
     <div class="container">
         <div class="acad-stories__head" data-animate="fade-up">
             <p class="eyebrow"><?= e($experiences['eyebrow']) ?></p>
@@ -168,24 +184,6 @@ $idPrefix    = preg_replace('/[^a-z0-9]+/', '-', strtolower($stage['slug']));
         </div>
     </div>
 </section>
-
-<?php if ($gallery): ?>
-<section class="acad-gallery" aria-label="<?= e($stage['label']) ?> in pictures">
-    <div class="container">
-        <div class="acad-gallery__head" data-animate="fade-up">
-            <p class="eyebrow">In pictures</p>
-            <h2 class="section-title mt-3"><?= e($stage['label']) ?> life at Nasra</h2>
-        </div>
-        <div class="acad-gallery__mosaic" data-animate="fade-up" data-delay="80">
-            <?php foreach ($gallery as $gi => [$gSrc, $gAlt]): ?>
-                <figure class="acad-gallery__item<?= $gi === 0 ? ' acad-gallery__item--lead' : '' ?>">
-                    <?= photo($gSrc, $gAlt, 'h-full w-full') ?>
-                </figure>
-            <?php endforeach; ?>
-        </div>
-    </div>
-</section>
-<?php endif; ?>
 
 <section class="acad-admit" id="<?= e($idPrefix) ?>-admit" aria-labelledby="<?= e($idPrefix) ?>-admit-title">
     <div class="container acad-admit__inner" data-animate="fade-up">

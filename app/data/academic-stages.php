@@ -2,6 +2,12 @@
 /**
  * Shared academics stage configs — Pre-Primary through Higher Secondary.
  *
+ * Imagery rules:
+ * - hero: stage identity only
+ * - portrait: one learning-section photo (never reuse hero)
+ * - scene: one full-bleed moment with a real caption
+ * - experience images: only for lived programme moments (not admissions FAQs)
+ *
  * @return array<string, array<string, mixed>>
  */
 
@@ -14,11 +20,17 @@ return [
         'lede'        => 'Early Childhood Education Development (ECED) at Nasra — play, stories, art, music and outdoor wonder for ages 2.5 to 5.5.',
         'meta'        => ['ECED', 'Ages 2.5–5.5', 'Play-based'],
         'hero_image'  => 'home/pre-primary.jpg',
-        'feature'     => ['home/creativity.jpg', 'Pre-Primary creativity and classroom life at Nasra School'],
-        'gallery'     => [
-            ['home/pre-primary.jpg', 'Young Nasra learners in Pre-Primary'],
-            ['facilities/classroom.webp', 'Bright classroom spaces for early years'],
-            ['home/sports-girl.jpg', 'Play and movement for growing bodies'],
+        'portrait'    => [
+            'image'   => 'home/creativity.jpg',
+            'alt'     => 'Pre-Primary pupils showing painted hands after art class',
+            'caption' => 'Free-hand art and music are not extras — they are how young Nasrarians find their voice before Primary.',
+        ],
+        'scene'       => [
+            'image'   => 'home/sportsmanship.jpg',
+            'alt'     => 'Nasra students celebrating together on the sports field',
+            'eyebrow' => 'Body, mind, belonging',
+            'title'   => 'Play that teaches more than games',
+            'copy'    => 'From sandbox and swings to Sports Day races and PT displays — physical play builds cooperation, courage, and the joy of belonging early.',
         ],
         'levels'      => [
             'eyebrow' => 'Pre-Primary levels',
@@ -52,9 +64,28 @@ return [
             'title'   => 'Body, mind, and stage',
             'lead'    => 'Holistic education for balanced excellence — physical activity, focus, and creative showcases.',
             'items'   => [
-                ['eyebrow' => 'Holistic growth', 'title' => 'Sports & games', 'copy' => 'Individual and group play that builds a lithe body and a curious mind — team spirit, respect, and cooperation from the start. The annual Pre-Primary Sports Day brings team races, PT displays, and joyful performances families remember.', 'tag' => 'Sports Day · PT displays', 'image' => 'home/sportsmanship.jpg', 'alt' => 'Sports and play at Nasra School'],
-                ['eyebrow' => 'Senior Prep', 'title' => 'Karate', 'copy' => 'A professional karate teacher hosts bi-weekly sessions for Senior Prep students — discipline, coordination, and confidence in equal measure.', 'tag' => 'Bi-weekly sessions', 'image' => 'facilities/sports.webp', 'alt' => 'Physical training and sports facilities'],
-                ['eyebrow' => 'Year’s end', 'title' => 'Annual Project Day', 'copy' => 'Art, maths, and science projects on display — creativity and year-long progress from our ECED programme. Parents, management, and staff are welcome to celebrate with us.', 'tag' => 'Art · Maths · Science', 'image' => 'home/creativity.jpg', 'alt' => 'Creative projects and student work'],
+                [
+                    'eyebrow' => 'Holistic growth',
+                    'title'   => 'Sports & games',
+                    'copy'    => 'Individual and group play that builds a lithe body and a curious mind — team spirit, respect, and cooperation from the start. The annual Pre-Primary Sports Day brings team races, PT displays, and joyful performances families remember.',
+                    'tag'     => 'Sports Day · PT displays',
+                    'image'   => 'home/sports-girl.jpg',
+                    'alt'     => 'Nasra student athlete on the campus sports court',
+                ],
+                [
+                    'eyebrow' => 'Senior Prep',
+                    'title'   => 'Karate',
+                    'copy'    => 'A professional karate teacher hosts bi-weekly sessions for Senior Prep students — discipline, coordination, and confidence in equal measure.',
+                    'tag'     => 'Bi-weekly sessions',
+                ],
+                [
+                    'eyebrow' => 'Year’s end',
+                    'title'   => 'Annual Project Day',
+                    'copy'    => 'Art, maths, and science projects on display — creativity and year-long progress from our ECED programme. Parents, management, and staff are welcome to celebrate with us.',
+                    'tag'     => 'Art · Maths · Science',
+                    'image'   => 'facilities/library.webp',
+                    'alt'     => 'Students and faculty gathered around project work at Nasra',
+                ],
             ],
         ],
         'admit'       => [
@@ -71,15 +102,21 @@ return [
         'slug'        => 'primary',
         'label'       => 'Primary',
         'kicker'      => 'Academics · Primary',
-        'title'       => 'Primary education at Nasra',
-        'lede'        => 'Ages 5–9 — a strong foundation through literacy, numeracy and key skills, with cognitive, social, physical and moral growth together.',
+        'title'       => 'The years that make everything after possible',
+        'lede'        => 'Ages 5–9 — literacy, numeracy and key skills, with cognitive, social, physical and moral growth kept in the same conversation.',
         'meta'        => ['Ages 5–9', 'Class 1+', 'Holistic'],
         'hero_image'  => 'home/primary.jpg',
-        'feature'     => ['facilities/classroom.webp', 'Primary classrooms at Nasra School'],
-        'gallery'     => [
-            ['home/primary.jpg', 'Primary students at Nasra School'],
-            ['facilities/library.webp', 'Reading and library time'],
-            ['home/leadership.jpg', 'Growing confidence in the primary years'],
+        'portrait'    => [
+            'image'   => 'facilities/digital-learning.jpg',
+            'alt'     => 'Primary-age Nasra students working at computers',
+            'caption' => 'Literacy, numeracy and key skills share the same foundation — including confidence with tools of modern learning.',
+        ],
+        'scene'       => [
+            'image'   => 'home/leadership.jpg',
+            'alt'     => 'Nasra students presenting with confidence at the podium',
+            'eyebrow' => 'Whole-child Primary',
+            'title'   => 'Cognitive, social, physical, moral',
+            'copy'    => 'We treat character and classroom skill as one programme — so children leave Primary ready for Secondary, not only tested for it.',
         ],
         'subjects'    => [
             'eyebrow' => 'Primary curriculum',
@@ -118,9 +155,9 @@ return [
             'title'   => 'How entry works',
             'lead'    => 'Open for Class 1; advanced classes considered by need and seat availability.',
             'items'   => [
-                ['eyebrow' => 'Entry point', 'title' => 'Class 1', 'copy' => 'Nasra School is open for admissions for students of Class 1.', 'tag' => 'Primary', 'image' => 'home/primary.jpg', 'alt' => 'Primary learners at Nasra'],
-                ['eyebrow' => 'Advanced classes', 'title' => 'Need & seats', 'copy' => 'Students belonging to more advanced classes may be considered based on need and availability of open seats.', 'tag' => 'Case by case', 'image' => 'facilities/library.webp', 'alt' => 'Learning spaces across primary'],
-                ['eyebrow' => 'Next step', 'title' => 'Talk to admissions', 'copy' => 'Contact us for relevant details and Admissions Office information for your preferred campus.', 'tag' => 'Enquire', 'image' => 'facilities/campus-overview.webp', 'alt' => 'Nasra School campus'],
+                ['eyebrow' => 'Entry point', 'title' => 'Class 1', 'copy' => 'Nasra School is open for admissions for students of Class 1.', 'tag' => 'Primary'],
+                ['eyebrow' => 'Advanced classes', 'title' => 'Need & seats', 'copy' => 'Students belonging to more advanced classes may be considered based on need and availability of open seats.', 'tag' => 'Case by case'],
+                ['eyebrow' => 'Next step', 'title' => 'Talk to admissions', 'copy' => 'Contact us for relevant details and Admissions Office information for your preferred campus.', 'tag' => 'Enquire'],
             ],
         ],
         'admit'       => [
@@ -137,15 +174,21 @@ return [
         'slug'        => 'secondary',
         'label'       => 'Secondary',
         'kicker'      => 'Academics · Secondary',
-        'title'       => 'Secondary education at Nasra',
-        'lede'        => 'Ages 10.5–15.5 — a comprehensive overview of subjects with room to specialise toward scientific or general preferences and diverse higher education options.',
+        'title'       => 'Breadth first — then a path that fits',
+        'lede'        => 'Ages 10.5–15.5 — a wide subject map, then room to lean scientific or general, keeping higher-education options open.',
         'meta'        => ['Ages 10.5–15.5', 'Class 6+', 'Specialisation'],
         'hero_image'  => 'home/secondary.jpg',
-        'feature'     => ['facilities/science-lab.webp', 'Secondary science learning at Nasra School'],
-        'gallery'     => [
-            ['home/secondary.jpg', 'Secondary students at Nasra School'],
-            ['facilities/computer-lab.webp', 'Computer studies and digital skills'],
-            ['home/sportsmanship.jpg', 'Teamwork beyond the classroom'],
+        'portrait'    => [
+            'image'   => 'facilities/computer-lab.webp',
+            'alt'     => 'Secondary students in a Nasra computing and robotics session',
+            'caption' => 'Computer Science sits beside art, music and community service — breadth first, then a path that fits.',
+        ],
+        'scene'       => [
+            'image'   => 'facilities/stem.webp',
+            'alt'     => 'STEM and robotics learning across Nasra Secondary',
+            'eyebrow' => 'Specialisation begins',
+            'title'   => 'Scientific preference or general path',
+            'copy'    => 'Secondary keeps the map wide, then helps each learner choose depth — without closing doors to university routes they have not yet imagined.',
         ],
         'subjects'    => [
             'eyebrow' => 'Secondary curriculum',
@@ -184,9 +227,9 @@ return [
             'title'   => 'How entry works',
             'lead'    => 'Open for Class 6; advanced classes considered by need and seat availability.',
             'items'   => [
-                ['eyebrow' => 'Entry point', 'title' => 'Class 6', 'copy' => 'At the Secondary level, Nasra School is open for admissions for students of Class 6.', 'tag' => 'Secondary', 'image' => 'home/secondary.jpg', 'alt' => 'Secondary students at Nasra'],
-                ['eyebrow' => 'Advanced classes', 'title' => 'Need & seats', 'copy' => 'Students belonging to more advanced classes may be considered based on need and availability of open seats.', 'tag' => 'Case by case', 'image' => 'facilities/computer-lab.webp', 'alt' => 'Computer lab at Nasra School'],
-                ['eyebrow' => 'Next step', 'title' => 'Talk to admissions', 'copy' => 'Contact us for relevant details and Admissions Office information for your preferred campus.', 'tag' => 'Enquire', 'image' => 'facilities/science-lab.webp', 'alt' => 'Science lab learning'],
+                ['eyebrow' => 'Entry point', 'title' => 'Class 6', 'copy' => 'At the Secondary level, Nasra School is open for admissions for students of Class 6.', 'tag' => 'Secondary'],
+                ['eyebrow' => 'Advanced classes', 'title' => 'Need & seats', 'copy' => 'Students belonging to more advanced classes may be considered based on need and availability of open seats.', 'tag' => 'Case by case'],
+                ['eyebrow' => 'Next step', 'title' => 'Talk to admissions', 'copy' => 'Contact us for relevant details and Admissions Office information for your preferred campus.', 'tag' => 'Enquire'],
             ],
         ],
         'admit'       => [
@@ -203,15 +246,21 @@ return [
         'slug'        => 'higher-secondary',
         'label'       => 'Higher Secondary',
         'kicker'      => 'Academics · Higher Secondary',
-        'title'       => 'Higher Secondary · AKU-EB HSSC',
-        'lede'        => 'The Aga Khan University Examination Board’s Higher Secondary School Certificate programme — conceptual learning and higher-order skills for university and professional life.',
+        'title'       => 'AKU-EB HSSC — built for university life',
+        'lede'        => 'The Aga Khan University Examination Board’s Higher Secondary School Certificate — conceptual learning and higher-order skills for the next decade, not only the next paper.',
         'meta'        => ['AKU-EB HSSC', '2 years', '4 + 3 subjects'],
         'hero_image'  => 'home/higher-secondary.jpg',
-        'feature'     => ['facilities/stem.webp', 'Higher Secondary STEM pathways at Nasra School'],
-        'gallery'     => [
-            ['home/higher-secondary.jpg', 'Higher Secondary students at Nasra'],
-            ['facilities/robotics-lab.jpg', 'Robotics and advanced learning labs'],
-            ['facilities/digital-learning.jpg', 'Digital learning for university readiness'],
+        'portrait'    => [
+            'image'   => 'facilities/robotics-lab.jpg',
+            'alt'     => 'Higher Secondary students in a focused digital learning lab',
+            'caption' => 'Elective combinations are chosen once — then practised with the seriousness of a university pathway.',
+        ],
+        'scene'       => [
+            'image'   => 'facilities/digital-learning.jpg',
+            'alt'     => 'Students engaged in computer studies at Nasra School',
+            'eyebrow' => '21st-century readiness',
+            'title'   => 'Conceptual learning, higher-order skill',
+            'copy'    => 'AKU-EB HSSC emphasises application over rote recall — the same muscle students need in university seminars, labs, and professional life.',
         ],
         'subjects'    => [
             'eyebrow' => 'Choice of subjects',
@@ -250,9 +299,30 @@ return [
             'title'   => 'Excellence, year after year',
             'lead'    => 'ETNS students continue to attain academic excellence; many have achieved high positions under dedicated faculty guidance.',
             'items'   => [
-                ['eyebrow' => 'Board', 'title' => 'AKU-EB HSSC', 'copy' => 'Concept-based assessment aligned with national curriculum standards and transparent marking.', 'tag' => 'AKU-EB', 'image' => 'home/higher-secondary.jpg', 'alt' => 'Higher Secondary at Nasra School'],
-                ['eyebrow' => 'Electives', 'title' => 'Wide choice', 'copy' => 'Civics, Comp Sci, Economics, Education, Geography, Math, Islamic Studies, Islamic History, English Literature, Psychology, Sociology, Statistics, Urdu Literature, Fine Arts.', 'tag' => 'Options', 'image' => 'facilities/stem.webp', 'alt' => 'STEM and elective pathways'],
-                ['eyebrow' => 'Outcome', 'title' => 'University ready', 'copy' => 'A platform built for success in university education and professional life in the 21st century.', 'tag' => 'Next step', 'image' => 'facilities/digital-learning.jpg', 'alt' => 'Preparing for university and careers'],
+                [
+                    'eyebrow' => 'Board',
+                    'title'   => 'AKU-EB HSSC',
+                    'copy'    => 'Concept-based assessment aligned with national curriculum standards and transparent marking.',
+                    'tag'     => 'AKU-EB',
+                    'image'   => 'home/legacy-award.jpg',
+                    'alt'     => 'Nasra School plaque marking 75+ years of excellence',
+                ],
+                [
+                    'eyebrow' => 'Electives',
+                    'title'   => 'Wide choice',
+                    'copy'    => 'Civics, Comp Sci, Economics, Education, Geography, Math, Islamic Studies, Islamic History, English Literature, Psychology, Sociology, Statistics, Urdu Literature, Fine Arts.',
+                    'tag'     => 'Options',
+                    'image'   => 'facilities/stem.webp',
+                    'alt'     => 'STEM elective pathways for Higher Secondary students',
+                ],
+                [
+                    'eyebrow' => 'Outcome',
+                    'title'   => 'University ready',
+                    'copy'    => 'A platform built for success in university education and professional life in the 21st century.',
+                    'tag'     => 'Next step',
+                    'image'   => 'home/leadership.jpg',
+                    'alt'     => 'Higher Secondary students presenting with confidence',
+                ],
             ],
         ],
         'admit'       => [
