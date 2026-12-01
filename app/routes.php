@@ -13,6 +13,7 @@ $pages = [
     '/about/board-of-trustees' => ['board-of-trustees', 'Board of Trustees', 'Meet the Board of Trustees of Nasra School lifelong advocates of education guiding the school since 1949.'],
     '/about/faculty'           => ['faculty', 'Faculty', 'Meet Nasra School’s teaching faculty over 550 educators, continuous professional development, and campus academic leadership across Karachi.'],
     '/about/facilities'        => ['facilities', 'Facilities', 'Explore Nasra School facilities modern classrooms, computer labs, digital library, robotics & STEM, sports grounds and student wellbeing across campuses.'],
+    '/academics/pre-primary'   => ['pre-primary', 'Pre-Primary', 'Nasra School Pre-Primary ECED for ages 2.5–5.5 play-based learning, sports, karate, Project Day and admissions guidance.'],
     '/campus-life/activities-calendar' => ['activities-calendar', 'Activities Calendar', 'Nasra School academic year activities calendar sports, arts, assemblies, community days and holidays across campuses.'],
     '/campus-life/sports'      => ['sports', 'Sports', 'Sports at Nasra School cricket, table tennis and girls’ throwball tournaments, Play for Peace, and Hall of Fame alumni Wasim Bari and Arif Khan.'],
     '/careers'                 => ['careers', 'Careers', 'Join the Nasra School family apply online for teaching and staff roles across our Karachi campuses.'],
