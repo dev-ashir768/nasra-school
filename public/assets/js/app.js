@@ -304,8 +304,15 @@ $(function () {
             $slides.eq(index).addClass('is-active').removeAttr('aria-hidden');
             $thumbs.removeClass('is-active').attr('aria-pressed', 'false');
             const $active = $thumbs.eq(index).addClass('is-active').attr('aria-pressed', 'true');
-            if ($rail.length && $active.length && $active[0].scrollIntoView) {
-                $active[0].scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+            if ($rail.length && $active.length) {
+                const rail = $rail[0];
+                const thumb = $active[0];
+                const target = thumb.offsetLeft - (rail.clientWidth - thumb.offsetWidth) / 2;
+                if (typeof rail.scrollTo === 'function') {
+                    rail.scrollTo({ left: Math.max(0, target), behavior: reduceMotion ? 'auto' : 'smooth' });
+                } else {
+                    rail.scrollLeft = Math.max(0, target);
+                }
             }
         }
 
