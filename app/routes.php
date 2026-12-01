@@ -20,6 +20,7 @@ $pages = [
     '/campus-life/activities-calendar' => ['activities-calendar', 'Activities Calendar', 'Nasra School academic year activities calendar sports, arts, assemblies, community days and holidays across campuses.'],
     '/campus-life/sports'      => ['sports', 'Sports', 'Sports at Nasra School cricket, table tennis and girls’ throwball tournaments, Play for Peace, and Hall of Fame alumni Wasim Bari and Arif Khan.'],
     '/careers'                 => ['careers', 'Careers', 'Join the Nasra School family apply online for teaching and staff roles across our Karachi campuses.'],
+    '/community/partners'      => ['partners', 'Partners', 'Nasra School partnerships — collaborations, mentors and sponsors creating learning experiences for students and teachers across Karachi.'],
     '/community/alumni'        => ['alumni', 'Alumni', 'Notable Nasrarians, alumni voices, and how to register your interest in the Nasra School alumni network.'],
     '/contact'                 => ['contact', 'Contact Us', 'Contact Nasra School Head Office and five Karachi campuses addresses, phones, Google Maps directions and visit requests.'],
     '/contact-us'              => ['contact', 'Contact Us', 'Contact Nasra School Head Office and five Karachi campuses addresses, phones, Google Maps directions and visit requests.'],
