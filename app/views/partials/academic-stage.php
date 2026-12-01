@@ -104,18 +104,9 @@ foreach ($experiences['items'] as $expItem) {
 
 <section class="acad-learning" id="<?= e($idPrefix) ?>-learning" aria-labelledby="<?= e($idPrefix) ?>-learning-title">
     <div class="container">
-        <div class="acad-learning__intro<?= $portrait ? ' acad-learning__intro--split' : '' ?>">
-            <div class="acad-learning__copy" data-animate="fade-up">
-                <p class="eyebrow"><?= e($learning['eyebrow']) ?></p>
-                <h2 id="<?= e($idPrefix) ?>-learning-title" class="section-title mt-4"><?= e($learning['title']) ?></h2>
-                <p class="mt-4 font-script text-2xl text-primary/70"><?= e($learning['script']) ?></p>
-                <?php foreach ($learning['paras'] as $pi => $para): ?>
-                    <p class="body-text <?= $pi === 0 ? 'mt-6' : 'mt-4' ?>"><?= e($para) ?></p>
-                <?php endforeach; ?>
-            </div>
-
+        <div class="acad-learning__spread<?= $portrait ? ' acad-learning__spread--media' : '' ?>">
             <?php if ($portrait): ?>
-                <figure class="acad-portrait" data-animate="fade-up" data-delay="100">
+                <figure class="acad-portrait" data-animate="fade-up">
                     <div class="acad-portrait__frame">
                         <?= photo($portrait['image'], $portrait['alt'], 'h-full w-full') ?>
                     </div>
@@ -124,19 +115,34 @@ foreach ($experiences['items'] as $expItem) {
                     <?php endif; ?>
                 </figure>
             <?php endif; ?>
+
+            <div class="acad-learning__copy" data-animate="fade-up" data-delay="<?= $portrait ? '100' : '0' ?>">
+                <p class="eyebrow"><?= e($learning['eyebrow']) ?></p>
+                <h2 id="<?= e($idPrefix) ?>-learning-title" class="section-title mt-4"><?= e($learning['title']) ?></h2>
+                <p class="acad-learning__script font-script"><?= e($learning['script']) ?></p>
+                <?php foreach ($learning['paras'] as $pi => $para): ?>
+                    <p class="acad-learning__para"><?= e($para) ?></p>
+                <?php endforeach; ?>
+            </div>
         </div>
 
-        <ul class="acad-points<?= $portrait ? ' acad-points--below' : '' ?>">
-            <?php foreach ($learning['items'] as $i => [$icon, $title, $copy]): ?>
-                <li class="acad-points__item" data-animate="fade-up" data-delay="<?= min($i * 40, 200) ?>">
-                    <span class="acad-points__num" aria-hidden="true"></span>
-                    <div>
-                        <h3 class="acad-points__title"><?= e($title) ?></h3>
-                        <p class="acad-points__copy"><?= e($copy) ?></p>
-                    </div>
-                </li>
-            <?php endforeach; ?>
-        </ul>
+        <div class="acad-pillars" data-animate="fade-up">
+            <div class="acad-pillars__head">
+                <p class="acad-pillars__kicker">Inside the day</p>
+                <p class="acad-pillars__count" aria-hidden="true"><?= str_pad((string) count($learning['items']), 2, '0', STR_PAD_LEFT) ?></p>
+            </div>
+            <ol class="acad-pillars__list">
+                <?php foreach ($learning['items'] as $i => [$icon, $title, $copy]): ?>
+                    <li class="acad-pillar" data-animate="fade-up" data-delay="<?= min($i * 45, 220) ?>">
+                        <span class="acad-pillar__index" aria-hidden="true"><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
+                        <div class="acad-pillar__body">
+                            <h3 class="acad-pillar__title"><?= e($title) ?></h3>
+                            <p class="acad-pillar__copy"><?= e($copy) ?></p>
+                        </div>
+                    </li>
+                <?php endforeach; ?>
+            </ol>
+        </div>
     </div>
 </section>
 
