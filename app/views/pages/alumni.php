@@ -20,7 +20,7 @@ $registerIsMail = $contactEmail !== '';
         <p class="about-hero__kicker" data-animate="fade-up">Alumni</p>
         <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Once a Nasrarian, always</h1>
         <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
-            From these classrooms to stages, stadiums, courtrooms and labs — reconnect with your alma mater and the network that grew with you.
+            From these classrooms to stages, stadiums, courtrooms and labs reconnect with your alma mater and the network that grew with you.
         </p>
         <div class="about-hero__meta" data-animate="fade-up" data-delay="220">
             <span>Since 1949</span>
