@@ -19,6 +19,7 @@ $pages = [
     '/academics/higher-secondary' => ['higher-secondary', 'Higher Secondary', 'Nasra School AKU-EB HSSC — conceptual learning, elective streams and university-ready higher secondary education.'],
     '/campus-life/activities-calendar' => ['activities-calendar', 'Activities Calendar', 'Nasra School academic year activities calendar sports, arts, assemblies, community days and holidays across campuses.'],
     '/campus-life/sports'      => ['sports', 'Sports', 'Sports at Nasra School cricket, table tennis and girls’ throwball tournaments, Play for Peace, and Hall of Fame alumni Wasim Bari and Arif Khan.'],
+    '/admissions/admission-process' => ['admission-process', 'Admission Process', 'Nasra School admission process — documents, tests, interviews, fees to confirm a seat, and transfer guidance for parents.'],
     '/careers'                 => ['careers', 'Careers', 'Join the Nasra School family apply online for teaching and staff roles across our Karachi campuses.'],
     '/community/partners'      => ['partners', 'Partners', 'Nasra School partnerships — collaborations, mentors and sponsors creating learning experiences for students and teachers across Karachi.'],
     '/community/alumni'        => ['alumni', 'Alumni', 'Notable Nasrarians, alumni voices, and how to register your interest in the Nasra School alumni network.'],

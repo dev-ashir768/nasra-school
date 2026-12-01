@@ -1229,6 +1229,222 @@ html.drawer-open { overflow: hidden; }
     margin-top: 1.75rem;
 }
 
+/* ---------- Admission Process ---------- */
+.adm-pillars {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+.adm-pillars__item {
+    padding: 0.45rem 0.8rem;
+    border: 1px solid #d7e3db;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #00331A;
+    background: #f4f7f5;
+}
+
+.adm-process {
+    background: #fff;
+    scroll-margin-top: 1.5rem;
+}
+.adm-rail {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 46rem;
+    margin-inline: auto;
+}
+.adm-rail__step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 1rem 1.25rem;
+    padding-bottom: 2rem;
+}
+.adm-rail__step:last-child {
+    padding-bottom: 0;
+}
+.adm-rail__step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 1.15rem;
+    top: 2.5rem;
+    bottom: 0;
+    width: 2px;
+    background: #d7e3db;
+}
+.adm-rail__marker {
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 999px;
+    background: #004D26;
+    color: #FFCC00;
+    font-weight: 800;
+    font-size: 0.95rem;
+    display: grid;
+    place-items: center;
+    position: relative;
+    z-index: 1;
+}
+.adm-rail__title {
+    margin: 0.15rem 0 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #00331A;
+    line-height: 1.35;
+}
+.adm-rail__lede {
+    margin: 0.55rem 0 0;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #5C5C5C;
+}
+.adm-rail__list {
+    margin: 0.85rem 0 0;
+    padding-left: 1.1rem;
+    color: #5C5C5C;
+    font-size: 0.98rem;
+    line-height: 1.65;
+}
+.adm-rail__list li + li {
+    margin-top: 0.35rem;
+}
+
+.adm-policy {
+    background: #f4f7f5;
+}
+.adm-policy__bullets {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: #5C5C5C;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+.adm-policy__bullets li + li {
+    margin-top: 0.45rem;
+}
+.adm-policy__panel {
+    background: #fff;
+    border: 1px solid #e3ebe6;
+    border-radius: 14px;
+    padding: 1.5rem 1.35rem;
+}
+.adm-policy__panel-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #00331A;
+}
+.adm-policy__panel-lede {
+    margin: 0.55rem 0 0;
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: #5C5C5C;
+}
+.adm-payments {
+    list-style: none;
+    margin: 1.15rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.55rem;
+}
+.adm-payments li {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid #e3ebe6;
+    border-radius: 10px;
+    font-weight: 600;
+    color: #00331A;
+    font-size: 0.95rem;
+}
+.adm-payments li::before {
+    content: "";
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: #004D26;
+    flex-shrink: 0;
+}
+.adm-notes {
+    list-style: none;
+    margin: 1.1rem 0 0;
+    padding: 0.85rem 1rem;
+    border-left: 3px solid #FFCC00;
+    background: #fffdf3;
+    color: #5C5C5C;
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+.adm-notes li + li {
+    margin-top: 0.4rem;
+}
+
+.adm-transfer__list {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: #5C5C5C;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+.adm-transfer__list li + li {
+    margin-top: 0.55rem;
+}
+
+.adm-cta {
+    background: linear-gradient(165deg, #004D26 0%, #00331A 55%, #002616 100%);
+    color: #fff;
+    padding: clamp(3.5rem, 8vw, 5rem) 0;
+    position: relative;
+    overflow: hidden;
+}
+.adm-cta::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #FFCC00 28%, #FFCC00 72%, transparent);
+}
+.adm-cta__panel {
+    position: relative;
+    max-width: 40rem;
+}
+.adm-cta__lede {
+    margin: 1rem 0 0;
+    max-width: 34rem;
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.75);
+}
+.adm-cta__detail {
+    margin: 1.15rem 0 0;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+.adm-cta__detail a {
+    color: #FFCC00;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.adm-cta__detail a:hover {
+    color: #fff;
+}
+.adm-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+}
+
 /* ---------- Homepage video ---------- */
 .video-section {
     background: linear-gradient(180deg, #FFFFFF 0%, #F4F6F2 45%, #FFFFFF 100%);
