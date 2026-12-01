@@ -20,7 +20,7 @@ $registerIsMail = $contactEmail !== '';
         <p class="about-hero__kicker" data-animate="fade-up">Alumni</p>
         <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Once a Nasrarian, always</h1>
         <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
-            From these classrooms to stages, stadiums, courtrooms and labs reconnect with your alma mater and the network that grew with you.
+            From these classrooms to stages, stadiums, courtrooms and labs — reconnect with your alma mater and the network that grew with you.
         </p>
         <div class="about-hero__meta" data-animate="fade-up" data-delay="220">
             <span>Since 1949</span>
@@ -104,36 +104,22 @@ $registerIsMail = $contactEmail !== '';
 </section>
 
 <section id="register" class="alumni-hub-register" aria-labelledby="alumni-register-title">
-    <div class="container alumni-hub-register__inner" data-animate="fade-up">
-        <div>
-            <p class="eyebrow !text-accent">Join the network</p>
-            <h2 id="alumni-register-title" class="section-title mt-4 !text-white">Register as Alumni</h2>
-            <p class="mt-4 max-w-xl text-white/75">
-                Online registration is coming soon. Meanwhile, email us to reconnect — tell us your name, campus, and graduating year.
-            </p>
-            <p class="alumni-hub-register__chip mt-4">Coming soon</p>
-        </div>
+    <div class="container alumni-hub-register__panel" data-animate="fade-up">
+        <p class="eyebrow !text-accent">Join the network</p>
+        <h2 id="alumni-register-title" class="section-title mt-4 !text-white">Register as Alumni</h2>
+        <p class="alumni-hub-register__lede">
+            Online registration is coming soon. Meanwhile, email us to reconnect — tell us your name, campus, and graduating year.
+        </p>
+        <p class="alumni-hub-register__chip">Coming soon</p>
         <div class="alumni-hub-register__actions">
-            <a href="<?= e($registerHref) ?>" class="btn btn-accent"<?= $registerIsMail ? '' : '' ?>>
+            <a href="<?= e($registerHref) ?>" class="btn btn-accent">
                 <?= $registerIsMail ? 'Email alumni desk' : 'Contact Us' ?>
                 <i class="fa-solid fa-arrow-right"></i>
             </a>
-            <?php if ($registerIsMail): ?>
-                <a href="<?= base_url('contact') ?>" class="btn btn-outline !border-white/40 !text-white hover:!bg-white hover:!text-primary">Contact page</a>
-            <?php endif; ?>
-        </div>
-    </div>
-</section>
-
-<section class="about-cta">
-    <div class="container about-cta__inner" data-animate="fade-up">
-        <div>
-            <h2 class="section-title !text-white">Still exploring Nasra?</h2>
-            <p class="mt-3 max-w-lg text-white/75">Learn our story or get in touch with a campus.</p>
-        </div>
-        <div class="about-cta__actions">
             <a href="<?= base_url('about') ?>" class="btn btn-outline !border-white/40 !text-white hover:!bg-white hover:!text-primary">About Us</a>
-            <a href="<?= base_url('contact') ?>" class="btn btn-accent">Contact Us <i class="fa-solid fa-arrow-right"></i></a>
+            <?php if ($registerIsMail): ?>
+                <a href="<?= base_url('contact') ?>" class="btn btn-outline !border-white/40 !text-white hover:!bg-white hover:!text-primary">Contact</a>
+            <?php endif; ?>
         </div>
     </div>
 </section>
