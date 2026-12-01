@@ -281,10 +281,16 @@ $campusPillars = [
                     </div>
                 <?php endforeach; ?>
                 <div class="ss-mosaic__logo" aria-hidden="true" data-mosaic-crest>
-                    <svg class="ss-mosaic__ring" viewBox="0 0 100 100" focusable="false">
-                        <circle cx="50" cy="50" r="46" fill="none" pathLength="100" />
+                    <span class="ss-mosaic__glow"></span>
+                    <svg class="ss-mosaic__orbit" viewBox="0 0 100 100" focusable="false">
+                        <circle cx="50" cy="50" r="47" fill="none" pathLength="100" />
                     </svg>
-                    <img src="<?= asset('images/branding/logo.webp') ?>" alt="" width="96" height="96" loading="lazy" decoding="async">
+                    <svg class="ss-mosaic__ring" viewBox="0 0 100 100" focusable="false">
+                        <circle cx="50" cy="50" r="44" fill="none" pathLength="100" />
+                    </svg>
+                    <span class="ss-mosaic__disc">
+                        <img src="<?= asset('images/branding/logo.webp') ?>" alt="" width="96" height="96" loading="lazy" decoding="async">
+                    </span>
                 </div>
             </div>
             <p class="mt-5 text-center font-script text-2xl text-primary/70 lg:text-left">Life beyond the classroom</p>

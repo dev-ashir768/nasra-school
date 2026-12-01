@@ -74,7 +74,7 @@ $(function () {
         $animated.addClass('is-visible');
     }
 
-    // ---------- Mosaic crest ring (one-shot) ----------
+    // ---------- Mosaic crest (scale-in + ring draw + living glow) ----------
     (function mosaicCrest() {
         const crest = document.querySelector('[data-mosaic-crest]');
         if (!crest) return;
@@ -87,8 +87,11 @@ $(function () {
         const io = new IntersectionObserver(function (entries) {
             if (!entries.some(function (e) { return e.isIntersecting; })) return;
             io.disconnect();
-            crest.classList.add('is-drawn');
-        }, { threshold: 0.4 });
+            // Let mosaic settle, then play the crest beat
+            window.setTimeout(function () {
+                crest.classList.add('is-drawn');
+            }, 180);
+        }, { threshold: 0.45, rootMargin: '0px 0px -8% 0px' });
         io.observe(crest);
     })();
 
