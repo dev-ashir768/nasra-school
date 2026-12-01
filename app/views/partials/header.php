@@ -165,7 +165,7 @@ $navRight = array_slice($navLinks, $navMid, null, true);
             </button>
         </div>
 
-        <nav class="drawer-panel__nav" aria-label="Mobile">
+        <nav class="drawer-panel__nav" aria-label="Mobile" data-lenis-prevent>
             <ul class="drawer-nav">
                 <?php foreach ($navLinks as $label => $item): ?>
                     <?php [$path, $children] = is_array($item) ? $item : [$item, []]; $active = $isSection($path); ?>
