@@ -48,7 +48,7 @@ $techStack = [
             <h2 class="section-title mt-4">Built for optimal learning</h2>
             <p class="mt-4 font-script text-2xl text-primary/70">Where minds and bodies flourish</p>
             <p class="body-text mt-6">
-                ETNS campuses provide a modern and intellectually stimulating environment. Spacious classrooms, well-stocked libraries, and labs for science and computer studies support the curriculum outlined by Aga Khan University and Karachi Examination Boards.
+                Nasra School campuses provide a modern and intellectually stimulating environment. Spacious classrooms, well-stocked libraries, and labs for science and computer studies support the curriculum outlined by Aga Khan University and Karachi Examination Boards.
             </p>
             <p class="body-text mt-4">
                 Each campus features a sports ground, play areas for small children, and a 3-stage water filtration system. Backup generators maintain uninterrupted learning, and medical services are available for emergencies.
@@ -83,7 +83,7 @@ $techStack = [
                 <p class="eyebrow">Technology</p>
                 <h2 class="section-title mt-4">Computer Studies Department</h2>
                 <p class="body-text mt-6 max-w-xl">
-                    ETNS offers computer studies programmes for Primary and Secondary students. Over the past few years we have established a computer department at each campus, with nearly 6,000 students taught by faculty trained by IT professionals through partnerships with SZABIST University.
+                    Nasra School offers computer studies programmes for Primary and Secondary students. Over the past few years we have established a computer department at each campus, with nearly 6,000 students taught by faculty trained by IT professionals through partnerships with SZABIST University.
                 </p>
                 <p class="body-text mt-4 max-w-xl">
                     Every campus has a computer lab where students learn to use information technology safely and responsibly for academic success and global awareness.
@@ -136,7 +136,7 @@ $techStack = [
                     The main Saddar Campus has been upgraded with high-speed wifi and software including Scratch, Code Combat, Jupyter Notebook (Python) and Raspberry Pi. All campuses are expanding with laboratories dedicated to STEM careers.
                 </p>
                 <p class="body-text mt-4">
-                    In January 2019, Pakistan Academic Council and EDVON Robotics hosted a Robot Programming Workshop at NED University. Two computer teachers from each ETNS campus attended, strengthening STEM-based robotic education alongside our regular curriculum.
+                    In January 2019, Pakistan Academic Council and EDVON Robotics hosted a Robot Programming Workshop at NED University. Two computer teachers from each Nasra School campus attended, strengthening STEM-based robotic education alongside our regular curriculum.
                 </p>
                 <p class="mt-8 text-xs font-semibold uppercase tracking-[0.16em] text-primary">Saddar campus stack</p>
                 <ul class="mt-4 flex flex-wrap gap-2">

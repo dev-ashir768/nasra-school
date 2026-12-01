@@ -291,13 +291,13 @@ return [
                 ['fa-laptop-code', 'Economics / Math / Comp Sci', 'Business-minded computing alongside maths and economics.'],
                 ['fa-flask', 'Physics / Math / Comp Sci', 'STEM combinations with computing depth.'],
                 ['fa-square-root-variable', 'Math / Stats / Comp Sci', 'Data and computing-forward elective sets.'],
-                ['fa-trophy', 'Academic excellence', 'Each year ETNS students attain strong results — a testament to exceptional teaching faculty.'],
+                ['fa-trophy', 'Academic excellence', 'Each year Nasra School students attain strong results — a testament to exceptional teaching faculty.'],
             ],
         ],
         'experiences' => [
             'eyebrow' => 'Results & recognition',
             'title'   => 'Excellence, year after year',
-            'lead'    => 'ETNS students continue to attain academic excellence; many have achieved high positions under dedicated faculty guidance.',
+            'lead'    => 'Nasra School students continue to attain academic excellence; many have achieved high positions under dedicated faculty guidance.',
             'items'   => [
                 [
                     'eyebrow' => 'Board',

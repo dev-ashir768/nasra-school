@@ -57,7 +57,7 @@ $notableAlumni = [
     [
         'slug'     => 'shahnaz-wazir-ali',
         'name'     => 'Shahnaz Wazir Ali (S.I.)',
-        'role'     => 'President of SZABIST University; ETNS Trustee & Treasurer',
+        'role'     => 'President of SZABIST University; Trustee & Treasurer',
         'field'    => 'Education & Leadership',
         'initials' => 'SW',
     ],
@@ -72,11 +72,11 @@ $alumniTestimonials = [
 ];
 
 $alumniMessage = [
-    'eyebrow' => 'Special message for ETNS alumni',
+    'eyebrow' => 'Special message for Nasra School alumni',
     'title'   => 'From Shahnaz Wazir Ali (S.I.)',
-    'role'    => 'ETNS Trustee & Treasurer · President of SZABIST University · Daughter of founder Nasra Wazir Ali (S.I.)',
+    'role'    => 'Trustee & Treasurer · President of SZABIST University · Daughter of founder Nasra Wazir Ali (S.I.)',
     'paras'   => [
-        'To every Nasrarian near and far — you remain part of a family that began in two rooms in 1949 and now spans five campuses across Karachi.',
+        'To every Nasrarian near and far you remain part of a family that began in two rooms in 1949 and now spans five campuses across Karachi.',
         'Whether you left our halls last year or decades ago, we invite you to reconnect, share your journey, and help the next generation walk with the same courage and compassion.',
         'Register your interest below. Online alumni registration is coming soon; until then, write to us and let us know where life has taken you.',
     ],

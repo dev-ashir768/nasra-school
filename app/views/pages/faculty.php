@@ -76,7 +76,7 @@ $facultyImage = static function (string $slug): ?string {
             <h2 class="section-title mt-4">Teachers at the heart of Nasra</h2>
             <p class="mt-4 font-script text-2xl text-primary/70">Extraordinary faculty create extraordinary students</p>
             <p class="body-text mt-6">
-                Constituting the most fundamental component of the Nasra family our inspirational heroes, idols and unyielding backbone the assiduous teachers of ETNS are the true drivers of student success.
+                Constituting the most fundamental component of the Nasra family our inspirational heroes, idols and unyielding backbone the assiduous teachers of Nasra School are the true drivers of student success.
             </p>
             <p class="body-text mt-4">
                 With over 550 teaching faculty (of which nearly 90% are female), we keep our teacher–student ratio as small as economically possible, especially in the foundational pre-primary and primary years, to ensure individualised attention and close monitoring of progress in every area.
@@ -113,7 +113,7 @@ $facultyImage = static function (string $slug): ?string {
                 To enhance the competency and expertise of our Primary and Secondary teachers, Nasra School prioritises Continuous Professional Development (CPD). Regular training programmes, tailored to specific needs, run throughout the year.
             </p>
             <p class="body-text mt-4 max-w-xl">
-                ETNS conducts weekly CPD sessions every Saturday at each campus, covering a range of subjects. Our teachers often recruited from the local community build stronger pedagogical skills for the ultimate benefit of students.
+                Nasra School conducts weekly CPD sessions every Saturday at each campus, covering a range of subjects. Our teachers often recruited from the local community build stronger pedagogical skills for the ultimate benefit of students.
             </p>
             <ul class="faculty-cpd__list">
                 <li>Weekly Saturday CPD at every campus</li>

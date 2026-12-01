@@ -11,7 +11,7 @@ $trustees = [
         'slug'  => 'salim-raza',
         'initials' => 'SR',
         'bio'   => [
-            'The Education Trust is delighted to welcome Mr. Salim Raza as the Chairperson of the Board. With over 40 years of extensive experience in the banking and financial sector, Mr. Raza brings a wealth of knowledge and expertise. He has held the esteemed position of the 15th Governor of the State Bank of Pakistan, following a distinguished career in international banking.',
+            'Nasra School is delighted to welcome Mr. Salim Raza as the Chairperson of the Board. With over 40 years of extensive experience in the banking and financial sector, Mr. Raza brings a wealth of knowledge and expertise. He has held the esteemed position of the 15th Governor of the State Bank of Pakistan, following a distinguished career in international banking.',
             'Mr. Raza’s business acumen encompasses credit and corporate finance, real estate, and global asset management. As the former CEO of the Pakistan Business Council (PBC), he spearheaded numerous innovative initiatives to deepen debt capital markets, broaden financial inclusion, enhance credit access for the agricultural and SME sectors, and reform the banking sector for greater efficiency and economic empowerment. His contributions were further recognized when he was appointed to the Prime Minister of Pakistan’s Economic Advisory Council in September 2018.',
             'Having held various significant positions at Citibank NA both in Pakistan and abroad, Mr. Raza currently serves on the Boards of Karandaaz Pakistan, Manzil Pakistan, Indus Earth Trust, Habib University, and the Layton Rahmatulla Benevolent Trust. He is also an adjunct professor at the Institute of Business Administration (IBA), Karachi, specializing in Political Economy.',
             'Mr. Salim Raza’s remarkable career and profound contributions to the financial sector make him an invaluable asset to our Board. We are confident that his leadership will guide us towards new heights of excellence and innovation.',
@@ -19,7 +19,7 @@ $trustees = [
     ],
     [
         'name'  => 'Mr. Amir S. Fancy',
-        'role'  => 'ETNS Managing Trustee',
+        'role'  => 'Managing Trustee',
         'slug'  => 'amir-fancy',
         'initials' => 'AF',
         'bio'   => [
@@ -32,7 +32,7 @@ $trustees = [
     ],
     [
         'name'  => 'Ms. Shahnaz Wazir Ali (S.I.)',
-        'role'  => 'ETNS Trustee & Treasurer',
+        'role'  => 'Trustee & Treasurer',
         'slug'  => 'shahnaz-wazir-ali',
         'initials' => 'SW',
         'bio'   => [
@@ -45,43 +45,43 @@ $trustees = [
     ],
     [
         'name'  => 'Dr. Tahir Ali',
-        'role'  => 'ETNS Trustee',
+        'role'  => 'Trustee',
         'slug'  => 'tahir-ali',
         'initials' => 'TA',
         'bio'   => [
-            'Dr. Tahir Ali brings a wealth of experience and expertise to the Education Trust Nasra School (ETNS) as a trustee. With a distinguished career spanning over several decades, he has made significant contributions to various fields, including humanitarian diplomacy, refugee protection, and emergency aid operations. He has served in senior-level positions at the United Nations and advised multilateral humanitarian and development agencies, offering strategic guidance and direction in complex crisis situations across the globe.',
+            'Dr. Tahir Ali brings a wealth of experience and expertise to Nasra School as a trustee. With a distinguished career spanning over several decades, he has made significant contributions to various fields, including humanitarian diplomacy, refugee protection, and emergency aid operations. He has served in senior-level positions at the United Nations and advised multilateral humanitarian and development agencies, offering strategic guidance and direction in complex crisis situations across the globe.',
             'His professional journey began with a strong academic foundation, earning him degrees in social anthropology from prestigious institutions in the United States. Prior to his UN career, he engaged in teaching and research, demonstrating a commitment to academic excellence and social development. Throughout his tenure at the UN, he directed aid operations in conflict and post-conflict environments, advocating for the rights and well-being of vulnerable populations.',
             'In addition to his humanitarian endeavors, he has been actively involved in various professional bodies and associations aimed at improving healthcare services and promoting consumer rights and awareness in Pakistan. He has received numerous awards and accolades for his contributions to management, healthcare, sports, entrepreneurship, and corporate social responsibility, reflecting his diverse and impactful career.',
             'His dedication extends beyond professional pursuits, as evidenced by his involvement in community service initiatives, including vocational training for the intellectually disabled and supporting terminally ill children through the Make a Wish Foundation. A passionate sports enthusiast, he has played a pivotal role in promoting sports activities and fostering talent development across multiple disciplines.',
-            'As an ETNS trustee, Dr. Tahir Ali brings a unique blend of expertise, compassion, and leadership, furthering the school’s mission of providing quality education and empowering future generations. His commitment to social justice, education, and community welfare aligns seamlessly with the values and objectives of ETNS.',
+            'As a Trustee, Dr. Tahir Ali brings a unique blend of expertise, compassion, and leadership, furthering the school’s mission of providing quality education and empowering future generations. His commitment to social justice, education, and community welfare aligns seamlessly with the values and objectives of Nasra School.',
         ],
     ],
     [
         'name'  => 'Ms. Aliya Iqbal Naqvi',
-        'role'  => 'ETNS Trustee',
+        'role'  => 'Trustee',
         'slug'  => 'aliya-iqbal-naqvi',
         'initials' => 'AN',
         'bio'   => [
             'Aliya Iqbal Naqvi is a historian by training, committed to the development of education in Pakistan. She is currently Faculty of History and Coordinator of student research at the Department of Social Sciences & Liberal Arts at The Institute of Business Administration, Karachi. She previously headed the Liberal Arts Program at the Indus Valley School of Art & Architecture.',
             'Ms. Iqbal-Naqvi holds a BA and two MA degrees from Harvard University in the US, and is in the process of completing her Ph.D. from the same institution. At Harvard, she undertook several pedagogical trainings, taught extensively at Harvard College, and won several awards for “Excellence in Undergraduate Teaching.” She has experience as a television anchor, and continues to freelance as host/moderator at conferences and other live events.',
-            'Ms. Iqbal-Naqvi also serves on the boards of various social development organisations, such as The Karachi Foundation and Greenstar Social Marketing, Pakistan. She has been a trustee of ETNS since 2012.',
+            'Ms. Iqbal-Naqvi also serves on the boards of various social development organisations, such as The Karachi Foundation and Greenstar Social Marketing, Pakistan. She has been a trustee of Nasra School since 2012.',
         ],
     ],
     [
         'name'  => 'Ms. Saba Bilal Malik',
-        'role'  => 'ETNS Trustee',
+        'role'  => 'Trustee',
         'slug'  => 'saba-bilal-malik',
         'initials' => 'SM',
         'bio'   => [
             'Saba Bilal Malik is a graduate of Lahore University of Management Sciences (LUMS) with majors in Accounting and Finance, having experience in the field of external auditing with one of the big four audit firms. Additionally, she has been part of a leading mobile technological solution provider based in the Middle Eastern region where her financial skills were used towards business development of the organization.',
             'Currently based in UAE – Dubai, she is working as an educationist with an expertise in the area of Special Educational Needs (SEND) and employed with Kings School Dubai, one of the leading and prestigious educational institutes. She has acquired special qualification in this area which includes Level 2 certification from NCFE CACHE and a diploma in Autism Awareness by New School Skills Academy – UK. These qualifications have helped her integrate behavioral and coping strategies in academic planning.',
             'She strongly believes that through the right support and intervention, any child can achieve learning goals, achieve educational success and realize their true potential. She aims to offer her experience with SEND to aid and enable an even more fulfilling learning experience. Learning should be in a flourishing environment and emotional well-being of the students holds a key priority in the attainment of education.',
-            'Ms. Malik is keen to carry on the legacy of her grandfather Malik Zafar Ullah Khan (late), the founding Chairman of the Education Trust, and shares his vision of “education for all.”',
+            'Ms. Malik is keen to carry on the legacy of her grandfather Malik Zafar Ullah Khan (late), the founding Chairman of Nasra School, and shares his vision of “education for all.”',
         ],
     ],
     [
         'name'  => 'Mr. Asif Peer (S.I.)',
-        'role'  => 'ETNS Trustee',
+        'role'  => 'Trustee',
         'slug'  => 'asif-peer',
         'initials' => 'AP',
         'bio'   => [
@@ -160,7 +160,7 @@ $renderProfile = static function (array $person, int $index) use ($trusteeImage)
 <section class="about-hero about-hero--dark">
     <div class="about-hero__mesh" aria-hidden="true"></div>
     <div class="container about-hero__inner">
-        <p class="about-hero__kicker" data-animate="fade-up">Education Trust Nasra School</p>
+        <p class="about-hero__kicker" data-animate="fade-up">Nasra School</p>
         <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Board of Trustees</h1>
         <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
             Lifelong advocates of education guiding the Trust’s mission of quality schooling for all.
@@ -181,7 +181,7 @@ $renderProfile = static function (array $person, int $index) use ($trusteeImage)
             <p class="bot-intro__script">Education for all with courage and care</p>
         </div>
         <p class="body-text">
-            The Board of Trustees of Education Trust Nasra School brings together expertise in finance, education, technology, policy and community service ensuring ETNS remains true to its founder’s vision.
+            The Board of Trustees brings together expertise in finance, education, technology, policy and community service — ensuring Nasra School remains true to its founder’s vision.
         </p>
     </div>
 </section>
@@ -212,9 +212,9 @@ $renderProfile = static function (array $person, int $index) use ($trusteeImage)
 <section class="about-cta">
     <div class="container about-cta__inner" data-animate="fade-up">
         <div>
-            <h2 class="section-title !text-white">Education Trust Nasra School</h2>
+            <h2 class="section-title !text-white">Nasra School</h2>
             <p class="mt-3 max-w-lg text-white/75">
-                ETNS is a not-for-profit organization established in 1949 under the Trust Act of 1882 committed to affordable, high-quality education for underserved communities.
+                Nasra School is a not-for-profit organization established in 1949 under the Trust Act of 1882 committed to affordable, high-quality education for underserved communities.
             </p>
         </div>
         <div class="about-cta__actions">

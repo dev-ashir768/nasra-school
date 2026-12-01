@@ -14,12 +14,12 @@ $hours = [
 ];
 
 $headOffice = [
-    'name'    => 'ETNS Head Office',
+    'name'    => 'Nasra School Head Office',
     'address' => '13, Modern Cooperative Housing Society, Block 7/8, Tipu Sultan Road, Karachi',
     'phone'   => config('contact.phone'),
     'tel'     => config('contact.tel'),
     'email'   => config('contact.email'),
-    'map'     => 'ETNS Nasra School Head Office, 13 Modern Cooperative Housing Society Block 7/8 Tipu Sultan Road Karachi',
+    'map'     => 'Nasra School Head Office, 13 Modern Cooperative Housing Society Block 7/8 Tipu Sultan Road Karachi',
 ];
 
 $campuses = [
@@ -147,7 +147,7 @@ $campuses = [
     </div>
     <div class="contact-hq__map">
         <iframe
-            title="Map of ETNS Head Office, Tipu Sultan Road, Karachi"
+            title="Map of Nasra School Head Office, Tipu Sultan Road, Karachi"
             src="<?= e($mapEmbed($headOffice['map'])) ?>"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
@@ -159,7 +159,7 @@ $campuses = [
 <section class="bg-white py-16 lg:py-24" aria-labelledby="campuses-title">
     <div class="container">
         <div class="max-w-2xl" data-animate="fade-up">
-            <p class="eyebrow">ETNS campuses</p>
+            <p class="eyebrow">Nasra School campuses</p>
             <h2 id="campuses-title" class="section-title mt-4">Find a campus near you</h2>
             <p class="lead mt-4">Select a campus for address, phone and directions on Google Maps.</p>
         </div>
