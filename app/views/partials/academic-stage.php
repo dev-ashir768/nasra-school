@@ -23,6 +23,7 @@ $learning    = $stage['learning'];
 $experiences = $stage['experiences'];
 $admit       = $stage['admit'];
 $cta         = $stage['cta'];
+$subjects    = $stage['subjects'] ?? null;
 $idPrefix    = preg_replace('/[^a-z0-9]+/', '-', strtolower($stage['slug']));
 ?>
 
@@ -44,6 +45,20 @@ $idPrefix    = preg_replace('/[^a-z0-9]+/', '-', strtolower($stage['slug']));
         </div>
     </div>
 </section>
+
+<?php if ($subjects): ?>
+<section class="academic-stage-subjects py-12 lg:py-16" aria-labelledby="<?= e($idPrefix) ?>-subjects-title">
+    <div class="container" data-animate="fade-up">
+        <p class="eyebrow"><?= e($subjects['eyebrow']) ?></p>
+        <h2 id="<?= e($idPrefix) ?>-subjects-title" class="section-title mt-3"><?= e($subjects['title']) ?></h2>
+        <ul class="academic-stage-subjects__list mt-8">
+            <?php foreach ($subjects['items'] as $subject): ?>
+                <li><?= e($subject) ?></li>
+            <?php endforeach; ?>
+        </ul>
+    </div>
+</section>
+<?php endif; ?>
 
 <section class="academic-stage-levels py-16 lg:py-24" aria-labelledby="<?= e($idPrefix) ?>-levels-title">
     <div class="container">
