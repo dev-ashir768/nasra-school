@@ -92,9 +92,15 @@ foreach ($experiences['items'] as $expItem) {
                 <li class="acad-level" data-animate="fade-up" data-delay="<?= (int) ($i * 70) ?>">
                     <span class="acad-level__index" aria-hidden="true"><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
                     <div class="acad-level__body">
-                        <p class="acad-level__ages"><?= e($level['ages']) ?></p>
-                        <h3 class="acad-level__label"><?= e($level['label']) ?></h3>
-                        <p class="acad-level__copy"><?= e($level['copy']) ?></p>
+                        <?php if ($level['label'] !== '' && $level['label'] !== $level['ages']): ?>
+                            <p class="acad-level__ages"><?= e($level['ages']) ?></p>
+                            <h3 class="acad-level__label"><?= e($level['label']) ?></h3>
+                        <?php else: ?>
+                            <h3 class="acad-level__label"><?= e($level['ages'] !== '' ? $level['ages'] : $level['label']) ?></h3>
+                        <?php endif; ?>
+                        <?php if (!empty($level['copy'])): ?>
+                            <p class="acad-level__copy"><?= e($level['copy']) ?></p>
+                        <?php endif; ?>
                     </div>
                 </li>
             <?php endforeach; ?>
