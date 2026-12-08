@@ -1,18 +1,28 @@
 /**
- * Main site script (jQuery)
+ * Main site script (jQuery + Turbo Drive soft navigation)
  */
-$(function () {
+(function ($) {
+    'use strict';
+
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // Send CSRF token with every jQuery AJAX request
-    $.ajaxSetup({
-        headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') }
-    });
-
-    // ---------- Smooth scroll (Lenis) ----------
     let lenis = null;
-    if (window.Lenis && !reduceMotion) {
-        lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+    let globalsBound = false;
+    let scrollTicking = false;
+    const pageCleanups = [];
+
+    function onCleanup(fn) {
+        if (typeof fn === 'function') pageCleanups.push(fn);
+    }
+
+    function runCleanups() {
+        while (pageCleanups.length) {
+            try { pageCleanups.pop()(); } catch (err) { /* ignore */ }
+        }
+    }
+
+    function ensureLenis() {
+        if (lenis || !window.Lenis || reduceMotion) return;
+        lenis = new Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); } });
         (function raf(time) {
             lenis.raf(time);
             requestAnimationFrame(raf);
@@ -20,59 +30,239 @@ $(function () {
     }
 
     function scrollToTarget(target) {
-        lenis ? lenis.scrollTo(target, { offset: -90 }) : $('html, body').animate({ scrollTop: $(target).offset().top - 90 }, 600);
+        if (lenis) {
+            lenis.scrollTo(target, { offset: -90 });
+            return;
+        }
+        $('html, body').animate({ scrollTop: $(target).offset().top - 90 }, 600);
     }
 
-    // In-page anchor links scroll smoothly
-    $(document).on('click', 'a[href^="#"]', function (e) {
-        const id = $(this).attr('href');
-        if (id.length > 1 && $(id).length) {
-            e.preventDefault();
-            scrollToTarget(id);
-        }
-    });
-
-    // ---------- Scroll-driven UI (progress bar, header) ----------
-    const $header = $('#site-header');
-    const progress = document.getElementById('scroll-progress');
-    let ticking = false;
-
-    function onScroll() {
-        const y = window.scrollY;
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-
-        progress.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
-        $header.toggleClass('is-scrolled', y > 20);
-        ticking = false;
+    function closeMobileDrawer() {
+        const $drawer = $('#mobile-drawer');
+        const $burger = $('#menu-toggle');
+        if (!$drawer.hasClass('is-open')) return;
+        $drawer.removeClass('is-open').attr('aria-hidden', true);
+        $burger.removeClass('is-active').attr({ 'aria-expanded': false, 'aria-label': 'Open menu' });
+        $('html').removeClass('drawer-open');
+        if (lenis) lenis.start();
     }
 
-    $(window).on('scroll resize', function () {
-        if (!ticking) {
-            requestAnimationFrame(onScroll);
-            ticking = true;
-        }
-    });
-    onScroll();
+    function bindGlobals() {
+        if (globalsBound) return;
+        globalsBound = true;
 
-    // ---------- Reveal on scroll ----------
-    const $animated = $('[data-animate]');
-    $animated.each(function () {
-        this.style.setProperty('--delay', ($(this).data('delay') || 0) + 'ms');
-    });
+        $(document).on('click', 'a[href^="#"]', function (e) {
+            const id = $(this).attr('href');
+            if (id.length > 1 && $(id).length) {
+                e.preventDefault();
+                scrollToTarget(id);
+            }
+        });
 
-    if ('IntersectionObserver' in window && !reduceMotion) {
-        const revealObserver = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    revealObserver.unobserve(entry.target);
-                }
+        $(window).on('scroll.nasra resize.nasra', function () {
+            if (scrollTicking) return;
+            scrollTicking = true;
+            requestAnimationFrame(function () {
+                const y = window.scrollY;
+                const max = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = document.getElementById('scroll-progress');
+                const header = document.getElementById('site-header');
+                if (progress) progress.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+                if (header) header.classList.toggle('is-scrolled', y > 20);
+                scrollTicking = false;
             });
-        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-        $animated.each(function () { revealObserver.observe(this); });
-    } else {
-        $animated.addClass('is-visible');
+        });
+
+        $(document).on('keydown.nasraDrawer', function (e) {
+            const $drawer = $('#mobile-drawer');
+            if (!$drawer.hasClass('is-open')) return;
+            if (e.key === 'Escape') {
+                closeMobileDrawer();
+                return;
+            }
+            if (e.key === 'Tab') {
+                const $focusable = $drawer.find('a[href], button').filter(':visible');
+                const first = $focusable.first()[0];
+                const last = $focusable.last()[0];
+                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+            }
+        });
+
+        window.matchMedia('(min-width: 1280px)').addEventListener('change', function (e) {
+            if (e.matches) closeMobileDrawer();
+        });
+
+        $(document).on('submit', 'form.js-ajax-form', function (e) {
+            e.preventDefault();
+            const $form = $(this);
+            const parsley = $form.parsley ? $form.parsley() : null;
+            if (parsley && !parsley.isValid()) {
+                parsley.validate();
+                window.nasraNotify({
+                    type: 'error',
+                    title: 'Check the form',
+                    message: 'Please fix the highlighted fields and try again.',
+                });
+                return;
+            }
+
+            const $btn = $form.find('[type="submit"]').prop('disabled', true);
+            $.post($form.attr('action'), $form.serialize())
+                .done(function (res) {
+                    window.nasraNotify({
+                        type: 'success',
+                        title: 'Sent',
+                        message: res.message || 'Thank you! We will get back to you soon.',
+                    });
+                    $form[0].reset();
+                    $form.find('select.form-select, select.js-select2').each(function () {
+                        const $el = $(this);
+                        if ($el.prop('required')) $el.val('').trigger('change');
+                        else $el.val(null).trigger('change');
+                    });
+                    if (parsley) parsley.reset();
+                })
+                .fail(function (xhr) {
+                    const msg = (xhr.responseJSON && xhr.responseJSON.message) || 'Something went wrong. Please try again.';
+                    window.nasraNotify({
+                        type: 'error',
+                        title: 'Could not send',
+                        message: msg,
+                    });
+                })
+                .always(function () {
+                    $btn.prop('disabled', false);
+                });
+        });
+
+        const toastIcons = {
+            success: 'fa-check',
+            error: 'fa-exclamation',
+            info: 'fa-info',
+        };
+
+        window.nasraNotify = function (opts) {
+            const options = typeof opts === 'string'
+                ? { message: opts, type: 'info' }
+                : (opts || {});
+            const type = options.type || 'info';
+            const title = options.title || (type === 'success' ? 'Success' : type === 'error' ? 'Error' : 'Notice');
+            const message = options.message || '';
+            const duration = options.duration == null ? 4500 : options.duration;
+            const $host = $('#nasra-toasts');
+            if (!$host.length) return;
+
+            const $toast = $(
+                '<div class="nasra-toast nasra-toast--' + type + '" role="status">' +
+                    '<span class="nasra-toast__icon" aria-hidden="true"><i class="fa-solid ' + (toastIcons[type] || toastIcons.info) + '"></i></span>' +
+                    '<div>' +
+                        '<p class="nasra-toast__title"></p>' +
+                        (message ? '<p class="nasra-toast__msg"></p>' : '') +
+                    '</div>' +
+                    '<button type="button" class="nasra-toast__close" aria-label="Dismiss"><i class="fa-solid fa-xmark"></i></button>' +
+                '</div>'
+            );
+            $toast.find('.nasra-toast__title').text(title);
+            if (message) $toast.find('.nasra-toast__msg').text(message);
+            $host.append($toast);
+            requestAnimationFrame(function () { $toast.addClass('is-in'); });
+
+            const dismiss = function () {
+                $toast.addClass('is-out').removeClass('is-in');
+                setTimeout(function () { $toast.remove(); }, 280);
+            };
+            $toast.find('.nasra-toast__close').on('click', dismiss);
+            if (duration > 0) setTimeout(dismiss, duration);
+            return $toast;
+        };
+
+        if (window.Parsley) {
+            window.Parsley.addMessages('en', {
+                defaultMessage: 'This value seems invalid.',
+                required: 'This field is required.',
+                type: {
+                    email: 'Enter a valid email address.',
+                    url: 'Enter a valid URL.',
+                    number: 'Enter a valid number.',
+                },
+                minlength: 'This value is too short.',
+                pattern: 'This value seems invalid.',
+            });
+            window.Parsley.setLocale('en');
+
+            window.Parsley.options.classHandler = function (field) {
+                const $el = field.$element;
+                if ($el.is('select')) {
+                    return $el.next('.select2-container').length ? $el.next('.select2-container') : $el;
+                }
+                return $el;
+            };
+
+            window.Parsley.options.errorsContainer = function (field) {
+                const $el = field.$element;
+                const explicit = $el.attr('data-parsley-errors-container');
+                if (explicit) return $(explicit);
+                const $wrap = $el.closest('.form-field');
+                if ($wrap.length) {
+                    let $host = $wrap.children('.parsley-errors-list-host');
+                    if (!$host.length) {
+                        $host = $('<div class="parsley-errors-list-host"></div>').appendTo($wrap);
+                    }
+                    return $host;
+                }
+                return $el.parent();
+            };
+        }
+
+        document.addEventListener('turbo:before-visit', closeMobileDrawer);
+        document.addEventListener('turbo:before-cache', function () {
+            runCleanups();
+            closeMobileDrawer();
+            $('html').removeClass('drawer-open');
+            if ($.fn.select2) {
+                $('select.select2-hidden-accessible').each(function () {
+                    try { $(this).select2('destroy'); } catch (err) { /* ignore */ }
+                });
+            }
+        });
+        document.addEventListener('turbo:render', function () {
+            if (lenis) {
+                try { lenis.scrollTo(0, { immediate: true }); } catch (err) { /* ignore */ }
+            } else {
+                window.scrollTo(0, 0);
+            }
+        });
     }
+
+    function initPage() {
+        runCleanups();
+        ensureLenis();
+
+        $.ajaxSetup({
+            headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') }
+        });
+
+        // ---------- Reveal on scroll ----------
+        const $animated = $('[data-animate]');
+        $animated.each(function () {
+            this.style.setProperty('--delay', ($(this).data('delay') || 0) + 'ms');
+        });
+
+        if ('IntersectionObserver' in window && !reduceMotion) {
+            const revealObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+            $animated.each(function () { revealObserver.observe(this); });
+            onCleanup(function () { revealObserver.disconnect(); });
+        } else {
+            $animated.addClass('is-visible');
+        }
 
     // ---------- Mosaic crest (scale-in + ring draw + living glow) ----------
     (function mosaicCrest() {
@@ -93,6 +283,7 @@ $(function () {
             }, 180);
         }, { threshold: 0.45, rootMargin: '0px 0px -8% 0px' });
         io.observe(crest);
+        onCleanup(function () { io.disconnect(); });
     })();
 
     // ---------- Number counters ----------
@@ -122,6 +313,7 @@ $(function () {
             });
         }, { threshold: 0.6 });
         $('[data-count]').each(function () { counterObserver.observe(this); });
+        onCleanup(function () { counterObserver.disconnect(); });
     }
 
     // ---------- Hero full-bleed carousel (CSS opacity crossfade) ----------
@@ -185,6 +377,7 @@ $(function () {
 
         show(0);
         play();
+        onCleanup(stop);
     });
 
     // ---------- Testimonials slider ----------
@@ -274,6 +467,7 @@ $(function () {
         move(false);
         update();
         play();
+        onCleanup(stop);
     });
 
     // ---------- Notable Nasrarians spotlight ----------
@@ -370,61 +564,45 @@ $(function () {
 
         show(0);
         play();
+        onCleanup(stop);
     });
 
     // ---------- Mobile drawer menu ----------
-    const $drawer = $('#mobile-drawer');
-    const $burger = $('#menu-toggle');
+    (function mobileDrawer() {
+        const $drawer = $('#mobile-drawer');
+        const $burger = $('#menu-toggle');
+        if (!$drawer.length || !$burger.length) return;
 
-    function openDrawer() {
-        $drawer.addClass('is-open').attr('aria-hidden', false);
-        $burger.addClass('is-active').attr({ 'aria-expanded': true, 'aria-label': 'Close menu' });
-        $('html').addClass('drawer-open');
-        if (lenis) lenis.stop();
-        setTimeout(function () { $drawer.find('.drawer-close').trigger('focus'); }, 350);
-    }
-
-    function closeDrawer() {
-        if (!$drawer.hasClass('is-open')) return;
-        $drawer.removeClass('is-open').attr('aria-hidden', true);
-        $burger.removeClass('is-active').attr({ 'aria-expanded': false, 'aria-label': 'Open menu' });
-        $('html').removeClass('drawer-open');
-        if (lenis) lenis.start();
-        $burger.trigger('focus');
-    }
-
-    $burger.on('click', function () {
-        $drawer.hasClass('is-open') ? closeDrawer() : openDrawer();
-    });
-    $drawer.on('click', '[data-drawer-close]', closeDrawer);
-    $drawer.on('click', 'a[href]', closeDrawer);
-
-    $(document).on('keydown', function (e) {
-        if (!$drawer.hasClass('is-open')) return;
-        if (e.key === 'Escape') closeDrawer();
-
-        // Keep keyboard focus inside the open drawer
-        if (e.key === 'Tab') {
-            const $focusable = $drawer.find('a[href], button').filter(':visible');
-            const first = $focusable.first()[0];
-            const last = $focusable.last()[0];
-            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        function openDrawer() {
+            $drawer.addClass('is-open').attr('aria-hidden', false);
+            $burger.addClass('is-active').attr({ 'aria-expanded': true, 'aria-label': 'Close menu' });
+            $('html').addClass('drawer-open');
+            if (lenis) lenis.stop();
+            setTimeout(function () { $drawer.find('.drawer-close').trigger('focus'); }, 350);
         }
-    });
 
-    // Close if the screen grows to desktop nav width while open
-    window.matchMedia('(min-width: 1280px)').addEventListener('change', function (e) {
-        if (e.matches) closeDrawer();
-    });
+        function closeDrawer() {
+            closeMobileDrawer();
+            $burger.trigger('focus');
+        }
 
-    // Accordion submenus (Academics, Admissions) - only one open at a time
-    $drawer.on('click', '.drawer-toggle', function () {
-        const $btn = $(this);
-        const willOpen = $btn.attr('aria-expanded') !== 'true';
-        $drawer.find('.drawer-toggle').not($btn).attr('aria-expanded', false).next('.drawer-sub').removeClass('is-open');
-        $btn.attr('aria-expanded', willOpen).next('.drawer-sub').toggleClass('is-open', willOpen);
-    });
+        $burger.on('click.nasraDrawer', function () {
+            $drawer.hasClass('is-open') ? closeDrawer() : openDrawer();
+        });
+        $drawer.on('click.nasraDrawer', '[data-drawer-close]', closeDrawer);
+        $drawer.on('click.nasraDrawer', 'a[href]', closeDrawer);
+        $drawer.on('click.nasraDrawer', '.drawer-toggle', function () {
+            const $btn = $(this);
+            const willOpen = $btn.attr('aria-expanded') !== 'true';
+            $drawer.find('.drawer-toggle').not($btn).attr('aria-expanded', false).next('.drawer-sub').removeClass('is-open');
+            $btn.attr('aria-expanded', willOpen).next('.drawer-sub').toggleClass('is-open', willOpen);
+        });
+
+        onCleanup(function () {
+            $burger.off('.nasraDrawer');
+            $drawer.off('.nasraDrawer');
+        });
+    })();
 
     // ---------- Instagram embeds (lazy — only when section nears viewport) ----------
     (function lazyInstagram() {
@@ -530,6 +708,7 @@ $(function () {
             injectAndLoad();
         }, { rootMargin: '280px 0px' });
         io.observe(section);
+        onCleanup(function () { io.disconnect(); });
     })();
 
     // ---------- Motto typewriter ----------
@@ -574,6 +753,7 @@ $(function () {
             type();
         }, { threshold: 0.35 });
         io.observe(el.closest('.motto-section') || el);
+        onCleanup(function () { io.disconnect(); });
     })();
 
     // ---------- Homepage video player ----------
@@ -987,6 +1167,7 @@ $(function () {
             };
             apply();
             window.addEventListener('resize', apply);
+            onCleanup(function () { window.removeEventListener('resize', apply); });
         })();
 
         buildLegend();
@@ -1023,58 +1204,12 @@ $(function () {
         });
     });
 
-    // ---------- Custom notify toasts ----------
-    const toastIcons = {
-        success: 'fa-check',
-        error: 'fa-exclamation',
-        info: 'fa-info',
-    };
-
-    window.nasraNotify = function (opts) {
-        const options = typeof opts === 'string'
-            ? { message: opts, type: 'info' }
-            : (opts || {});
-        const type = options.type || 'info';
-        const title = options.title || (type === 'success' ? 'Success' : type === 'error' ? 'Error' : 'Notice');
-        const message = options.message || '';
-        const duration = options.duration == null ? 4500 : options.duration;
-        const $host = $('#nasra-toasts');
-        if (!$host.length) return;
-
-        const $toast = $(
-            '<div class="nasra-toast nasra-toast--' + type + '" role="status">' +
-                '<span class="nasra-toast__icon" aria-hidden="true"><i class="fa-solid ' + (toastIcons[type] || toastIcons.info) + '"></i></span>' +
-                '<div>' +
-                    '<p class="nasra-toast__title"></p>' +
-                    (message ? '<p class="nasra-toast__msg"></p>' : '') +
-                '</div>' +
-                '<button type="button" class="nasra-toast__close" aria-label="Dismiss"><i class="fa-solid fa-xmark"></i></button>' +
-            '</div>'
-        );
-        $toast.find('.nasra-toast__title').text(title);
-        if (message) $toast.find('.nasra-toast__msg').text(message);
-        $host.append($toast);
-        requestAnimationFrame(function () { $toast.addClass('is-in'); });
-
-        const dismiss = function () {
-            $toast.addClass('is-out').removeClass('is-in');
-            setTimeout(function () { $toast.remove(); }, 280);
-        };
-        $toast.find('.nasra-toast__close').on('click', dismiss);
-        if (duration > 0) setTimeout(dismiss, duration);
-        return $toast;
-    };
-
     // ---------- Select2 (site-wide, Nasra theme) ----------
-    function initSelect2(scope) {
-        if (!$.fn.select2) return;
-        const $root = scope ? $(scope) : $(document);
-        $root.find('select.form-select, select.js-select2').each(function () {
+    if ($.fn.select2) {
+        $('select.form-select, select.js-select2').each(function () {
             const $el = $(this);
             if ($el.hasClass('select2-hidden-accessible')) return;
 
-            // Append to body so options aren't clipped by overflow/transform ancestors
-            // (careers form uses data-animate + body has overflow-x-clip).
             $el.select2({
                 width: '100%',
                 minimumResultsForSearch: 0,
@@ -1085,11 +1220,10 @@ $(function () {
                 dropdownCssClass: 'nasra-select2-dropdown',
             });
 
-            $el.on('select2:select select2:unselect select2:clear change', function () {
+            $el.on('select2:select.select2nasra select2:unselect.select2nasra select2:clear.select2nasra change.select2nasra', function () {
                 if ($el.parsley) {
                     try { $el.parsley().validate(); } catch (err) { /* ignore */ }
                 }
-                // Mirror error class onto Select2 UI
                 const $container = $el.next('.select2-container');
                 $container.toggleClass('parsley-error', $el.hasClass('parsley-error'));
                 $container.toggleClass('parsley-success', $el.hasClass('parsley-success'));
@@ -1097,102 +1231,29 @@ $(function () {
         });
     }
 
-    initSelect2();
-
-    function resetFormSelect2($form) {
-        $form.find('select.form-select, select.js-select2').each(function () {
-            const $el = $(this);
-            if ($el.prop('required')) {
-                $el.val('').trigger('change');
-            } else {
-                $el.val(null).trigger('change');
-            }
-        });
-    }
-
-    // ---------- Parsley (all forms) ----------
+    // ---------- Parsley (page forms) ----------
     if (window.Parsley) {
-        window.Parsley.addMessages('en', {
-            defaultMessage: 'This value seems invalid.',
-            required: 'This field is required.',
-            type: {
-                email: 'Enter a valid email address.',
-                url: 'Enter a valid URL.',
-                number: 'Enter a valid number.',
-            },
-            minlength: 'This value is too short.',
-            pattern: 'This value seems invalid.',
-        });
-        window.Parsley.setLocale('en');
-
-        window.Parsley.options.classHandler = function (field) {
-            const $el = field.$element;
-            if ($el.is('select')) {
-                return $el.next('.select2-container').length ? $el.next('.select2-container') : $el;
-            }
-            return $el;
-        };
-
-        window.Parsley.options.errorsContainer = function (field) {
-            const $el = field.$element;
-            const explicit = $el.attr('data-parsley-errors-container');
-            if (explicit) return $(explicit);
-            const $wrap = $el.closest('.form-field');
-            if ($wrap.length) {
-                let $host = $wrap.children('.parsley-errors-list-host');
-                if (!$host.length) {
-                    $host = $('<div class="parsley-errors-list-host"></div>').appendTo($wrap);
-                }
-                return $host;
-            }
-            return $el.parent();
-        };
-
         $('form[data-parsley-validate], form.js-ajax-form').each(function () {
-            $(this).parsley({
+            const $form = $(this);
+            if ($form.data('parsley-nasra')) return;
+            $form.parsley({
                 triggerAfterFailure: 'input change blur',
                 focus: 'first',
             });
+            $form.data('parsley-nasra', true);
         });
     }
+    }
 
-    // ---------- AJAX forms (Parsley-gated) ----------
-    $(document).on('submit', 'form.js-ajax-form', function (e) {
-        e.preventDefault();
-        const $form = $(this);
-        const parsley = $form.parsley ? $form.parsley() : null;
-        if (parsley && !parsley.isValid()) {
-            parsley.validate();
-            window.nasraNotify({
-                type: 'error',
-                title: 'Check the form',
-                message: 'Please fix the highlighted fields and try again.',
-            });
-            return;
-        }
+    function boot() {
+        bindGlobals();
+        initPage();
+    }
 
-        const $btn = $form.find('[type="submit"]').prop('disabled', true);
-        $.post($form.attr('action'), $form.serialize())
-            .done(function (res) {
-                window.nasraNotify({
-                    type: 'success',
-                    title: 'Sent',
-                    message: res.message || 'Thank you! We will get back to you soon.',
-                });
-                $form[0].reset();
-                resetFormSelect2($form);
-                if (parsley) parsley.reset();
-            })
-            .fail(function (xhr) {
-                const msg = (xhr.responseJSON && xhr.responseJSON.message) || 'Something went wrong. Please try again.';
-                window.nasraNotify({
-                    type: 'error',
-                    title: 'Could not send',
-                    message: msg,
-                });
-            })
-            .always(function () {
-                $btn.prop('disabled', false);
-            });
+    document.addEventListener('turbo:load', boot);
+
+    // Fallback when Turbo is unavailable
+    $(function () {
+        if (!window.Turbo) boot();
     });
-});
+})(jQuery);

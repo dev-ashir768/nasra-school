@@ -41,6 +41,8 @@ $schema = [
     <link rel="canonical" href="<?= e($canonical) ?>">
     <meta name="theme-color" content="#004D26">
     <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
+    <!-- Soft navigation without restoring mutated widgets (sliders, Select2) from Turbo cache -->
+    <meta name="turbo-cache-control" content="no-cache">
 
     <!-- Open Graph / social sharing -->
     <meta property="og:type" content="website">
@@ -120,6 +122,7 @@ $schema = [
     <div id="nasra-toasts" class="nasra-toasts" aria-live="polite" aria-relevant="additions"></div>
 
     <!-- Scripts (deferred so they never block rendering) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@hotwired/turbo@8.0.12/dist/turbo.es2017-umd.js"></script>
     <script defer src="https://code.jquery.com/jquery-3.7.1.min.js"
             integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
             crossorigin="anonymous"></script>
