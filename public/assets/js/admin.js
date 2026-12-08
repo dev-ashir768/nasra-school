@@ -72,17 +72,28 @@
         });
     }
 
-    function initSelect2($root) {
+    function initSelect2($root, options) {
+        options = options || {};
         ($root || $(document)).find('.js-select2').each(function () {
             var $el = $(this);
             if ($el.data('select2')) {
                 return;
             }
-            $el.select2({
+
+            var isModalStatus = $el.hasClass('js-modal-status-select');
+            var opts = {
                 width: '100%',
-                minimumResultsForSearch: 8,
-                allowClear: true,
-            });
+                minimumResultsForSearch: isModalStatus ? Infinity : 8,
+                allowClear: isModalStatus ? false : true,
+            };
+
+            if (options.dropdownParent && options.dropdownParent.length) {
+                opts.dropdownParent = options.dropdownParent;
+            } else if (isModalStatus) {
+                opts.dropdownParent = $el.closest('.admin-modal');
+            }
+
+            $el.select2(opts);
         });
     }
 
@@ -94,13 +105,19 @@
 
         var dataTable = $table.DataTable({
             pageLength: 25,
+            autoWidth: false,
+            scrollX: true,
             order: [[0, 'desc']],
             columnDefs: [
                 { orderable: false, targets: 5 },
+                { className: 'dt-nowrap', targets: '_all' },
             ],
             language: {
                 emptyTable: 'No contact submissions match your filters.',
                 zeroRecords: 'No contact submissions match your filters.',
+            },
+            drawCallback: function () {
+                this.api().columns.adjust();
             },
         });
 
@@ -115,9 +132,15 @@
         function openModal() {
             $modal.removeAttr('hidden').attr('aria-hidden', 'false').addClass('is-open');
             document.body.classList.add('admin-modal-open');
+            if ($statusSelect.data('select2')) {
+                $statusSelect.select2('close');
+            }
         }
 
         function closeModal() {
+            if ($statusSelect.data('select2')) {
+                $statusSelect.select2('close');
+            }
             $modal.attr('hidden', 'hidden').attr('aria-hidden', 'true').removeClass('is-open');
             document.body.classList.remove('admin-modal-open');
             activeId = null;
@@ -249,7 +272,7 @@
                 });
         });
 
-        initSelect2($modal);
+        initSelect2($modal, { dropdownParent: $modal });
     }
 
     function initCareers() {
@@ -260,13 +283,19 @@
 
         var dataTable = $table.DataTable({
             pageLength: 25,
+            autoWidth: false,
+            scrollX: true,
             order: [[0, 'desc']],
             columnDefs: [
                 { orderable: false, targets: 6 },
+                { className: 'dt-nowrap', targets: '_all' },
             ],
             language: {
                 emptyTable: 'No career applications match your filters.',
                 zeroRecords: 'No career applications match your filters.',
+            },
+            drawCallback: function () {
+                this.api().columns.adjust();
             },
         });
 
@@ -281,9 +310,15 @@
         function openModal() {
             $modal.removeAttr('hidden').attr('aria-hidden', 'false').addClass('is-open');
             document.body.classList.add('admin-modal-open');
+            if ($statusSelect.data('select2')) {
+                $statusSelect.select2('close');
+            }
         }
 
         function closeModal() {
+            if ($statusSelect.data('select2')) {
+                $statusSelect.select2('close');
+            }
             $modal.attr('hidden', 'hidden').attr('aria-hidden', 'true').removeClass('is-open');
             document.body.classList.remove('admin-modal-open');
             activeId = null;
@@ -419,7 +454,7 @@
                 });
         });
 
-        initSelect2($modal);
+        initSelect2($modal, { dropdownParent: $modal });
     }
 
     $(function () {

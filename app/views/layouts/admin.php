@@ -28,12 +28,13 @@ $adminUser = $admin ?? Auth::user();
     </noscript>
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css">
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="<?= e(asset('js/tailwind-config.js')) ?>"></script>
     <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
-    <link rel="stylesheet" href="<?= e(asset('css/admin.css')) ?>">
     <?php partial('styles'); ?>
+    <!-- DataTables after Tailwind so theme wins over CDN preflight -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="<?= e(asset('css/admin.css')) ?>">
 </head>
 <body class="min-h-screen bg-surface-soft font-sans text-ink antialiased" data-base-url="<?= e(rtrim(base_url(), '/')) ?>">
     <div class="admin-shell" id="admin-shell">

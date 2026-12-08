@@ -66,7 +66,7 @@ $exportHref = base_url('admin/careers/export' . ($exportQuery !== '' ? '?' . $ex
     </form>
 
     <div class="admin-table-wrap">
-        <table id="careers-table" class="admin-table display" style="width:100%">
+        <table id="careers-table" class="admin-table" style="width:100%">
             <thead>
                 <tr>
                     <th scope="col">Date</th>

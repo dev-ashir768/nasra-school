@@ -57,7 +57,7 @@ $exportHref = base_url('admin/contacts/export' . ($exportQuery !== '' ? '?' . $e
     </form>
 
     <div class="admin-table-wrap">
-        <table id="contacts-table" class="admin-table display" style="width:100%">
+        <table id="contacts-table" class="admin-table" style="width:100%">
             <thead>
                 <tr>
                     <th scope="col">Date</th>
