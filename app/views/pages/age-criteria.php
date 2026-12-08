@@ -5,7 +5,7 @@ $contactEmail = trim((string) (config('contact.email') ?? ''));
 $contactTel   = trim((string) (config('contact.tel') ?? ''));
 $contactPhone = trim((string) (config('contact.phone') ?? ''));
 $mailHref = $contactEmail !== ''
-    ? 'mailto:' . $contactEmail . '?subject=' . rawurlencode('Age criteria enquiry — Nasra School')
+    ? 'mailto:' . $contactEmail . '?subject=' . rawurlencode('Age criteria enquiry Nasra School')
     : base_url('contact');
 ?>
 
@@ -18,7 +18,7 @@ $mailHref = $contactEmail !== ''
         <p class="about-hero__kicker" data-animate="fade-up">Admissions · Age</p>
         <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Age Criteria</h1>
         <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
-            Clear entry ages for Nursery, Class 1 and Class 6 — checked at the time of admission.
+            Clear entry ages for Nursery, Class 1 and Class 6 checked at the time of admission.
         </p>
         <div class="about-hero__meta" data-animate="fade-up" data-delay="220">
             <span>Nursery</span>

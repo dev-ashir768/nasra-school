@@ -14,9 +14,9 @@ $sports = [
         'image'    => 'home/sportsmanship.jpg',
         'imageAlt' => 'Nasra School students playing cricket',
         'copy'     => [
-            'Named to honour Zafrullah Khan Malik older brother of founder Nasra Wazir Ali this annual cricket tournament is a highlight of campus sporting life. Matches are played in a spirit of excellence and peace, echoing the founder’s belief that sport shapes character as much as skill.',
+            'Named to honour Zafrullah Khan Malik older brother of founder Nasra Wazir Ali this annual cricket tournament is a highlight of campus sporting life. Matches are played in a spirit of excellence and peace, echoing the founder&apos; belief that sport shapes character as much as skill.',
             'Each final is graced by a Chief Guest of Honour. Past guests have included Zaka Ashraf (then Chairman of the PCB), Wasim Akram, Fawad Alam, Ejaz Ahmed Farooqui (President of KCCA), Jalal-ud-din, and other leaders of Pakistan cricket.',
-            'Nasra continues to grow the tournament’s reach carrying the message at the heart of our founder’s philosophy: Play for Peace.',
+            'Nasra continues to grow the tournament&apos; reach carrying the message at the heart of our founder&apos; philosophy: Play for Peace.',
         ],
         'stats'    => [
             ['Since', '2012'],
@@ -28,7 +28,7 @@ $sports = [
         'id'       => 'table-tennis',
         'eyebrow'  => 'Table Tennis',
         'title'    => 'Wazir Ali Memorial Table Tennis Tournament',
-        'tagline'  => 'Karachi’s largest inter-school table tennis competition',
+        'tagline'  => 'Karachi&apos; largest inter-school table tennis competition',
         'image'    => 'facilities/sports.webp',
         'imageAlt' => 'Sports facilities at Nasra School',
         'copy'     => [
@@ -70,7 +70,7 @@ $hallOfFame = [
         'name'     => 'Wasim Bari',
         'sport'    => 'Cricket',
         'role'     => 'Former Pakistan wicket-keeper · Nasra alumnus',
-        'copy'     => 'One of Nasra’s most recognisable graduates, Wasim Bari kept wicket and batted for Pakistan from 1967–1984 and ranks among the most capped players in Pakistan’s Test history. After a Lifetime Achievement Award from the PCB, he served as the Board’s chief operating officer. He still returns for the Zafrullah Khan Malik Memorial Cricket Tournament and school events.',
+        'copy'     => 'One of Nasra&apos; most recognisable graduates, Wasim Bari kept wicket and batted for Pakistan from 1967–1984 and ranks among the most capped players in Pakistan&apos; Test history. After a Lifetime Achievement Award from the PCB, he served as the Board&apos; chief operating officer. He still returns for the Zafrullah Khan Malik Memorial Cricket Tournament and school events.',
     ],
     [
         'slug'     => 'arif-khan',
@@ -78,7 +78,7 @@ $hallOfFame = [
         'name'     => 'Arif Khan',
         'sport'    => 'Table Tennis',
         'role'     => 'International champion & coach · Nasra alumnus',
-        'copy'     => 'Arif Khan represented Pakistan from 1974–1998 across eight World Championships, Asian events and Commonwealth competitions. A three-time national men’s singles champion (1983, 1987, 1993) and SAF Games gold medallist, he still shares his expertise with students at the Wazir Ali Memorial Table Tennis Tournament.',
+        'copy'     => 'Arif Khan represented Pakistan from 1974–1998 across eight World Championships, Asian events and Commonwealth competitions. A three-time national men&apos; singles champion (1983, 1987, 1993) and SAF Games gold medallist, he still shares his expertise with students at the Wazir Ali Memorial Table Tennis Tournament.',
     ],
 ];
 ?>
@@ -213,7 +213,7 @@ $hallOfFame = [
 <section class="about-cta">
     <div class="container about-cta__inner" data-animate="fade-up">
         <div>
-            <h2 class="section-title !text-white">See what’s on this year</h2>
+            <h2 class="section-title !text-white">See what&apos; on this year</h2>
             <p class="mt-3 max-w-lg text-white/75">Check the activities calendar for sports days, tournaments and fixtures across campuses.</p>
         </div>
         <div class="about-cta__actions">

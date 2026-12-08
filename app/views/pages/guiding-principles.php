@@ -107,7 +107,7 @@ $values = [
     <div class="container about-cta__inner" data-animate="fade-up">
         <div>
             <h2 class="section-title !text-white">See the principles in practice</h2>
-            <p class="mt-3 max-w-lg text-white/75">Read the school’s story, or meet the people who carry the mission forward.</p>
+            <p class="mt-3 max-w-lg text-white/75">Read the school&apos; story, or meet the people who carry the mission forward.</p>
         </div>
         <div class="about-cta__actions">
             <a href="<?= base_url('about') ?>" class="btn btn-outline !border-white/40 !text-white hover:!bg-white hover:!text-primary">About Us</a>

@@ -16,7 +16,7 @@ $steps = [
         <p class="about-hero__kicker" data-animate="fade-up">Campus Life · Leadership</p>
         <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Leadership Programmes</h1>
         <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
-            NASRAMUN and the Student Council — practice in diplomacy, service and finding a moral standpoint of one’s own.
+            NASRAMUN and the Student Council practice in diplomacy, service and finding a moral standpoint of one&apos; own.
         </p>
         <div class="about-hero__meta" data-animate="fade-up" data-delay="220">
             <span>NASRAMUN</span>
@@ -35,13 +35,13 @@ $steps = [
         </div>
         <div class="space-y-4 lg:col-span-7" data-animate="fade-up" data-delay="80">
             <p class="body-text">
-                Model United Nations is one of the world’s most respected experiential programmes. Students role-play delegates, take assigned countries and political figures, and simulate United Nations committees.
+                Model United Nations is one of the world&apos; most respected experiential programmes. Students role-play delegates, take assigned countries and political figures, and simulate United Nations committees.
             </p>
             <p class="body-text">
                 From 2015, the Saddar campus hosted NASRAMUN as an annual two-day event, four editions in those first years. Each gathering drew more than 800 participants from schools across Karachi, including Nasra School, NPS, The Educators, Beacon Light Academy, Karachi Public School and Alpha College. The Student Council organised the conference.
             </p>
             <p class="body-text">
-                Delegates work through social and political questions of the day — human trafficking, global warming, and the risk of wider conflict — and leave with a sharper sense of teamwork, awareness and compassion.
+                Delegates work through social and political questions of the day human trafficking, global warming, and the risk of wider conflict and leave with a sharper sense of teamwork, awareness and compassion.
             </p>
         </div>
     </div>
@@ -88,7 +88,7 @@ $steps = [
         <p class="eyebrow">What it does to a student</p>
         <h2 class="section-title mt-4">A voice, and a standpoint</h2>
         <p class="body-text mt-4">
-            Holding office, raising student issues, pushing for resolutions, and taking part in co-curricular life changes these young leaders. They learn to hear different perspectives, to think through hard problems, and — most of all — to find their own voice and moral standpoint, then express it with confidence.
+            Holding office, raising student issues, pushing for resolutions, and taking part in co-curricular life changes these young leaders. They learn to hear different perspectives, to think through hard problems, and most of all to find their own voice and moral standpoint, then express it with confidence.
         </p>
         <p class="mt-6 font-script text-3xl text-primary/80">Student empowerment, in practice</p>
     </div>

@@ -1,6 +1,6 @@
 <?php
 $programmes = [
-    ['fa-tree', 'Tree plantation', 'Planting for a greener city, including field trips such as the Green Pakistan planting at the Quaid’s Mausoleum.'],
+    ['fa-tree', 'Tree plantation', 'Planting for a greener city, including field trips such as the Green Pakistan planting at the Quaid&apos; Mausoleum.'],
     ['fa-water', 'Beach clean-ups', 'Annual drives along the shore. One clean-up was covered by Neo News.'],
     ['fa-recycle', 'Reduce, reuse, recycle', 'Habits that treat shared resources as something every student is responsible for.'],
     ['fa-hand-holding-heart', 'Fundraising for education', 'Students raise support so underprivileged children can stay in school, including work with The Citizens Foundation.'],
@@ -35,10 +35,10 @@ $programmes = [
         </div>
         <div class="space-y-4 lg:col-span-7" data-animate="fade-up" data-delay="80">
             <p class="body-text">
-                Love for humanity, concern for a complex ecosystem, and care for the earth’s resources sit at the front of Nasra School’s community service. Students meet these concerns early, so awareness grows into empathy and, where possible, into practical help.
+                Love for humanity, concern for a complex ecosystem, and care for the earth&apos; resources sit at the front of Nasra School&apos; community service. Students meet these concerns early, so awareness grows into empathy and, where possible, into practical help.
             </p>
             <p class="body-text">
-                They learn that each person has a role in the community’s progress: that a seemingly small kindness can matter enormously to someone who is suffering; that we share one environment; and that knowledge gained at school should benefit the wider community. That is how Nasrarians become productive citizens.
+                They learn that each person has a role in the community&apos; progress: that a seemingly small kindness can matter enormously to someone who is suffering; that we share one environment; and that knowledge gained at school should benefit the wider community. That is how Nasrarians become productive citizens.
             </p>
             <p class="body-text">
                 The work mirrors our founder, Nasra Wazir Ali (S.I.), whose tenet was simple: the selfless service of humanity is the most rewarding and noble purpose of life.

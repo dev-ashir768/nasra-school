@@ -65,7 +65,7 @@ $tracks = [
             <p class="eyebrow">Obhartay Sitaray</p>
             <h2 class="section-title mt-4">A winning voice in pop</h2>
             <p class="body-text mt-4">
-                Obhartay Sitaray is one of The Citizens Foundation’s most colourful events. Students raise funds for education and celebrate music at the same time. Schools across Karachi send singers to support children who might otherwise stay out of school.
+                Obhartay Sitaray is one of The Citizens Foundation&apos; most colourful events. Students raise funds for education and celebrate music at the same time. Schools across Karachi send singers to support children who might otherwise stay out of school.
             </p>
             <p class="body-text mt-4">
                 Nasra School was among about 140 schools in the 2018 edition, sending two finalists to the Grand Finale: Khizer Hussain of Class 4 and Faiz Fawwad of Class 8. Khizer received a trophy for “a winning voice in pop”.

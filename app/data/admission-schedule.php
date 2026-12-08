@@ -55,7 +55,7 @@ $schedTest = [
 $schedForms = [
     'title'   => 'Application forms',
     'paras'   => [
-        'Application forms are available from the Headmistress’s Office at each campus. A non-refundable application fee is applicable upon submission of the completed form.',
+        'Application forms are available from the Headmistress&apos; Office at each campus. A non-refundable application fee is applicable upon submission of the completed form.',
         'Parents who download the online application form must submit the completed form to the respective campus along with the required fee.',
     ],
 ];

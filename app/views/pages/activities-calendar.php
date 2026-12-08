@@ -60,7 +60,7 @@ $payload = [
         <p class="about-hero__kicker" data-animate="fade-up">Campus Life</p>
         <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Activities Calendar</h1>
         <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
-            Academic-year activities across Nasra campuses — sports, celebrations, and key dates at a glance.
+            Academic-year activities across Nasra campuses sports, celebrations, and key dates at a glance.
         </p>
         <div class="about-hero__meta" data-animate="fade-up" data-delay="220">
             <span><?= e($yearLabel) ?></span>

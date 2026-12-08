@@ -1,6 +1,6 @@
 <?php
 $timeline = [
-    ['1949–1955', 'Beginnings on Bunder Road', 'Nasra School starts in Nasra Wazir Ali’s own home 1A MES, Bungalow No. 2, Bunder Road, Karachi teaching neighbourhood children alongside her daughter Shahnaz.'],
+    ['1949–1955', 'Beginnings on Bunder Road', 'Nasra School starts in Nasra Wazir Ali&apos; own home 1A MES, Bungalow No. 2, Bunder Road, Karachi teaching neighbourhood children alongside her daughter Shahnaz.'],
     ['1955–1957', 'Empress Market years', 'The school shifts to a small rental property behind Empress Market (the current locale of BMB School) while a permanent home is sought.'],
     ['1957', 'First permanent campus', 'The main campus is established at 55 Depot Lines, Saddar the first lasting home of Nasra School.'],
     ['1963', 'Secondary school building', 'A Secondary School building is constructed to serve a growing student population.'],
@@ -23,13 +23,13 @@ $legacyFigures = [
         'name'     => 'Kaniz Wajid Khan',
         'years'    => '1920–2021',
         'eyebrow'  => 'Pioneer social worker · Former Nasra School trustee',
-        'copy'     => 'Born in Kotwara, North India, Kaniz Sakina Wajid Khan overcame early orphanhood and later became a leading social worker including service as Chief Welfare Officer in government. A former Nasra School trustee, she supervised construction of the Korangi Campus in 1992, extending the school’s reach into new communities.',
+        'copy'     => 'Born in Kotwara, North India, Kaniz Sakina Wajid Khan overcame early orphanhood and later became a leading social worker including service as Chief Welfare Officer in government. A former Nasra School trustee, she supervised construction of the Korangi Campus in 1992, extending the school&apos; reach into new communities.',
     ],
 ];
 
 $funFacts = [
-    ['1949 → 1965', 'From Froebel to Nasra', 'The school began as Froebel School, inspired by Friedrich Froebel’s kindergarten vision. It was officially renamed Nasra School in 1965.'],
-    ['1957', 'The Neem Tree', 'The beloved neem in the Saddar courtyard dates to the campus acquisition year. Planted by Malik Wazir Ali, it still shades Nasrarians a living marker of the school’s history.'],
+    ['1949 → 1965', 'From Froebel to Nasra', 'The school began as Froebel School, inspired by Friedrich Froebel&apos; kindergarten vision. It was officially renamed Nasra School in 1965.'],
+    ['1957', 'The Neem Tree', 'The beloved neem in the Saddar courtyard dates to the campus acquisition year. Planted by Malik Wazir Ali, it still shades Nasrarians a living marker of the school&apos; history.'],
     ['2012', 'Sitara-e-Imtiaz', 'Nasra Wazir Ali received the Sitara-e-Imtiaz on 23 March 2012 from President Asif Ali Zardari, recognising lifelong service to education.'],
     ['2015', 'A legacy continued', 'Shahnaz Wazir Ali, daughter of the founder, received the Sitara-e-Imtiaz for contributions to social and educational sectors in Pakistan.'],
 ];
@@ -67,7 +67,7 @@ $funFacts = [
         <div class="lg:col-span-8" data-animate="fade-up" data-delay="80">
             <h2 class="section-title">Two rooms. One mission.</h2>
             <p class="body-text mt-6 max-w-2xl text-base md:text-lg">
-                Established in 1949 and registered in 1950 under the Trust Act of 1882, Nasra School began in a mere two rooms of Nasra Wazir Ali’s home. Born in the post-partition era from the need for neighbourhood schooling, it has grown into five large campuses each carrying out the founder’s mission: affordable, high-quality English-medium education for children of underserved communities, bridging education and gender gaps across Pakistan.
+                Established in 1949 and registered in 1950 under the Trust Act of 1882, Nasra School began in a mere two rooms of Nasra Wazir Ali&apos; home. Born in the post-partition era from the need for neighbourhood schooling, it has grown into five large campuses each carrying out the founder&apos; mission: affordable, high-quality English-medium education for children of underserved communities, bridging education and gender gaps across Pakistan.
             </p>
         </div>
     </div>
@@ -85,7 +85,7 @@ $funFacts = [
             <p class="eyebrow">Late founder</p>
             <h2 id="founder-history-title" class="section-title mt-4">Nasra Wazir Ali (S.I.)</h2>
             <p class="mt-2 text-sm font-medium text-muted">Pioneer educationalist · Humanitarian · Sitara-e-Imtiaz · 1922–2015</p>
-            <p class="mt-3 font-script text-2xl text-primary/70">A child’s thinking, a nation’s hope</p>
+            <p class="mt-3 font-script text-2xl text-primary/70">A child&apos; thinking, a nation&apos; hope</p>
             <div class="mt-6 space-y-4 body-text max-w-xl">
                 <p>
                     Born on 28 May 1922, Nasra was the youngest daughter of Malik Maula Buksh of Goorali, Gujrat. She attended the village school her father built often the only girl among thirty then Lady McLagan High School in Lahore as a boarder, and graduated with Honours in English Literature from Lahore College for Women.

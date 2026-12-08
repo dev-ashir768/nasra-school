@@ -1,6 +1,6 @@
 <?php
 /**
- * Shared academics stage configs — Pre-Primary through Higher Secondary.
+ * Shared academics stage configs Pre-Primary through Higher Secondary.
  *
  * Imagery rules:
  * - hero: stage identity only
@@ -73,7 +73,7 @@ return [
                     'alt'     => 'Sports at Nasra School',
                 ],
                 [
-                    'eyebrow' => 'Year’s end',
+                    'eyebrow' => 'Year&apos; end',
                     'title'   => 'Pre-Primary Annual Project Day',
                     'copy'    => 'Our Annual Project Day at the end of each academic year offers a wondrous opportunity for our Pre-Primary pupils to display various projects created pertaining to art, math and science. Their creativity, imagination and strenuous efforts reflect the year-long learning and rapid progress encouraged by our ECED program. Visitors including parents, management and staff are welcome to join us in our appreciation of the students, as well as to observe the nurturing learning environment provided by Nasra School and its exceptional faculty.',
                     'tag'     => 'Art · Math · Science',
@@ -97,20 +97,20 @@ return [
         'label'       => 'Primary',
         'kicker'      => 'Academics · Primary',
         'title'       => 'The years that make everything after possible',
-        'lede'        => 'Ages 5–9 — literacy, numeracy and key skills, with cognitive, social, physical and moral growth kept in the same conversation.',
+        'lede'        => 'Ages 5–9 literacy, numeracy and key skills, with cognitive, social, physical and moral growth kept in the same conversation.',
         'meta'        => ['Ages 5–9', 'Class 1+', 'Holistic'],
         'hero_image'  => 'home/primary.jpg',
         'portrait'    => [
             'image'   => 'facilities/digital-learning.jpg',
             'alt'     => 'Primary-age Nasra students working at computers',
-            'caption' => 'Literacy, numeracy and key skills share the same foundation — including confidence with tools of modern learning.',
+            'caption' => 'Literacy, numeracy and key skills share the same foundation including confidence with tools of modern learning.',
         ],
         'scene'       => [
             'image'   => 'home/leadership.jpg',
             'alt'     => 'Nasra students presenting with confidence at the podium',
             'eyebrow' => 'Whole-child Primary',
             'title'   => 'Cognitive, social, physical, moral',
-            'copy'    => 'We treat character and classroom skill as one programme — so children leave Primary ready for Secondary, not only tested for it.',
+            'copy'    => 'We treat character and classroom skill as one programme so children leave Primary ready for Secondary, not only tested for it.',
         ],
         'subjects'    => [
             'eyebrow' => 'Primary curriculum',
@@ -124,7 +124,7 @@ return [
             'items'   => [
                 ['ages' => 'Languages', 'label' => 'English, Urdu & Sindhi', 'copy' => 'Communication and literacy across the languages that shape classroom and community life.'],
                 ['ages' => 'Core skills', 'label' => 'Math & Science', 'copy' => 'Numeracy and scientific curiosity as everyday tools, not one-off tests.'],
-                ['ages' => 'World & values', 'label' => 'Studies & Islamiat', 'copy' => 'Social Studies, General Knowledge and Islamiat — place, belonging and moral grounding.'],
+                ['ages' => 'World & values', 'label' => 'Studies & Islamiat', 'copy' => 'Social Studies, General Knowledge and Islamiat place, belonging and moral grounding.'],
             ],
         ],
         'learning'    => [
@@ -168,21 +168,21 @@ return [
         'slug'        => 'secondary',
         'label'       => 'Secondary',
         'kicker'      => 'Academics · Secondary',
-        'title'       => 'Breadth first — then a path that fits',
-        'lede'        => 'Ages 10.5–15.5 — a wide subject map, then room to lean scientific or general, keeping higher-education options open.',
+        'title'       => 'Breadth first then a path that fits',
+        'lede'        => 'Ages 10.5–15.5 a wide subject map, then room to lean scientific or general, keeping higher-education options open.',
         'meta'        => ['Ages 10.5–15.5', 'Class 6+', 'Specialisation'],
         'hero_image'  => 'home/secondary.jpg',
         'portrait'    => [
             'image'   => 'facilities/computer-lab.webp',
             'alt'     => 'Secondary students in a Nasra computing and robotics session',
-            'caption' => 'Computer Science sits beside art, music and community service — breadth first, then a path that fits.',
+            'caption' => 'Computer Science sits beside art, music and community service breadth first, then a path that fits.',
         ],
         'scene'       => [
             'image'   => 'facilities/stem.webp',
             'alt'     => 'STEM and robotics learning across Nasra Secondary',
             'eyebrow' => 'Specialisation begins',
             'title'   => 'Scientific preference or general path',
-            'copy'    => 'Secondary keeps the map wide, then helps each learner choose depth — without closing doors to university routes they have not yet imagined.',
+            'copy'    => 'Secondary keeps the map wide, then helps each learner choose depth without closing doors to university routes they have not yet imagined.',
         ],
         'subjects'    => [
             'eyebrow' => 'Secondary curriculum',
@@ -196,7 +196,7 @@ return [
             'items'   => [
                 ['ages' => 'Overview', 'label' => 'Broad curriculum', 'copy' => 'A comprehensive overview of subjects so learners see the map before they choose a deeper track.'],
                 ['ages' => 'Science path', 'label' => 'Scientific preference', 'copy' => 'Opportunities for specialisation that favour scientific subject preferences.'],
-                ['ages' => 'General path', 'label' => 'General preference', 'copy' => 'Pathways that favour general subject preferences — paving the way for diverse higher education options.'],
+                ['ages' => 'General path', 'label' => 'General preference', 'copy' => 'Pathways that favour general subject preferences paving the way for diverse higher education options.'],
             ],
         ],
         'learning'    => [
@@ -240,21 +240,21 @@ return [
         'slug'        => 'higher-secondary',
         'label'       => 'Higher Secondary',
         'kicker'      => 'Academics · Higher Secondary',
-        'title'       => 'AKU-EB HSSC — built for university life',
-        'lede'        => 'The Aga Khan University Examination Board’s Higher Secondary School Certificate — conceptual learning and higher-order skills for the next decade, not only the next paper.',
+        'title'       => 'AKU-EB HSSC built for university life',
+        'lede'        => 'The Aga Khan University Examination Board&apos; Higher Secondary School Certificate conceptual learning and higher-order skills for the next decade, not only the next paper.',
         'meta'        => ['AKU-EB HSSC', '2 years', '4 + 3 subjects'],
         'hero_image'  => 'home/higher-secondary.jpg',
         'portrait'    => [
             'image'   => 'facilities/robotics-lab.jpg',
             'alt'     => 'Higher Secondary students in a focused digital learning lab',
-            'caption' => 'Elective combinations are chosen once — then practised with the seriousness of a university pathway.',
+            'caption' => 'Elective combinations are chosen once then practised with the seriousness of a university pathway.',
         ],
         'scene'       => [
             'image'   => 'facilities/digital-learning.jpg',
             'alt'     => 'Students engaged in computer studies at Nasra School',
             'eyebrow' => '21st-century readiness',
             'title'   => 'Conceptual learning, higher-order skill',
-            'copy'    => 'AKU-EB HSSC emphasises application over rote recall — the same muscle students need in university seminars, labs, and professional life.',
+            'copy'    => 'AKU-EB HSSC emphasises application over rote recall the same muscle students need in university seminars, labs, and professional life.',
         ],
         'subjects'    => [
             'eyebrow' => 'Choice of subjects',
@@ -267,7 +267,7 @@ return [
             'lead'    => 'HSSC students undertake examinations for four compulsory and three elective subjects over two years. All subjects are examined twice; electives are chosen once for the qualification.',
             'items'   => [
                 ['ages' => 'Compulsory', 'label' => 'Four core subjects', 'copy' => 'Shared requirements every HSSC student completes across the two-year programme.'],
-                ['ages' => 'Electives', 'label' => 'Three choices', 'copy' => 'Elective subjects are chosen once during the qualification — shaping science, commerce-leaning or humanities pathways.'],
+                ['ages' => 'Electives', 'label' => 'Three choices', 'copy' => 'Elective subjects are chosen once during the qualification shaping science, commerce-leaning or humanities pathways.'],
                 ['ages' => 'Assessment', 'label' => 'Examined twice', 'copy' => 'NOTE: all subjects are examined twice during the two years of study.'],
             ],
         ],
@@ -276,7 +276,7 @@ return [
             'title'   => 'Ready for university and professional life',
             'script'  => 'Conceptual learning · Higher-order skills',
             'paras'   => [
-                'The Aga Khan University Examination Board’s Higher Secondary School Certificate (AKU-EB HSSC) Program offers a strong platform to students for success in university education and professional life.',
+                'The Aga Khan University Examination Board&apos; Higher Secondary School Certificate (AKU-EB HSSC) Program offers a strong platform to students for success in university education and professional life.',
                 'It emphasizes application of conceptual learning and further development of higher order cognitive skills, hence preparing students for success in the 21st century.',
             ],
             'items'   => [
@@ -285,7 +285,7 @@ return [
                 ['fa-laptop-code', 'Economics / Math / Comp Sci', 'Business-minded computing alongside maths and economics.'],
                 ['fa-flask', 'Physics / Math / Comp Sci', 'STEM combinations with computing depth.'],
                 ['fa-square-root-variable', 'Math / Stats / Comp Sci', 'Data and computing-forward elective sets.'],
-                ['fa-trophy', 'Academic excellence', 'Each year Nasra School students attain strong results — a testament to exceptional teaching faculty.'],
+                ['fa-trophy', 'Academic excellence', 'Each year Nasra School students attain strong results a testament to exceptional teaching faculty.'],
             ],
         ],
         'experiences' => [

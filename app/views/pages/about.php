@@ -22,10 +22,10 @@
         <div>
             <h2 class="title-sm">Our Story</h2>
             <p class="body-text mt-4">
-                Established in 1949 and registered in 1950 under the Trust Act of 1882, Nasra School started from a mere two rooms in Nasra Wazir Ali’s own home. Born in the post-partition era out of the sheer necessity to accommodate the lack of educational facilities in the neighbourhood, Nasra School has grown to five large purpose-built campuses.
+                Established in 1949 and registered in 1950 under the Trust Act of 1882, Nasra School started from a mere two rooms in Nasra Wazir Ali&apos; own home. Born in the post-partition era out of the sheer necessity to accommodate the lack of educational facilities in the neighbourhood, Nasra School has grown to five large purpose-built campuses.
             </p>
             <p class="body-text mt-4">
-                Each campus carries out our late founder’s humanitarian mission: to provide low-cost, high-quality education to the children of underserved communities, in an effort to bridge the education and gender gaps prevalent in Pakistan.
+                Each campus carries out our late founder&apos; humanitarian mission: to provide low-cost, high-quality education to the children of underserved communities, in an effort to bridge the education and gender gaps prevalent in Pakistan.
             </p>
             <a href="<?= base_url('about/history') ?>" class="btn btn-primary mt-8">Read Our History <i class="fa-solid fa-arrow-right"></i></a>
         </div>
@@ -86,7 +86,7 @@
     <div class="container about-cta__inner" data-animate="fade-up">
         <div>
             <h2 class="section-title !text-white">Continue exploring</h2>
-            <p class="mt-3 max-w-lg text-white/75">Read our history or talk to a campus — we are happy to help families find the right fit.</p>
+            <p class="mt-3 max-w-lg text-white/75">Read our history or talk to a campus we are happy to help families find the right fit.</p>
         </div>
         <div class="about-cta__actions">
             <a href="<?= base_url('about/history') ?>" class="btn btn-outline !border-white/40 !text-white hover:!bg-white hover:!text-primary">Our History</a>

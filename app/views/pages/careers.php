@@ -92,7 +92,7 @@ $formDocx = is_file(PUBLIC_PATH . '/assets/docs/nasra-employment-form.docx');
         <div class="mx-auto max-w-2xl text-center" data-animate="fade-up">
             <p class="eyebrow justify-center">Process</p>
             <h2 id="steps-title" class="section-title mt-4">How to apply</h2>
-            <p class="lead mt-4">Two clear steps — complete both so we can review your application fully.</p>
+            <p class="lead mt-4">Two clear steps complete both so we can review your application fully.</p>
         </div>
 
         <ol class="careers-steps__grid mt-12">
@@ -113,7 +113,7 @@ $formDocx = is_file(PUBLIC_PATH . '/assets/docs/nasra-employment-form.docx');
         <div class="mx-auto max-w-2xl text-center" data-animate="fade-up">
             <p class="eyebrow justify-center">Step 1</p>
             <h2 id="application-title" class="section-title mt-4">Online job application</h2>
-            <p class="lead mt-4">Tell us who you are and the role you’re aiming for. We’ll follow up if there’s a match.</p>
+            <p class="lead mt-4">Tell us who you are and the role you’re aiming for. We’ll follow up if there&apos; a match.</p>
         </div>
 
         <form

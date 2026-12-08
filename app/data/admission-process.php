@@ -10,7 +10,7 @@ $admVision = [
     'paras'   => [
         'Every parent hopes their child receives the best possible education and grows into a successful individual.',
         'At Nasra School, we turn these aspirations into achievements. From Nursery to Class XII, we nurture students from diverse backgrounds through a balanced blend of conventional and innovative teaching approaches.',
-        'By identifying and refining each student’s natural abilities, we encourage academic excellence and responsible contribution to society.',
+        'By identifying and refining each student&apos; natural abilities, we encourage academic excellence and responsible contribution to society.',
     ],
 ];
 
@@ -24,7 +24,7 @@ $admPillars = [
 $admSteps = [
     [
         'title' => 'Submission of required documents',
-        'lede'  => 'Parents must present the applicant’s NADRA Birth Certificate or B-Form to the Headmistress of the relevant section for verification.',
+        'lede'  => 'Parents must present the applicant&apos; NADRA Birth Certificate or B-Form to the Headmistress of the relevant section for verification.',
         'bullets' => [
             'After approval, parents receive an Application Slip.',
             'The Accounts Office issues the Admission Application Form after payment of the application fee.',
@@ -34,7 +34,7 @@ $admSteps = [
     ],
     [
         'title' => 'Oral and written test',
-        'lede'  => 'After submitting the application form, parents receive a test slip indicating the date and time of the student’s oral and written assessment.',
+        'lede'  => 'After submitting the application form, parents receive a test slip indicating the date and time of the student&apos; oral and written assessment.',
         'bullets' => [],
     ],
     [

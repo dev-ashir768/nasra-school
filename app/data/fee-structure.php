@@ -1,6 +1,6 @@
 <?php
 /**
- * Fee Structure page — Academic Year 2026–2027.
+ * Fee Structure page Academic Year 2026–2027.
  * Used by /admissions/fee-structure.
  */
 

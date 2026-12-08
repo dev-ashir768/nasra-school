@@ -4,7 +4,7 @@ $pillars = [
         'eyebrow' => 'Partners',
         'title'   => 'Learning with others',
         'path'    => 'community/partners',
-        'copy'    => 'Nasra School works with organisations that share knowledge, time and resources — STEM careers, English programmes, teacher training, tree plantation and more.',
+        'copy'    => 'Nasra School works with organisations that share knowledge, time and resources STEM careers, English programmes, teacher training, tree plantation and more.',
         'cta'     => 'Meet our partners',
     ],
     [
@@ -33,7 +33,7 @@ $pillars = [
         <p class="about-hero__kicker" data-animate="fade-up">Community</p>
         <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">A school held by many hands</h1>
         <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
-            Partners, alumni and donors extend Nasra School beyond the classroom — into the city, and into the next generation.
+            Partners, alumni and donors extend Nasra School beyond the classroom into the city, and into the next generation.
         </p>
         <div class="about-hero__meta" data-animate="fade-up" data-delay="220">
             <span>Partners</span>

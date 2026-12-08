@@ -59,7 +59,7 @@
         .form-label {
             @apply mb-1.5 block text-sm font-semibold text-ink;
         }
-        /* Shared control chrome — inputs, textareas, native selects, Select2 */
+        /* Shared control chrome inputs, textareas, native selects, Select2 */
         .form-input,
         .form-select {
             @apply w-full rounded-xl border border-muted/25 bg-white px-4 py-[0.8125rem] text-[15px] leading-normal text-ink shadow-sm transition placeholder:text-muted/55 hover:border-primary/35 focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/20;

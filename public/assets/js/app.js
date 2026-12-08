@@ -394,7 +394,7 @@
             play();
         });
 
-        // Pause only while interacting with the progress pills — not the whole hero
+        // Pause only while interacting with the progress pills not the whole hero
         $root.find('.hero-dots')
             .on('mouseenter focusin', stop)
             .on('mouseleave focusout', play);
@@ -628,7 +628,7 @@
         });
     })();
 
-    // ---------- Instagram embeds (lazy — only when section nears viewport) ----------
+    // ---------- Instagram embeds (lazy only when section nears viewport) ----------
     (function lazyInstagram() {
         const section = document.querySelector('[data-ig-lazy]');
         if (!section) return;

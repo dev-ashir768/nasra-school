@@ -5,7 +5,7 @@ $contactEmail = trim((string) (config('contact.email') ?? ''));
 $contactTel   = trim((string) (config('contact.tel') ?? ''));
 $contactPhone = trim((string) (config('contact.phone') ?? ''));
 $mailHref = $contactEmail !== ''
-    ? 'mailto:' . $contactEmail . '?subject=' . rawurlencode('Admission enquiry — Nasra School')
+    ? 'mailto:' . $contactEmail . '?subject=' . rawurlencode('Admission enquiry Nasra School')
     : base_url('contact');
 ?>
 
@@ -56,7 +56,7 @@ $mailHref = $contactEmail !== ''
         <div class="mx-auto max-w-2xl text-center" data-animate="fade-up">
             <p class="eyebrow justify-center">Application procedure</p>
             <h2 id="adm-process-title" class="section-title mt-4">Three clear stages</h2>
-            <p class="lead mt-4">Documents, assessment, then interview and confirmation — so families always know the next step.</p>
+            <p class="lead mt-4">Documents, assessment, then interview and confirmation so families always know the next step.</p>
         </div>
 
         <ol class="adm-rail mt-12">

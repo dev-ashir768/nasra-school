@@ -1,6 +1,6 @@
 <?php
 /**
- * Shared academic stage page shell — editorial layout with intentional imagery.
+ * Shared academic stage page shell editorial layout with intentional imagery.
  *
  * @var array $stage Stage config from app/data/academic-stages.php
  */

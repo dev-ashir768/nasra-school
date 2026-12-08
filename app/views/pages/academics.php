@@ -7,7 +7,7 @@ $stages = [
 ];
 
 $akuPoints = [
-    ['National curriculum', 'Syllabi follow Pakistan’s national curriculum, and examinations align with the national scheme of studies, in English and Urdu medium.'],
+    ['National curriculum', 'Syllabi follow Pakistan&apos; national curriculum, and examinations align with the national scheme of studies, in English and Urdu medium.'],
     ['Concept, not rote', 'Students are assessed on understanding and application of knowledge, with fair marking through an e-marking system.'],
     ['Recognised certificates', 'SSC and HSSC qualifications awarded by AKU-EB are accredited by the Higher Education Commission and the Inter-Board Committee of Chairmen.'],
     ['Affordable standard', 'International-standard secondary and higher secondary examinations, accessible at affordable fees.'],
@@ -64,7 +64,7 @@ $akuPoints = [
             <p class="eyebrow">Why AKU-EB?</p>
             <h2 id="aku-title" class="section-title mt-4">Examinations built on understanding</h2>
             <p class="body-text mt-4">
-                The Aga Khan University Examination Board offers secondary and higher secondary examinations of international standard, accessible at affordable fees. Nasra School’s Secondary and Higher Secondary programmes are affiliated with AKU-EB.
+                The Aga Khan University Examination Board offers secondary and higher secondary examinations of international standard, accessible at affordable fees. Nasra School&apos; Secondary and Higher Secondary programmes are affiliated with AKU-EB.
             </p>
         </div>
         <ul class="grid gap-4 sm:grid-cols-2 lg:col-span-7">

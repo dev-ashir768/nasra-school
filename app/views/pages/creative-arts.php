@@ -6,7 +6,7 @@ $arts = [
         'image'   => 'home/creativity.jpg',
         'alt'     => 'Visual arts at Nasra School',
         'paras'   => [
-            'Art is offered at every academic level, from Junior Prep in Pre-Primary through Secondary. Students work in two dimensions — drawing, colouring and painting — and in three: papier-mâché, clay pottery and sculpture. The work exercises the creative side of the mind.',
+            'Art is offered at every academic level, from Junior Prep in Pre-Primary through Secondary. Students work in two dimensions drawing, colouring and painting and in three: papier-mâché, clay pottery and sculpture. The work exercises the creative side of the mind.',
             'Given the chance to express an artistic side, students produce astonishing work, with close attention to detail and a wide imaginative range.',
         ],
     ],
@@ -16,7 +16,7 @@ $arts = [
         'image'   => 'facilities/library.webp',
         'alt'     => 'Reading and literary work at Nasra School',
         'paras'   => [
-            'From Primary onwards, students meet a range of literary forms. Creative writing — English essays, short stories, poems, and novels in English literature — is compulsory. Competitive events are voluntary.',
+            'From Primary onwards, students meet a range of literary forms. Creative writing English essays, short stories, poems, and novels in English literature is compulsory. Competitive events are voluntary.',
             'Nasra School holds an annual Poetry Elocution contest and Urdu and English debates, notably the Nargis Farooq English Debate. Students also enter the International Kangaroo Linguistic Contest and spelling bees, including the Dawn Spelling Bee.',
             'The aim is practical: think clearly, write concisely and speak eloquently. Several graduates have gone on to degrees in communication and journalism and to national recognition.',
         ],
@@ -28,7 +28,7 @@ $arts = [
         'alt'     => 'Students performing at a Nasra School event',
         'paras'   => [
             'Performance arts include prepared dances and skits for drama festivals and cultural events. Students of every age bring movement, rhythm and acting together, often with spellbinding results.',
-            'Talent shows and melas are a regular part of the year. Audiences come to watch students light up the stage. Recent campus performances are shared on the school’s Facebook page.',
+            'Talent shows and melas are a regular part of the year. Audiences come to watch students light up the stage. Recent campus performances are shared on the school&apos; Facebook page.',
         ],
     ],
     [
@@ -53,7 +53,7 @@ $arts = [
         <p class="about-hero__kicker" data-animate="fade-up">Campus Life · Arts</p>
         <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Creative Arts</h1>
         <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
-            Visual art, literature, performance and music — four ways Nasra School students learn to see, write, move and sing.
+            Visual art, literature, performance and music four ways Nasra School students learn to see, write, move and sing.
         </p>
         <div class="about-hero__meta" data-animate="fade-up" data-delay="220">
             <span>Visual</span>

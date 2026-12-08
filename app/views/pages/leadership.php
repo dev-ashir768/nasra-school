@@ -1,6 +1,6 @@
 <?php
 /**
- * Core team — Leadership page.
+ * Core team Leadership page.
  * Portraits: public/assets/images/leadership/{slug}.webp|jpg|png
  */
 
@@ -12,7 +12,7 @@ $leaders = [
         'slug'     => 'hasan-karim-pirani',
         'initials' => 'HP',
         'bio'      => [
-            'Hasan leads the organisation’s financial and operational functions with a strong focus on integrity, efficiency and long-term sustainability. His leadership has strengthened financial systems, improved transparency and streamlined operations in support of the school’s growth and stability.',
+            'Hasan leads the organisation&apos; financial and operational functions with a strong focus on integrity, efficiency and long-term sustainability. His leadership has strengthened financial systems, improved transparency and streamlined operations in support of the school&apos; growth and stability.',
             'Over the years he has integrated finance and operations, improved processes, optimised resources and aligned systems with modern management practice, so Nasra School can operate effectively while keeping strong governance and accountability.',
             'He joined in 1989 as a Fee Assistant and progressed through roles of increasing responsibility before his appointment as Director Finance & Operations in 2022. He holds an MBA in Finance and Accounting from Preston University, Karachi, and has devoted more than 35 years to community service.',
         ],
@@ -26,7 +26,7 @@ $leaders = [
         'bio'      => [
             'Naheed brings more than 38 years of experience in academic leadership, curriculum development and teacher training. At Nasra School she leads academic direction across campuses, shaping teaching practice, strengthening systems and driving continuous improvement.',
             'Under her leadership the school has introduced Project-Based Learning, Oxford Reading Buddy for foundational literacy, and digital tools that make classrooms more interactive and student-centred. She established a tiered leadership model, mentors school leaders, and builds teacher capacity in pedagogy, classroom management and assessment.',
-            'She holds a Master’s degree in Education and professional certifications in educational leadership and instructional design. Her work prepares students to think critically, learn confidently and grow into capable individuals.',
+            'She holds a Master&apos; degree in Education and professional certifications in educational leadership and instructional design. Her work prepares students to think critically, learn confidently and grow into capable individuals.',
         ],
     ],
     [
@@ -49,7 +49,7 @@ $leaders = [
         'initials' => 'MA',
         'bio'      => [
             'Madiha leads people strategy and institutional engagement, building strong systems, meaningful connections and a progressive workplace culture. With more than 18 years of professional experience, including a decade of leadership at Nasra School since 2015, she aligns HR practice across talent management, workforce planning, policy, compliance and employee engagement.',
-            'She also leads alumni engagement and institutional communication: leadership messages, stakeholder reports and partnership content that reflect the school’s impact and values.',
+            'She also leads alumni engagement and institutional communication: leadership messages, stakeholder reports and partnership content that reflect the school&apos; impact and values.',
             'During her tenure she has implemented ERP-based HR systems, standardised policies, and designed learning programmes, recruitment drives and induction. She holds an MPA in HR, is a Certified Human Resource Professional, and is a Lean Six Sigma Black Belt. Before Nasra School she held leadership roles at The Citizens Foundation and Shabbir Tiles & Ceramics Limited.',
         ],
     ],

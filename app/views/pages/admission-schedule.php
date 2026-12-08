@@ -5,7 +5,7 @@ $contactEmail = trim((string) (config('contact.email') ?? ''));
 $contactTel   = trim((string) (config('contact.tel') ?? ''));
 $contactPhone = trim((string) (config('contact.phone') ?? ''));
 $mailHref = $contactEmail !== ''
-    ? 'mailto:' . $contactEmail . '?subject=' . rawurlencode('Admission schedule enquiry — Nasra School')
+    ? 'mailto:' . $contactEmail . '?subject=' . rawurlencode('Admission schedule enquiry Nasra School')
     : base_url('contact');
 ?>
 
@@ -18,7 +18,7 @@ $mailHref = $contactEmail !== ''
         <p class="about-hero__kicker" data-animate="fade-up">Admissions · Schedule</p>
         <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Admission Schedule</h1>
         <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
-            A clear January-to-April cycle for Pre-Primary, Primary and Secondary — so families know when forms open, tests happen and seats are confirmed.
+            A clear January-to-April cycle for Pre-Primary, Primary and Secondary so families know when forms open, tests happen and seats are confirmed.
         </p>
         <div class="about-hero__meta" data-animate="fade-up" data-delay="220">
             <span>Pre-Primary–Secondary</span>

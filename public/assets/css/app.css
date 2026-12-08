@@ -502,7 +502,7 @@ html.drawer-open { overflow: hidden; }
 .ss-mosaic__item--3 { border-radius: 1.15rem 58% 1.15rem 1.15rem; } /* big TR */
 .ss-mosaic__item--4 { border-radius: 58% 1.15rem 1.15rem 1.15rem; } /* big TL */
 
-/* Nasra crest lockup — entrance, ring draw, soft living glow */
+/* Nasra crest lockup entrance, ring draw, soft living glow */
 .ss-mosaic__logo {
     position: absolute;
     left: 50%;

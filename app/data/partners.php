@@ -1,6 +1,6 @@
 <?php
 /**
- * Partners page content — intro, featured collaborations, logo inventory, contact.
+ * Partners page content intro, featured collaborations, logo inventory, contact.
  * Used by /community/partners.
  */
 
@@ -8,7 +8,7 @@ $partnersIntro = [
     'eyebrow' => 'Partnerships',
     'title'   => 'Forging meaningful collaborations',
     'paras'   => [
-        'Nasra School frequently partners with reputable organizations to offer our students and teachers exciting new learning experiences — geared towards technological advancements as well as socioeconomic, environmental and health concerns prevalent in Pakistan today.',
+        'Nasra School frequently partners with reputable organizations to offer our students and teachers exciting new learning experiences geared towards technological advancements as well as socioeconomic, environmental and health concerns prevalent in Pakistan today.',
         'We are grateful to all the organizations which have shared their knowledge, resources and time for mentoring our student body and faculty, equipping them with the tools for success in this fast-paced 21st century.',
     ],
 ];
@@ -32,12 +32,12 @@ $featuredCollaborations = [
     [
         'partner' => 'Community Advisory Welfare Services',
         'label'   => 'Landscape & tree plantation',
-        'blurb'   => 'In line with the Green Pakistan Initiative, students were invited to plant trees at the Quaid’s Mausoleum. The field trip was organized by CAW Services.',
+        'blurb'   => 'In line with the Green Pakistan Initiative, students were invited to plant trees at the Quaid&apos; Mausoleum. The field trip was organized by CAW Services.',
     ],
     [
         'partner' => 'Nestlé Pakistan',
         'label'   => 'Milo promotional activity',
-        'blurb'   => 'A Milo promotional activity, courtesy of Nestlé Pakistan, was organized at one of our campuses — offering sports, games and beverage distribution to students.',
+        'blurb'   => 'A Milo promotional activity, courtesy of Nestlé Pakistan, was organized at one of our campuses offering sports, games and beverage distribution to students.',
     ],
 ];
 

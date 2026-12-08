@@ -12,9 +12,9 @@ $trustees = [
         'initials' => 'SR',
         'bio'   => [
             'Nasra School is delighted to welcome Mr. Salim Raza as the Chairperson of the Board. With over 40 years of extensive experience in the banking and financial sector, Mr. Raza brings a wealth of knowledge and expertise. He has held the esteemed position of the 15th Governor of the State Bank of Pakistan, following a distinguished career in international banking.',
-            'Mr. Raza’s business acumen encompasses credit and corporate finance, real estate, and global asset management. As the former CEO of the Pakistan Business Council (PBC), he spearheaded numerous innovative initiatives to deepen debt capital markets, broaden financial inclusion, enhance credit access for the agricultural and SME sectors, and reform the banking sector for greater efficiency and economic empowerment. His contributions were further recognized when he was appointed to the Prime Minister of Pakistan’s Economic Advisory Council in September 2018.',
+            'Mr. Raza&apos; business acumen encompasses credit and corporate finance, real estate, and global asset management. As the former CEO of the Pakistan Business Council (PBC), he spearheaded numerous innovative initiatives to deepen debt capital markets, broaden financial inclusion, enhance credit access for the agricultural and SME sectors, and reform the banking sector for greater efficiency and economic empowerment. His contributions were further recognized when he was appointed to the Prime Minister of Pakistan&apos; Economic Advisory Council in September 2018.',
             'Having held various significant positions at Citibank NA both in Pakistan and abroad, Mr. Raza currently serves on the Boards of Karandaaz Pakistan, Manzil Pakistan, Indus Earth Trust, Habib University, and the Layton Rahmatulla Benevolent Trust. He is also an adjunct professor at the Institute of Business Administration (IBA), Karachi, specializing in Political Economy.',
-            'Mr. Salim Raza’s remarkable career and profound contributions to the financial sector make him an invaluable asset to our Board. We are confident that his leadership will guide us towards new heights of excellence and innovation.',
+            'Mr. Salim Raza&apos; remarkable career and profound contributions to the financial sector make him an invaluable asset to our Board. We are confident that his leadership will guide us towards new heights of excellence and innovation.',
         ],
     ],
     [
@@ -36,11 +36,11 @@ $trustees = [
         'slug'  => 'shahnaz-wazir-ali',
         'initials' => 'SW',
         'bio'   => [
-            'As the first student of Nasra School in 1949, and subsequently in later life as a Trustee, she has maintained a life-long commitment to the Trust Schools which strive to provide quality education for all. Shahnaz Wazir Ali has an illustrious career as an educationist, development policy specialist, a member of the Pakistan People’s Party twice elected to the National Assembly of Pakistan, Special Assistant to the Prime Minister on Social Sector, and as a well-known women’s rights activist. She served as a Senior Education Specialist with the World Bank; held the position of Minister of State for Education, Govt. of Pakistan; and serves on the Boards of a number of prestigious national and international organizations, trusts and advisory councils. She is a member of the national and Sindh Higher Education Commissions and is on the polio and family planning task forces of the Government of Sindh. She has served as a member of the Executive Board of UNESCO representing Pakistan, for three terms. She is currently the Vice Chairperson of Social Policy Development Centre.',
-            'Shahnaz Wazir Ali has represented Pakistan at international conferences and is a highly valued speaker for national seminars, forums and conferences on education, health, women development, population, and poverty alleviation. She has been a champion of numerous social causes such as education for all, women’s rights, family planning and polio eradication in Pakistan.',
+            'As the first student of Nasra School in 1949, and subsequently in later life as a Trustee, she has maintained a life-long commitment to the Trust Schools which strive to provide quality education for all. Shahnaz Wazir Ali has an illustrious career as an educationist, development policy specialist, a member of the Pakistan People&apos; Party twice elected to the National Assembly of Pakistan, Special Assistant to the Prime Minister on Social Sector, and as a well-known women&apos; rights activist. She served as a Senior Education Specialist with the World Bank; held the position of Minister of State for Education, Govt. of Pakistan; and serves on the Boards of a number of prestigious national and international organizations, trusts and advisory councils. She is a member of the national and Sindh Higher Education Commissions and is on the polio and family planning task forces of the Government of Sindh. She has served as a member of the Executive Board of UNESCO representing Pakistan, for three terms. She is currently the Vice Chairperson of Social Policy Development Centre.',
+            'Shahnaz Wazir Ali has represented Pakistan at international conferences and is a highly valued speaker for national seminars, forums and conferences on education, health, women development, population, and poverty alleviation. She has been a champion of numerous social causes such as education for all, women&apos; rights, family planning and polio eradication in Pakistan.',
             'Currently she is the President of SZABIST University with campuses in Pakistan and Dubai. She is the Honorary Provincial Coordinator for the Government of Sindh for all primary health care programs including maternal and child health and Family Planning Programs. These two positions reflect her deep, abiding and long-term commitment to Health & Education.',
-            'As a social activist dedicated to the cause of advancing women’s rights along with human rights in the early 1980s, she was in the vanguard of the women’s rights movement in Pakistan that fought against the 11-year long dictatorship of General Zia-ul-Haq.',
-            'Ms. Wazir Ali holds a Master’s Degree in Education from the University of Arkansas, USA and also a certification in Education Administration from Trenton College, New Jersey, USA. In addition, she has a Principal’s Certification from Harvard University, Cambridge, USA. Her Bachelor’s degree in Mass Communication is from the American University, Washington, D.C.',
+            'As a social activist dedicated to the cause of advancing women&apos; rights along with human rights in the early 1980s, she was in the vanguard of the women&apos; rights movement in Pakistan that fought against the 11-year long dictatorship of General Zia-ul-Haq.',
+            'Ms. Wazir Ali holds a Master&apos; Degree in Education from the University of Arkansas, USA and also a certification in Education Administration from Trenton College, New Jersey, USA. In addition, she has a Principal&apos; Certification from Harvard University, Cambridge, USA. Her Bachelor&apos; degree in Mass Communication is from the American University, Washington, D.C.',
         ],
     ],
     [
@@ -53,7 +53,7 @@ $trustees = [
             'His professional journey began with a strong academic foundation, earning him degrees in social anthropology from prestigious institutions in the United States. Prior to his UN career, he engaged in teaching and research, demonstrating a commitment to academic excellence and social development. Throughout his tenure at the UN, he directed aid operations in conflict and post-conflict environments, advocating for the rights and well-being of vulnerable populations.',
             'In addition to his humanitarian endeavors, he has been actively involved in various professional bodies and associations aimed at improving healthcare services and promoting consumer rights and awareness in Pakistan. He has received numerous awards and accolades for his contributions to management, healthcare, sports, entrepreneurship, and corporate social responsibility, reflecting his diverse and impactful career.',
             'His dedication extends beyond professional pursuits, as evidenced by his involvement in community service initiatives, including vocational training for the intellectually disabled and supporting terminally ill children through the Make a Wish Foundation. A passionate sports enthusiast, he has played a pivotal role in promoting sports activities and fostering talent development across multiple disciplines.',
-            'As a Trustee, Dr. Tahir Ali brings a unique blend of expertise, compassion, and leadership, furthering the school’s mission of providing quality education and empowering future generations. His commitment to social justice, education, and community welfare aligns seamlessly with the values and objectives of Nasra School.',
+            'As a Trustee, Dr. Tahir Ali brings a unique blend of expertise, compassion, and leadership, furthering the school&apos; mission of providing quality education and empowering future generations. His commitment to social justice, education, and community welfare aligns seamlessly with the values and objectives of Nasra School.',
         ],
     ],
     [
@@ -85,8 +85,8 @@ $trustees = [
         'slug'  => 'asif-peer',
         'initials' => 'AP',
         'bio'   => [
-            'Mr. Asif Peer is Group CEO and Board Member at Systems Limited, where he leads a global workforce of over 7,000 professionals across multiple markets. A pioneer in Pakistan’s technology sector, he has built Systems Limited into one of the country’s most recognised IT enterprises earning its place on the Forbes Asia Best Under A Billion list and within the Microsoft Inner Circle.',
-            'A proud alumnus of Nasra School, Mr. Peer brings to the Board a deep personal connection to the institution alongside a distinguished career in technology leadership, corporate governance, and international business. His appointment reflects the Trust’s commitment to strengthening institutional governance through leaders who combine professional excellence with a commitment to education.',
+            'Mr. Asif Peer is Group CEO and Board Member at Systems Limited, where he leads a global workforce of over 7,000 professionals across multiple markets. A pioneer in Pakistan&apos; technology sector, he has built Systems Limited into one of the country&apos; most recognised IT enterprises earning its place on the Forbes Asia Best Under A Billion list and within the Microsoft Inner Circle.',
+            'A proud alumnus of Nasra School, Mr. Peer brings to the Board a deep personal connection to the institution alongside a distinguished career in technology leadership, corporate governance, and international business. His appointment reflects the Trust&apos; commitment to strengthening institutional governance through leaders who combine professional excellence with a commitment to education.',
         ],
     ],
 ];
@@ -110,9 +110,9 @@ $advisors = [
         'slug'  => 'syed-nayab-shah',
         'initials' => 'NS',
         'bio'   => [
-            'With a wealth of experience in process management and operations, Syed Nayab H. Shah has been engaged with educational institutions at senior management levels for more than a decade. Holding a Master’s degree in Business Administration, he brings over 20 years of expertise across multinational and not-for-profit organizations in both the UAE and Pakistan. During his time with The Citizens Foundation (TCF) as Regional Manager – North West Region, he successfully oversaw more than 160 schools across Punjab, KPK, and AJK regions.',
+            'With a wealth of experience in process management and operations, Syed Nayab H. Shah has been engaged with educational institutions at senior management levels for more than a decade. Holding a Master&apos; degree in Business Administration, he brings over 20 years of expertise across multinational and not-for-profit organizations in both the UAE and Pakistan. During his time with The Citizens Foundation (TCF) as Regional Manager – North West Region, he successfully oversaw more than 160 schools across Punjab, KPK, and AJK regions.',
             'At Nasra School System, he played a pivotal role as General Manager Operations, transforming the organization into a process- and system-driven entity. As COO of Nasra Public School (NPS) until October 2022, he focused on strengthening the schools by improving learning environments, integrating technology, and enhancing facilities.',
-            'While serving as CEO, he provided strategic leadership, driving policy decisions, financial oversight, and team development to advance the organization’s mission. He also actively supported the Board of Directors by contributing insights and guidance to shape the institution’s overall direction.',
+            'While serving as CEO, he provided strategic leadership, driving policy decisions, financial oversight, and team development to advance the organization&apos; mission. He also actively supported the Board of Directors by contributing insights and guidance to shape the institution&apos; overall direction.',
         ],
     ],
 ];
@@ -166,7 +166,7 @@ $renderProfile = static function (array $person, int $index) use ($trusteeImage)
         <p class="about-hero__kicker" data-animate="fade-up">Nasra School</p>
         <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Board of Trustees</h1>
         <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
-            Lifelong advocates of education guiding the Trust’s mission of quality schooling for all.
+            Lifelong advocates of education guiding the Trust&apos; mission of quality schooling for all.
         </p>
         <div class="about-hero__meta" data-animate="fade-up" data-delay="220">
             <span>Governance</span>
@@ -184,7 +184,7 @@ $renderProfile = static function (array $person, int $index) use ($trusteeImage)
             <p class="bot-intro__script">Education for all with courage and care</p>
         </div>
         <p class="body-text">
-            The Board of Trustees brings together expertise in finance, education, technology, policy and community service — ensuring Nasra School remains true to its founder’s vision.
+            The Board of Trustees brings together expertise in finance, education, technology, policy and community service ensuring Nasra School remains true to its founder&apos; vision.
         </p>
     </div>
 </section>
@@ -202,7 +202,7 @@ $renderProfile = static function (array $person, int $index) use ($trusteeImage)
         <div class="max-w-2xl" data-animate="fade-up">
             <p class="eyebrow">Governance support</p>
             <h2 class="section-title mt-3">Advisors</h2>
-            <p class="lead mt-3">Counsel on finance and academics strengthening the Board’s work.</p>
+            <p class="lead mt-3">Counsel on finance and academics strengthening the Board&apos; work.</p>
         </div>
         <div class="mt-6">
             <?php foreach ($advisors as $i => $person): ?>

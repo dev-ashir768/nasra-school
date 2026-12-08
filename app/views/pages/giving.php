@@ -57,7 +57,7 @@ $accounts = [
         <p class="about-hero__kicker" data-animate="fade-up">Community · Giving</p>
         <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Giving to Education</h1>
         <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
-            Change a child’s future. Since 1949, Nasra School has made quality education affordable for families across Karachi.
+            Change a child&apos; future. Since 1949, Nasra School has made quality education affordable for families across Karachi.
         </p>
         <div class="about-hero__meta" data-animate="fade-up" data-delay="220">
             <span>Zakat</span>
@@ -119,7 +119,7 @@ $accounts = [
             <p class="eyebrow">Endowment</p>
             <h2 class="section-title mt-4">Nasra School Endowment Fund</h2>
             <p class="body-text mt-4">
-                The endowment was established in 2019 so the school’s future does not rest only on this year’s fees. Income supports need-based scholarships, teacher training, and academic innovation.
+                The endowment was established in 2019 so the school&apos; future does not rest only on this year&apos; fees. Income supports need-based scholarships, teacher training, and academic innovation.
             </p>
             <p class="body-text mt-4">
                 Significant endowment gifts are recognised with a plaque and signage ceremony, unless the donor prefers to remain anonymous. Write to us if you would like to discuss a gift.
@@ -176,7 +176,7 @@ $accounts = [
         <div data-animate="fade-up" data-delay="80">
             <p class="eyebrow">Time</p>
             <h2 class="section-title mt-4">Volunteer</h2>
-            <p class="body-text mt-4">Professionals can also give time. A workshop, a career talk or a design skill changes a student’s week.</p>
+            <p class="body-text mt-4">Professionals can also give time. A workshop, a career talk or a design skill changes a student&apos; week.</p>
             <ul class="mt-6 space-y-3 text-sm text-muted">
                 <?php foreach ($volunteer as $item): ?>
                     <li class="flex gap-2"><i class="fa-solid fa-check mt-1 text-accent" aria-hidden="true"></i><span><?= e($item) ?></span></li>

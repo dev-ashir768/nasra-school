@@ -20,7 +20,7 @@ foreach ($partnerLogos as &$logo) {
 unset($logo);
 
 $mailHref = 'mailto:' . $partnersContact['email']
-    . '?subject=' . rawurlencode('Partnership enquiry — Nasra School');
+    . '?subject=' . rawurlencode('Partnership enquiry Nasra School');
 $telHref = 'tel:' . config('contact.tel');
 ?>
 

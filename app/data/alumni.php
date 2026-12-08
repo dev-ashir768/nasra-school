@@ -8,7 +8,7 @@ $notableAlumni = [
     [
         'slug'     => 'humayun-saeed',
         'name'     => 'Humayun Saeed',
-        'role'     => 'Actor, producer & co-founder among Pakistan’s highest-grossing film careers',
+        'role'     => 'Actor, producer & co-founder among Pakistan&apos; highest-grossing film careers',
         'field'    => 'Film & Television',
         'initials' => 'HS',
     ],

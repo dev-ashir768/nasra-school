@@ -5,7 +5,7 @@ $contactEmail = trim((string) (config('contact.email') ?? ''));
 $contactTel   = trim((string) (config('contact.tel') ?? ''));
 $contactPhone = trim((string) (config('contact.phone') ?? ''));
 $mailHref = $contactEmail !== ''
-    ? 'mailto:' . $contactEmail . '?subject=' . rawurlencode('Fee structure enquiry — Nasra School')
+    ? 'mailto:' . $contactEmail . '?subject=' . rawurlencode('Fee structure enquiry Nasra School')
     : base_url('contact');
 ?>
 
@@ -18,7 +18,7 @@ $mailHref = $contactEmail !== ''
         <p class="about-hero__kicker" data-animate="fade-up">Admissions · Fees</p>
         <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Fee Structure</h1>
         <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
-            Academic Year 2026–2027 — transparent tuition, admission and annual charges designed to keep quality education within reach.
+            Academic Year 2026–2027 transparent tuition, admission and annual charges designed to keep quality education within reach.
         </p>
         <div class="about-hero__meta" data-animate="fade-up" data-delay="220">
             <span>AY 2026–27</span>

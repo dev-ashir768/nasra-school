@@ -1,5 +1,5 @@
 /**
- * Tailwind CDN config — Nasra poster brand
+ * Tailwind CDN config Nasra poster brand
  */
 tailwind.config = {
     theme: {
