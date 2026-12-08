@@ -42,7 +42,7 @@ $akuPoints = [
         </div>
         <div class="mt-12 grid gap-6 sm:grid-cols-2">
             <?php foreach ($stages as $i => [$label, $path, $meta, $copy, $image]): ?>
-                <a href="<?= base_url($path) ?>" class="group overflow-hidden border border-black/5 bg-surface-soft" data-animate="fade-up" data-delay="<?= $i * 60 ?>">
+                <a href="<?= base_url($path) ?>" class="group overflow-hidden border border-primary/10 bg-white transition hover:border-primary/25" data-animate="fade-up" data-delay="<?= $i * 60 ?>">
                     <div class="aspect-[16/9] overflow-hidden">
                         <?= photo($image, $label . ' at Nasra School', 'h-full w-full transition duration-500 group-hover:scale-105') ?>
                     </div>
@@ -69,7 +69,7 @@ $akuPoints = [
         </div>
         <ul class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
             <?php foreach ($akuPoints as $i => [$title, $text]): ?>
-                <li class="border border-muted/15 bg-white p-5" data-animate="fade-up" data-delay="<?= $i * 50 ?>">
+                <li class="border border-primary/10 bg-white p-5" data-animate="fade-up" data-delay="<?= $i * 50 ?>">
                     <h3 class="card-title"><?= e($title) ?></h3>
                     <p class="mt-2 text-sm leading-relaxed text-muted"><?= e($text) ?></p>
                 </li>
