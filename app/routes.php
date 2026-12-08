@@ -115,3 +115,43 @@ $router->post('/careers', function () {
         'message' => 'Application received. Please email your completed employment form and CV to careers@nasraschool.edu.pk to finish Step 2.',
     ]);
 });
+
+$router->get('/admin/login', function () {
+    if (Auth::check()) {
+        redirect('admin');
+    }
+    view('admin/login', ['title' => 'Admin Login'], 'admin-auth');
+});
+
+$router->post('/admin/login', function () {
+    if (!csrf_verify()) {
+        view('admin/login', [
+            'title' => 'Admin Login',
+            'error' => 'Invalid session, please reload the page.',
+        ], 'admin-auth');
+        return;
+    }
+
+    $email = trim($_POST['email'] ?? '');
+    $password = (string) ($_POST['password'] ?? '');
+
+    if ($email === '' || $password === '' || !Auth::attempt($email, $password)) {
+        view('admin/login', [
+            'title' => 'Admin Login',
+            'error' => 'Invalid email or password.',
+            'email' => $email,
+        ], 'admin-auth');
+        return;
+    }
+
+    redirect('admin');
+});
+
+$router->post('/admin/logout', function () {
+    Auth::requireAdmin();
+    if (!csrf_verify()) {
+        redirect('admin');
+    }
+    Auth::logout();
+    redirect('admin/login');
+});

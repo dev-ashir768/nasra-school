@@ -76,8 +76,20 @@ function is_active(string $path): bool
 /** Render a view inside a layout */
 function view(string $view, array $data = [], string $layout = 'main'): void
 {
-    $viewFile = VIEW_PATH . '/pages/' . $view . '.php';
-    if (!is_file($viewFile)) {
+    $candidates = [
+        VIEW_PATH . '/pages/' . $view . '.php',
+        VIEW_PATH . '/' . $view . '.php',
+    ];
+
+    $viewFile = null;
+    foreach ($candidates as $candidate) {
+        if (is_file($candidate)) {
+            $viewFile = $candidate;
+            break;
+        }
+    }
+
+    if ($viewFile === null) {
         throw new RuntimeException("View not found: {$view}");
     }
 
