@@ -153,6 +153,34 @@ $router->post('/careers', function () {
     ]);
 });
 
+$router->get('/admin', function () {
+    Auth::requireAdmin();
+    $pdo = Database::pdo();
+
+    $stats = [
+        'contacts_new'   => (int) $pdo->query("SELECT COUNT(*) FROM contact_submissions WHERE status = 'new'")->fetchColumn(),
+        'contacts_total' => (int) $pdo->query('SELECT COUNT(*) FROM contact_submissions')->fetchColumn(),
+        'careers_new'    => (int) $pdo->query("SELECT COUNT(*) FROM career_applications WHERE status = 'new'")->fetchColumn(),
+        'careers_total'  => (int) $pdo->query('SELECT COUNT(*) FROM career_applications')->fetchColumn(),
+    ];
+
+    $recentContacts = $pdo->query(
+        'SELECT id, name, email, campus, status, created_at FROM contact_submissions ORDER BY created_at DESC LIMIT 5'
+    )->fetchAll();
+
+    $recentCareers = $pdo->query(
+        'SELECT id, full_name, email, position, status, created_at FROM career_applications ORDER BY created_at DESC LIMIT 5'
+    )->fetchAll();
+
+    view('admin/dashboard', [
+        'title'          => 'Dashboard',
+        'stats'          => $stats,
+        'recentContacts' => $recentContacts,
+        'recentCareers'  => $recentCareers,
+        'admin'          => Auth::user(),
+    ], 'admin');
+});
+
 $router->get('/admin/login', function () {
     if (Auth::check()) {
         redirect('admin');
