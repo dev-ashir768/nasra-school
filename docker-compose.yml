@@ -7,3 +7,32 @@ services:
       - .:/var/www/html
     environment:
       - APACHE_DOCUMENT_ROOT=/var/www/html/public
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_NAME=nasraschool
+      - DB_USER=nasra
+      - DB_PASS=nasra_secret
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  mysql:
+    image: mysql:8.0
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_DATABASE: nasraschool
+      MYSQL_USER: nasra
+      MYSQL_PASSWORD: nasra_secret
+      MYSQL_ROOT_PASSWORD: root_secret
+    volumes:
+      - nasra_mysql_data:/var/lib/mysql
+      - ./database/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot_secret"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  nasra_mysql_data:

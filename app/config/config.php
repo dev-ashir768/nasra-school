@@ -57,4 +57,13 @@ return [
             'https://www.instagram.com/p/DeOa26FFp2E/',
         ],
     ],
+
+    'db' => [
+        'host'    => getenv('DB_HOST') ?: '127.0.0.1',
+        'port'    => getenv('DB_PORT') ?: '3307',
+        'name'    => getenv('DB_NAME') ?: 'nasraschool',
+        'user'    => getenv('DB_USER') ?: 'nasra',
+        'pass'    => getenv('DB_PASS') ?: 'nasra_secret',
+        'charset' => 'utf8mb4',
+    ],
 ];

@@ -34,6 +34,16 @@ nasraschool/
 
 Without Apache you can use PHP's built-in server: `php -S localhost:8000 -t public`.
 
+## Admin panel (Docker MySQL)
+
+1. `docker compose up -d --build`
+2. First boot runs `database/migrations/*.sql` into MySQL.
+3. Site: http://localhost:8080 — Admin: http://localhost:8080/admin/login
+4. Login: `admin@nasraschool.edu.pk` / `Admin@2$$6`
+5. MySQL from host: `127.0.0.1:3307` user `nasra` / `nasra_secret` db `nasraschool`
+
+If you wipe the volume (`docker compose down -v`), migrations re-run on next up.
+
 ## Deploying to cPanel
 
 No Node.js is needed on the server - the site is plain PHP; Tailwind, jQuery and fonts load from CDNs.
