@@ -44,16 +44,61 @@ Without Apache you can use PHP's built-in server: `php -S localhost:8000 -t publ
 
 If you wipe the volume (`docker compose down -v`), migrations re-run on next up.
 
-## Deploying to cPanel
+## Deploying to Hostinger (cPanel)
 
-No Node.js is needed on the server - the site is plain PHP; Tailwind, jQuery and fonts load from CDNs.
+No Node.js is needed - plain PHP; Tailwind, jQuery and fonts load from CDNs.
 
-1. **PHP version:** cPanel → *MultiPHP Manager* → set the domain to PHP 8.1 or newer.
-2. **Upload:** zip `app/`, `public/`, `storage/` and the root `.htaccess` (not the design `.png` files), upload the zip to `public_html` with *File Manager* and extract it there. The root `.htaccess` sends every request into `public/`, and `app/` and `storage/` are blocked from the web.
-3. **Config:** in `app/config/config.php` set `'env' => 'production'`, `'debug' => false` and `'url' => 'https://nasraschool.edu.pk'`.
-4. **HTTPS:** enable SSL (cPanel → *SSL/TLS Status* → AutoSSL), then uncomment the "Force HTTPS" lines in `public/.htaccess`.
-5. **Permissions:** `storage/logs` must be writable (755 is normally enough on cPanel).
-6. Submit `https://nasraschool.edu.pk/sitemap.xml` in Google Search Console.
+### 1. PHP version
+hPanel → **Advanced** → **PHP Configuration** (or MultiPHP) → PHP **8.1+** (8.2 preferred). Enable extension **pdo_mysql**.
+
+### 2. Create / confirm MySQL database
+hPanel → **Databases** → **MySQL**. Note database name, user, password. From the website PHP, host is almost always `localhost`.
+
+### 3. Import migration
+phpMyAdmin → select your database → **Import** → upload `database/migrations/001_admin_forms.sql` → Go.  
+This creates tables and seeds admin `admin@nasraschool.edu.pk` / `Admin@2$$6`.
+
+### 4. Upload files
+Zip and upload into `public_html` (or the domain folder):
+
+- `app/`
+- `public/`
+- `storage/`
+- `database/` (optional after import, safe to include)
+- root `.htaccess`
+- `.env` (create on server from `.env.example` — **do not skip**)
+
+Do **not** upload `.git`, `docs/`, `.superpowers/`, or Docker files.
+
+Root `.htaccess` routes into `/public`. `app/` and `storage/` stay blocked.
+
+### 5. `.env` on the server
+Copy `.env.example` → `.env` and set:
+
+```
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://nasraschool.edu.pk
+DB_HOST=localhost
+DB_PORT=3306
+DB_NAME=your_db_name
+DB_USER=your_db_user
+DB_PASSWORD=your_db_password
+```
+
+### 6. HTTPS + permissions
+- SSL: hPanel → SSL → enable (AutoSSL / Let's Encrypt).
+- Uncomment the **Force HTTPS** lines in `public/.htaccess`.
+- `storage/logs` writable (755 or 775).
+
+### 7. Smoke test
+1. `https://nasraschool.edu.pk/` loads
+2. Submit Contact / Careers once
+3. `https://nasraschool.edu.pk/admin/login` → login with seeded credentials
+4. Dashboard shows the new rows
+
+### 8. SEO
+Submit `https://nasraschool.edu.pk/sitemap.xml` in Google Search Console.
 
 ## Styling
 

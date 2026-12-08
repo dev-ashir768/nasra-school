@@ -3,15 +3,30 @@
  * Application configuration
  */
 
+$env = static function (string $key, $default = null) {
+    $value = $_ENV[$key] ?? $_SERVER[$key] ?? getenv($key);
+    if ($value === false || $value === null || $value === '') {
+        return $default;
+    }
+    return $value;
+};
+
+$envBool = static function (string $key, bool $default) use ($env): bool {
+    $value = $env($key);
+    if ($value === null) {
+        return $default;
+    }
+    return filter_var($value, FILTER_VALIDATE_BOOLEAN);
+};
+
 return [
     'app' => [
         'name'     => 'Nasra School',
-        'env'      => 'development',      // development | production
-        'debug'    => true,               // set false in production
+        'env'      => $env('APP_ENV', 'development'), // development | production
+        'debug'    => $envBool('APP_DEBUG', true),    // set APP_DEBUG=false in production
         'timezone' => 'Asia/Karachi',
-        // Leave empty to auto-detect. Set e.g. 'https://nasraschool.edu.pk' in production
-        // so canonical URLs and the sitemap always use the real domain.
-        'url'      => '',
+        // Leave empty to auto-detect. Set APP_URL in .env for production.
+        'url'      => $env('APP_URL', ''),
     ],
 
     // Defaults for <meta> tags and structured data (pages can override title/description/image)
@@ -59,11 +74,12 @@ return [
     ],
 
     'db' => [
-        'host'    => getenv('DB_HOST') ?: '127.0.0.1',
-        'port'    => getenv('DB_PORT') ?: '3307',
-        'name'    => getenv('DB_NAME') ?: 'nasraschool',
-        'user'    => getenv('DB_USER') ?: 'nasra',
-        'pass'    => getenv('DB_PASS') ?: 'nasra_secret',
+        'host'    => $env('DB_HOST', '127.0.0.1'),
+        'port'    => $env('DB_PORT', '3307'),
+        'name'    => $env('DB_NAME', 'nasraschool'),
+        'user'    => $env('DB_USER', 'nasra'),
+        // Hostinger panels often use DB_PASSWORD; Docker uses DB_PASS.
+        'pass'    => $env('DB_PASS', $env('DB_PASSWORD', 'nasra_secret')),
         'charset' => 'utf8mb4',
     ],
 ];
