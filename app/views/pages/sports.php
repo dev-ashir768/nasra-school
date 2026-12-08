@@ -91,7 +91,7 @@ $hallOfFame = [
     <div class="fac-hero-media__scrim" aria-hidden="true"></div>
     <div class="container fac-hero-media__content">
         <p class="about-hero__kicker" data-animate="fade-up">Campus Life · Sports</p>
-        <h1 class="about-hero__title !text-white !max-w-none" data-animate="fade-up" data-delay="80">Sports at Nasra</h1>
+        <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Sports at Nasra</h1>
         <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
             From house matches to city-wide tournaments cricket, table tennis and girls’ throwball that build resilience, teamwork and joy.
         </p>

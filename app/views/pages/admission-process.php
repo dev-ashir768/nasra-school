@@ -16,7 +16,7 @@ $mailHref = $contactEmail !== ''
     <div class="fac-hero-media__scrim" aria-hidden="true"></div>
     <div class="container fac-hero-media__content">
         <p class="about-hero__kicker" data-animate="fade-up">Admissions · Process</p>
-        <h1 class="about-hero__title !text-white !max-w-none" data-animate="fade-up" data-delay="80">Every parent has a dream</h1>
+        <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Every parent has a dream</h1>
         <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
             From Nursery to Class XII, Nasra School turns aspiration into achievement through balanced teaching and a clear path to joining our campuses.
         </p>

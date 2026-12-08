@@ -21,7 +21,7 @@ $registerIsMail = $contactEmail !== '';
     <div class="fac-hero-media__scrim" aria-hidden="true"></div>
     <div class="container fac-hero-media__content">
         <p class="about-hero__kicker" data-animate="fade-up">Alumni</p>
-        <h1 class="about-hero__title !text-white !max-w-none" data-animate="fade-up" data-delay="80">Once a Nasrarian, always</h1>
+        <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Once a Nasrarian, always</h1>
         <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
             From these classrooms to stages, stadiums, courtrooms and labs — reconnect with your alma mater and the network that grew with you.
         </p>

@@ -5,7 +5,7 @@
     <div class="fac-hero-media__scrim" aria-hidden="true"></div>
     <div class="container fac-hero-media__content">
         <p class="about-hero__kicker" data-animate="fade-up">About Us</p>
-        <h1 class="about-hero__title !text-white !max-w-none" data-animate="fade-up" data-delay="80">Nasra School</h1>
+        <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Nasra School</h1>
         <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
             Established in 1949 by the visionary Nasra Wazir Ali (S.I.), Nasra School believes in education as a fundamental right and necessity relentlessly working to bridge the education gap for seven decades.
         </p>

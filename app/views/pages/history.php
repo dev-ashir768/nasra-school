@@ -43,7 +43,7 @@ $funFacts = [
     <div class="fac-hero-media__scrim" aria-hidden="true"></div>
     <div class="container fac-hero-media__content">
         <p class="about-hero__kicker" data-animate="fade-up">About · History</p>
-        <h1 class="about-hero__title !text-white !max-w-none" data-animate="fade-up" data-delay="80">Our History</h1>
+        <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Our History</h1>
         <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
             From two rooms in a Karachi bungalow to five purpose-built campuses courage, compassion, and education as a right.
         </p>

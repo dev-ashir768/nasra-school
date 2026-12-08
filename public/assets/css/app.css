@@ -2350,10 +2350,14 @@ html.drawer-open { overflow: hidden; }
     font-family: Montserrat, system-ui, sans-serif;
     font-weight: 900;
     font-size: clamp(2.1rem, 8.5vw, 4.25rem);
-    line-height: 0.98;
+    line-height: 1.05;
     letter-spacing: -0.035em;
     text-transform: uppercase;
-    max-width: 14ch;
+    max-width: min(18ch, 100%);
+    text-wrap: balance;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
 }
 .about-hero--dark .about-hero__title { color: #fff; }
 .about-hero--soft .about-hero__title { color: #00331A; }
@@ -2363,6 +2367,10 @@ html.drawer-open { overflow: hidden; }
     font-size: clamp(1rem, 2.2vw, 1.25rem);
     line-height: 1.65;
     color: rgba(255, 255, 255, 0.78);
+    text-wrap: pretty;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
 }
 .about-hero--soft .about-hero__lede { color: #5C5C5C; }
 .about-hero__meta {
@@ -2798,10 +2806,24 @@ html.drawer-open { overflow: hidden; }
     width: 100%;
     padding-block: clamp(3rem, 7vw, 5rem);
 }
+.fac-hero-media__content .about-hero__title {
+    color: #fff;
+    max-width: min(20ch, 100%);
+    line-height: 1.06;
+    text-wrap: balance;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+}
+.fac-hero-media__content .about-hero__lede {
+    max-width: min(38rem, 100%);
+    text-wrap: pretty;
+}
 @media (max-width: 639px) {
     .fac-hero-media__content .about-hero__title {
-        font-size: clamp(2rem, 9.5vw, 2.75rem);
-        max-width: 12ch;
+        font-size: clamp(1.85rem, 8.8vw, 2.55rem);
+        max-width: min(14ch, 100%);
+        line-height: 1.08;
     }
     .fac-hero-media__content .about-hero__lede {
         font-size: 1rem;
@@ -4920,8 +4942,13 @@ html.drawer-open { overflow: hidden; }
     font-weight: 900;
     font-size: clamp(2rem, 5.5vw, 3.35rem);
     letter-spacing: -0.035em;
-    line-height: 1.05;
+    line-height: 1.06;
     color: #fff;
+    max-width: min(18ch, 100%);
+    text-wrap: balance;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
 }
 .acad-hero__script {
     margin: 0.85rem 0 0;

@@ -25,7 +25,7 @@ $offers = [
     <div class="fac-hero-media__scrim" aria-hidden="true"></div>
     <div class="container fac-hero-media__content">
         <p class="about-hero__kicker" data-animate="fade-up">Admissions · Aid</p>
-        <h1 class="about-hero__title !text-white !max-w-none" data-animate="fade-up" data-delay="80">Scholarships</h1>
+        <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Scholarships</h1>
         <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
             Financial assistance at Nasra School: sibling support when a family joins, and a full year of fees for outstanding results.
         </p>

@@ -53,7 +53,7 @@ $formDocx = is_file(PUBLIC_PATH . '/assets/docs/nasra-employment-form.docx');
     <div class="fac-hero-media__scrim" aria-hidden="true"></div>
     <div class="container fac-hero-media__content">
         <p class="about-hero__kicker" data-animate="fade-up">Careers</p>
-        <h1 class="about-hero__title !text-white !max-w-none" data-animate="fade-up" data-delay="80">Join the Nasra family</h1>
+        <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Join the Nasra family</h1>
         <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
             We’re always looking for qualified, dedicated people who share our mission — quality education with heart.
         </p>

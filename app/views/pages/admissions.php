@@ -30,7 +30,7 @@ $links = [
     <div class="fac-hero-media__scrim" aria-hidden="true"></div>
     <div class="container fac-hero-media__content">
         <p class="about-hero__kicker" data-animate="fade-up">Admissions</p>
-        <h1 class="about-hero__title !text-white !max-w-none" data-animate="fade-up" data-delay="80">Admissions are open</h1>
+        <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Admissions are open</h1>
         <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
             Nasra School welcomes aspiring students for the coming academic session. Nursery, Class 1 and Class 6 are open now.
         </p>
