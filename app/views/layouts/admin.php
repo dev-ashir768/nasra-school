@@ -35,7 +35,7 @@ $adminUser = $admin ?? Auth::user();
     <link rel="stylesheet" href="<?= e(asset('css/admin.css')) ?>">
     <?php partial('styles'); ?>
 </head>
-<body class="min-h-screen bg-surface-soft font-sans text-ink antialiased">
+<body class="min-h-screen bg-surface-soft font-sans text-ink antialiased" data-base-url="<?= e(rtrim(base_url(), '/')) ?>">
     <div class="admin-shell" id="admin-shell">
         <?php partial('admin-sidebar'); ?>
 

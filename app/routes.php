@@ -224,3 +224,115 @@ $router->post('/admin/logout', function () {
     Auth::logout();
     redirect('admin/login');
 });
+
+$router->get('/admin/contacts', function () {
+    Auth::requireAdmin();
+    $status = trim($_GET['status'] ?? '');
+    $campus = trim($_GET['campus'] ?? '');
+
+    $sql = 'SELECT id, name, email, phone, campus, message, status, created_at FROM contact_submissions WHERE 1=1';
+    $params = [];
+    if (in_array($status, ['new', 'read', 'replied'], true)) {
+        $sql .= ' AND status = ?';
+        $params[] = $status;
+    }
+    if ($campus !== '') {
+        $sql .= ' AND campus = ?';
+        $params[] = $campus;
+    }
+    $sql .= ' ORDER BY created_at DESC';
+
+    $stmt = Database::pdo()->prepare($sql);
+    $stmt->execute($params);
+    $rows = $stmt->fetchAll();
+
+    $campuses = Database::pdo()->query(
+        'SELECT DISTINCT campus FROM contact_submissions ORDER BY campus'
+    )->fetchAll(PDO::FETCH_COLUMN);
+
+    view('admin/contacts/index', [
+        'title'    => 'Contacts',
+        'rows'     => $rows,
+        'campuses' => $campuses,
+        'filters'  => ['status' => $status, 'campus' => $campus],
+        'admin'    => Auth::user(),
+    ], 'admin');
+});
+
+$router->get('/admin/contacts/export', function () {
+    Auth::requireAdmin();
+    $status = trim($_GET['status'] ?? '');
+    $campus = trim($_GET['campus'] ?? '');
+
+    $sql = 'SELECT id, name, email, phone, campus, message, status, ip_address, created_at FROM contact_submissions WHERE 1=1';
+    $params = [];
+    if (in_array($status, ['new', 'read', 'replied'], true)) {
+        $sql .= ' AND status = ?';
+        $params[] = $status;
+    }
+    if ($campus !== '') {
+        $sql .= ' AND campus = ?';
+        $params[] = $campus;
+    }
+    $sql .= ' ORDER BY created_at DESC';
+
+    $stmt = Database::pdo()->prepare($sql);
+    $stmt->execute($params);
+    $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="contact-submissions.csv"');
+
+    $out = fopen('php://output', 'w');
+    fputcsv($out, ['id', 'name', 'email', 'phone', 'campus', 'message', 'status', 'ip_address', 'created_at']);
+    foreach ($rows as $row) {
+        fputcsv($out, [
+            $row['id'],
+            $row['name'],
+            $row['email'],
+            $row['phone'],
+            $row['campus'],
+            $row['message'],
+            $row['status'],
+            $row['ip_address'],
+            $row['created_at'],
+        ]);
+    }
+    fclose($out);
+    exit;
+});
+
+$router->get('/admin/contacts/{id}', function ($id) {
+    Auth::requireAdmin();
+    $stmt = Database::pdo()->prepare('SELECT * FROM contact_submissions WHERE id = ?');
+    $stmt->execute([(int) $id]);
+    $row = $stmt->fetch();
+    if (!$row) {
+        json_response(['ok' => false, 'message' => 'Not found'], 404);
+    }
+    json_response(['ok' => true, 'data' => $row]);
+});
+
+$router->post('/admin/contacts/{id}/status', function ($id) {
+    Auth::requireAdmin();
+    if (!csrf_verify()) {
+        json_response(['ok' => false, 'message' => 'Invalid session'], 419);
+    }
+    $status = trim($_POST['status'] ?? '');
+    if (!in_array($status, ['new', 'read', 'replied'], true)) {
+        json_response(['ok' => false, 'message' => 'Invalid status'], 422);
+    }
+    $stmt = Database::pdo()->prepare('UPDATE contact_submissions SET status = ? WHERE id = ?');
+    $stmt->execute([$status, (int) $id]);
+    json_response(['ok' => true, 'message' => 'Status updated']);
+});
+
+$router->post('/admin/contacts/{id}/delete', function ($id) {
+    Auth::requireAdmin();
+    if (!csrf_verify()) {
+        json_response(['ok' => false, 'message' => 'Invalid session'], 419);
+    }
+    $stmt = Database::pdo()->prepare('DELETE FROM contact_submissions WHERE id = ?');
+    $stmt->execute([(int) $id]);
+    json_response(['ok' => true, 'message' => 'Deleted']);
+});

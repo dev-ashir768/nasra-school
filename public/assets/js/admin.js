@@ -1,10 +1,45 @@
 /**
- * Nasra School admin shell (sidebar toggle, shared hooks for later tasks).
+ * Nasra School admin shell (sidebar, contacts management).
  */
 (function ($) {
     'use strict';
 
-    $(function () {
+    function adminBaseUrl() {
+        var base = $('body').data('baseUrl');
+        if (!base) {
+            base = '';
+        }
+        return String(base).replace(/\/$/, '');
+    }
+
+    function adminUrl(path) {
+        path = String(path || '').replace(/^\//, '');
+        var base = adminBaseUrl();
+        return base ? base + '/' + path : '/' + path;
+    }
+
+    function csrfToken() {
+        return $('#admin-csrf').val() || '';
+    }
+
+    function badgeClass(status) {
+        if (status === 'read') {
+            return 'badge-read';
+        }
+        if (status === 'replied') {
+            return 'badge-replied';
+        }
+        return 'badge-new';
+    }
+
+    function formatLabel(status) {
+        if (!status) {
+            return '';
+        }
+        return status.charAt(0).toUpperCase() + status.slice(1);
+    }
+
+    function initSidebar() {
         var $shell = $('#admin-shell');
         var $toggle = $('#admin-sidebar-toggle');
         var $sidebar = $('#admin-sidebar');
@@ -35,5 +70,189 @@
                 $toggle.attr('aria-expanded', 'false');
             }
         });
+    }
+
+    function initSelect2($root) {
+        ($root || $(document)).find('.js-select2').each(function () {
+            var $el = $(this);
+            if ($el.data('select2')) {
+                return;
+            }
+            $el.select2({
+                width: '100%',
+                minimumResultsForSearch: 8,
+                allowClear: true,
+            });
+        });
+    }
+
+    function initContacts() {
+        var $table = $('#contacts-table');
+        if (!$table.length) {
+            return;
+        }
+
+        var dataTable = $table.DataTable({
+            pageLength: 25,
+            order: [[0, 'desc']],
+            columnDefs: [
+                { orderable: false, targets: 5 },
+            ],
+            language: {
+                emptyTable: 'No contact submissions match your filters.',
+            },
+        });
+
+        initSelect2($('.admin-contacts'));
+
+        var $modal = $('#submission-modal');
+        var $modalBody = $modal.find('.js-submission-modal-body');
+        var $statusSelect = $('#submission-modal-status');
+        var $saveStatus = $modal.find('.js-modal-save-status');
+        var activeId = null;
+
+        function openModal() {
+            $modal.removeAttr('hidden').attr('aria-hidden', 'false').addClass('is-open');
+            document.body.classList.add('admin-modal-open');
+        }
+
+        function closeModal() {
+            $modal.attr('hidden', 'hidden').attr('aria-hidden', 'true').removeClass('is-open');
+            document.body.classList.remove('admin-modal-open');
+            activeId = null;
+            $saveStatus.prop('disabled', true);
+        }
+
+        function escapeHtml(text) {
+            return $('<div>').text(text == null ? '' : String(text)).html();
+        }
+
+        function renderDetail(row) {
+            var phone = row.phone ? escapeHtml(row.phone) : '—';
+            var ip = row.ip_address ? escapeHtml(row.ip_address) : '—';
+            var created = row.created_at ? escapeHtml(row.created_at) : '—';
+            var message = escapeHtml(row.message).replace(/\n/g, '<br>');
+
+            return (
+                '<dl class="admin-detail">' +
+                '<div><dt>Name</dt><dd>' + escapeHtml(row.name) + '</dd></div>' +
+                '<div><dt>Email</dt><dd><a href="mailto:' + escapeHtml(row.email) + '">' + escapeHtml(row.email) + '</a></dd></div>' +
+                '<div><dt>Phone</dt><dd>' + phone + '</dd></div>' +
+                '<div><dt>Campus</dt><dd>' + escapeHtml(row.campus) + '</dd></div>' +
+                '<div><dt>Submitted</dt><dd>' + created + '</dd></div>' +
+                '<div><dt>IP address</dt><dd>' + ip + '</dd></div>' +
+                '<div class="admin-detail__message"><dt>Message</dt><dd>' + message + '</dd></div>' +
+                '</dl>'
+            );
+        }
+
+        function updateRowBadge(id, status) {
+            var $row = $table.find('tbody tr[data-id="' + id + '"]');
+            var $badge = $row.find('.js-contact-badge');
+            $badge.removeClass('badge-new badge-read badge-replied')
+                .addClass(badgeClass(status))
+                .text(formatLabel(status));
+        }
+
+        $modal.on('click', '.js-modal-close', closeModal);
+
+        $(document).on('keydown', function (e) {
+            if (e.key === 'Escape' && $modal.hasClass('is-open')) {
+                closeModal();
+            }
+        });
+
+        $table.on('click', '.js-contact-view', function () {
+            var id = $(this).data('id');
+            activeId = id;
+            $modalBody.html('<p class="text-muted text-sm">Loading…</p>');
+            $saveStatus.prop('disabled', true);
+            openModal();
+
+            $.getJSON(adminUrl('admin/contacts/' + id))
+                .done(function (res) {
+                    if (!res.ok || !res.data) {
+                        $modalBody.html('<p class="text-red-700">Unable to load submission.</p>');
+                        return;
+                    }
+                    $modalBody.html(renderDetail(res.data));
+                    $statusSelect.val(res.data.status).trigger('change');
+                    $saveStatus.prop('disabled', false);
+                })
+                .fail(function () {
+                    $modalBody.html('<p class="text-red-700">Unable to load submission.</p>');
+                });
+        });
+
+        $statusSelect.on('change select2:select', function () {
+            if (activeId) {
+                $saveStatus.prop('disabled', false);
+            }
+        });
+
+        $saveStatus.on('click', function () {
+            if (!activeId) {
+                return;
+            }
+            var status = $statusSelect.val();
+            $saveStatus.prop('disabled', true);
+
+            $.post(adminUrl('admin/contacts/' + activeId + '/status'), {
+                _csrf: csrfToken(),
+                status: status,
+            })
+                .done(function (res) {
+                    if (res.ok) {
+                        updateRowBadge(activeId, status);
+                    } else {
+                        window.alert(res.message || 'Could not update status.');
+                    }
+                })
+                .fail(function (xhr) {
+                    var msg = 'Could not update status.';
+                    try {
+                        var json = xhr.responseJSON;
+                        if (json && json.message) {
+                            msg = json.message;
+                        }
+                    } catch (ignore) {}
+                    window.alert(msg);
+                })
+                .always(function () {
+                    $saveStatus.prop('disabled', false);
+                });
+        });
+
+        $table.on('click', '.js-contact-delete', function () {
+            var id = $(this).data('id');
+            if (!window.confirm('Delete this contact submission? This cannot be undone.')) {
+                return;
+            }
+            var $row = $(this).closest('tr');
+
+            $.post(adminUrl('admin/contacts/' + id + '/delete'), {
+                _csrf: csrfToken(),
+            })
+                .done(function (res) {
+                    if (res.ok) {
+                        dataTable.row($row).remove().draw(false);
+                        if (activeId === id) {
+                            closeModal();
+                        }
+                    } else {
+                        window.alert(res.message || 'Could not delete.');
+                    }
+                })
+                .fail(function () {
+                    window.alert('Could not delete submission.');
+                });
+        });
+
+        initSelect2($modal);
+    }
+
+    $(function () {
+        initSidebar();
+        initContacts();
     });
 })(jQuery);
