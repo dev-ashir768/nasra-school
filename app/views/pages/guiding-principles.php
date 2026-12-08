@@ -26,11 +26,14 @@ $values = [
 ];
 ?>
 
-<section class="about-hero about-hero--dark">
-    <div class="about-hero__mesh" aria-hidden="true"></div>
-    <div class="container about-hero__inner">
+<section class="fac-hero-media">
+    <div class="fac-hero-media__img" aria-hidden="true">
+        <?= photo('home/hero-banner-02.jpg', '', 'h-full w-full', true) ?>
+    </div>
+    <div class="fac-hero-media__scrim" aria-hidden="true"></div>
+    <div class="container fac-hero-media__content">
         <p class="about-hero__kicker" data-animate="fade-up">About · Principles</p>
-        <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Guiding Principles</h1>
+        <h1 class="about-hero__title !text-white !max-w-none" data-animate="fade-up" data-delay="80">Guiding Principles</h1>
         <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
             Mission, vision, values and motto that have guided Nasra School since 1949 and still shape every classroom.
         </p>

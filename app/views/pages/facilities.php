@@ -24,7 +24,7 @@ $techStack = [
 
 <section class="fac-hero-media">
     <div class="fac-hero-media__img" aria-hidden="true">
-        <?= photo('facilities/campus-overview.webp', '', 'h-full w-full') ?>
+        <?= photo('facilities/campus-overview.webp', '', 'h-full w-full', true) ?>
     </div>
     <div class="fac-hero-media__scrim" aria-hidden="true"></div>
     <div class="container fac-hero-media__content">

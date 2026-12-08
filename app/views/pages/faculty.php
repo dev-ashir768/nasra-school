@@ -53,11 +53,14 @@ $facultyImage = static function (string $slug): ?string {
 };
 ?>
 
-<section class="about-hero about-hero--dark">
-    <div class="about-hero__mesh" aria-hidden="true"></div>
-    <div class="container about-hero__inner">
+<section class="fac-hero-media">
+    <div class="fac-hero-media__img" aria-hidden="true">
+        <?= photo('faculty/teacher-training.webp', '', 'h-full w-full', true) ?>
+    </div>
+    <div class="fac-hero-media__scrim" aria-hidden="true"></div>
+    <div class="container fac-hero-media__content">
         <p class="about-hero__kicker" data-animate="fade-up">About · Faculty</p>
-        <h1 class="about-hero__title" data-animate="fade-up" data-delay="80">Our Faculty</h1>
+        <h1 class="about-hero__title !text-white !max-w-none" data-animate="fade-up" data-delay="80">Our Faculty</h1>
         <p class="about-hero__lede" data-animate="fade-up" data-delay="160">
             The inspirational backbone of the Nasra family educators who drive student success every day across Karachi.
         </p>
