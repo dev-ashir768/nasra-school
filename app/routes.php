@@ -336,3 +336,155 @@ $router->post('/admin/contacts/{id}/delete', function ($id) {
     $stmt->execute([(int) $id]);
     json_response(['ok' => true, 'message' => 'Deleted']);
 });
+
+$router->get('/admin/careers', function () {
+    Auth::requireAdmin();
+    $status   = trim($_GET['status'] ?? '');
+    $campus   = trim($_GET['campus'] ?? '');
+    $position = trim($_GET['position'] ?? '');
+
+    $sql = 'SELECT id, full_name, email, position, campus, status, created_at FROM career_applications WHERE 1=1';
+    $params = [];
+    if (in_array($status, ['new', 'read', 'replied'], true)) {
+        $sql .= ' AND status = ?';
+        $params[] = $status;
+    }
+    if ($campus !== '') {
+        $sql .= ' AND campus = ?';
+        $params[] = $campus;
+    }
+    if ($position !== '') {
+        $sql .= ' AND position = ?';
+        $params[] = $position;
+    }
+    $sql .= ' ORDER BY created_at DESC';
+
+    $pdo = Database::pdo();
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
+    $rows = $stmt->fetchAll();
+
+    $campuses = $pdo->query(
+        'SELECT DISTINCT campus FROM career_applications ORDER BY campus'
+    )->fetchAll(PDO::FETCH_COLUMN);
+
+    $positions = $pdo->query(
+        'SELECT DISTINCT position FROM career_applications ORDER BY position'
+    )->fetchAll(PDO::FETCH_COLUMN);
+
+    view('admin/careers/index', [
+        'title'     => 'Careers',
+        'rows'      => $rows,
+        'campuses'  => $campuses,
+        'positions' => $positions,
+        'filters'   => ['status' => $status, 'campus' => $campus, 'position' => $position],
+        'admin'     => Auth::user(),
+    ], 'admin');
+});
+
+$router->get('/admin/careers/export', function () {
+    Auth::requireAdmin();
+    $status   = trim($_GET['status'] ?? '');
+    $campus   = trim($_GET['campus'] ?? '');
+    $position = trim($_GET['position'] ?? '');
+
+    $sql = 'SELECT id, full_name, email, phone, city, position, campus, proficiency, experience, message, status, ip_address, created_at FROM career_applications WHERE 1=1';
+    $params = [];
+    if (in_array($status, ['new', 'read', 'replied'], true)) {
+        $sql .= ' AND status = ?';
+        $params[] = $status;
+    }
+    if ($campus !== '') {
+        $sql .= ' AND campus = ?';
+        $params[] = $campus;
+    }
+    if ($position !== '') {
+        $sql .= ' AND position = ?';
+        $params[] = $position;
+    }
+    $sql .= ' ORDER BY created_at DESC';
+
+    $stmt = Database::pdo()->prepare($sql);
+    $stmt->execute($params);
+    $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="career-applications.csv"');
+
+    $out = fopen('php://output', 'w');
+    fputcsv($out, ['id', 'full_name', 'email', 'phone', 'city', 'position', 'campus', 'proficiency', 'experience', 'message', 'status', 'ip_address', 'created_at']);
+    foreach ($rows as $row) {
+        fputcsv($out, [
+            $row['id'],
+            $row['full_name'],
+            $row['email'],
+            $row['phone'],
+            $row['city'],
+            $row['position'],
+            $row['campus'],
+            $row['proficiency'],
+            $row['experience'],
+            $row['message'],
+            $row['status'],
+            $row['ip_address'],
+            $row['created_at'],
+        ]);
+    }
+    fclose($out);
+    exit;
+});
+
+$router->get('/admin/careers/{id}', function ($id) {
+    Auth::requireAdmin();
+    $stmt = Database::pdo()->prepare('SELECT * FROM career_applications WHERE id = ?');
+    $stmt->execute([(int) $id]);
+    $row = $stmt->fetch();
+    if (!$row) {
+        json_response(['ok' => false, 'message' => 'Not found'], 404);
+    }
+    json_response(['ok' => true, 'data' => $row]);
+});
+
+$router->post('/admin/careers/{id}/status', function ($id) {
+    Auth::requireAdmin();
+    if (!csrf_verify()) {
+        json_response(['ok' => false, 'message' => 'Invalid session'], 419);
+    }
+    $status = trim($_POST['status'] ?? '');
+    if (!in_array($status, ['new', 'read', 'replied'], true)) {
+        json_response(['ok' => false, 'message' => 'Invalid status'], 422);
+    }
+    $stmt = Database::pdo()->prepare('UPDATE career_applications SET status = ? WHERE id = ?');
+    $stmt->execute([$status, (int) $id]);
+    json_response(['ok' => true, 'message' => 'Status updated']);
+});
+
+$router->post('/admin/careers/{id}/delete', function ($id) {
+    Auth::requireAdmin();
+    if (!csrf_verify()) {
+        json_response(['ok' => false, 'message' => 'Invalid session'], 419);
+    }
+    $stmt = Database::pdo()->prepare('DELETE FROM career_applications WHERE id = ?');
+    $stmt->execute([(int) $id]);
+    json_response(['ok' => true, 'message' => 'Deleted']);
+});
+
+$router->get('/admin/alumni', function () {
+    Auth::requireAdmin();
+    view('admin/coming-soon', [
+        'title'   => 'Alumni Interests',
+        'heading' => 'Alumni interests',
+        'message' => 'This section is ready in the database and will collect alumni interest forms in a future update.',
+        'admin'   => Auth::user(),
+    ], 'admin');
+});
+
+$router->get('/admin/giving', function () {
+    Auth::requireAdmin();
+    view('admin/coming-soon', [
+        'title'   => 'Giving Inquiries',
+        'heading' => 'Giving inquiries',
+        'message' => 'This section is ready in the database and will collect giving inquiries in a future update.',
+        'admin'   => Auth::user(),
+    ], 'admin');
+});

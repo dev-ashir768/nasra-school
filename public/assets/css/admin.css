@@ -648,10 +648,47 @@ body.admin-modal-open {
   padding: 0.75rem 1rem 1rem;
 }
 
-.admin-contacts .dataTables_filter input {
+.admin-contacts .dataTables_filter input,
+.admin-careers .dataTables_filter input {
   border: 1px solid rgba(0, 77, 38, 0.2);
   border-radius: 0.4rem;
   padding: 0.35rem 0.5rem;
+}
+
+.admin-careers .dataTables_wrapper {
+  padding: 0.75rem 1rem 1rem;
+}
+
+.admin-coming-soon__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3.5rem 1.5rem 4rem;
+  min-height: 16rem;
+}
+
+.admin-coming-soon__icon {
+  margin: 0 0 1rem;
+  font-size: 2.75rem;
+  color: rgba(0, 77, 38, 0.22);
+}
+
+.admin-coming-soon__heading {
+  margin: 0 0 0.65rem;
+  font-family: Montserrat, system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #1a1a1a;
+}
+
+.admin-coming-soon__message {
+  margin: 0;
+  max-width: 28rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #5c5c5c;
 }
 
 .select2-container--default .select2-selection--single {
