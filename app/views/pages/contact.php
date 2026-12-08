@@ -262,7 +262,6 @@ $campuses = [
                     action="<?= base_url('contact') ?>"
                     method="post"
                     class="space-y-4 js-ajax-form"
-                    data-parsley-validate
                     novalidate
                 >
                     <?= csrf_field() ?>
@@ -272,14 +271,18 @@ $campuses = [
                             <input type="text" id="name" name="name" class="form-input" autocomplete="name"
                                    required data-parsley-required-message="Please enter your name."
                                    data-parsley-minlength="2" data-parsley-minlength-message="Name is too short."
-                                   data-parsley-trigger="change blur">
+                                   data-parsley-trigger="change blur"
+                                   data-parsley-errors-container="#contact-name-errors">
+                            <div id="contact-name-errors" class="parsley-errors-list-host" aria-live="polite"></div>
                         </div>
                         <div class="form-field">
                             <label for="email" class="form-label">Email</label>
                             <input type="email" id="email" name="email" class="form-input" autocomplete="email"
                                    required data-parsley-required-message="Please enter your email."
                                    data-parsley-type="email" data-parsley-type-message="Enter a valid email address."
-                                   data-parsley-trigger="change blur">
+                                   data-parsley-trigger="change blur"
+                                   data-parsley-errors-container="#contact-email-errors">
+                            <div id="contact-email-errors" class="parsley-errors-list-host" aria-live="polite"></div>
                         </div>
                     </div>
                     <div class="grid gap-4 sm:grid-cols-2">
@@ -289,7 +292,9 @@ $campuses = [
                                    placeholder="e.g. 03XX XXXXXXX"
                                    data-parsley-pattern="^[\d\s+\-()]{7,20}$"
                                    data-parsley-pattern-message="Enter a valid phone number."
-                                   data-parsley-trigger="change blur">
+                                   data-parsley-trigger="change blur"
+                                   data-parsley-errors-container="#contact-phone-errors">
+                            <div id="contact-phone-errors" class="parsley-errors-list-host" aria-live="polite"></div>
                         </div>
                         <div class="form-field">
                             <label for="campus" class="form-label">Campus interest</label>
@@ -306,7 +311,9 @@ $campuses = [
                         <textarea id="message" name="message" rows="5" class="form-input" placeholder="How can we help?"
                                   required data-parsley-required-message="Please enter your message."
                                   data-parsley-minlength="10" data-parsley-minlength-message="Message should be at least 10 characters."
-                                  data-parsley-trigger="change blur"></textarea>
+                                  data-parsley-trigger="change blur"
+                                  data-parsley-errors-container="#contact-message-errors"></textarea>
+                        <div id="contact-message-errors" class="parsley-errors-list-host" aria-live="polite"></div>
                     </div>
                     <button type="submit" class="btn btn-primary">Send Message <i class="fa-solid fa-arrow-right"></i></button>
                 </form>

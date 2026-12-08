@@ -4761,26 +4761,29 @@ html.drawer-open { overflow: hidden; }
 .parsley-success.form-select {
     border-color: rgba(0, 77, 38, 0.45) !important;
 }
-.parsley-errors-list,
-.parsley-errors-list-host .parsley-errors-list {
+.parsley-errors-list-host {
+    display: block;
+    min-height: 0;
+}
+.parsley-errors-list-host > .parsley-errors-list + .parsley-errors-list {
+    display: none; /* never show a second error list in the same host */
+}
+.parsley-errors-list {
     list-style: none;
     margin: 0.45rem 0 0;
     padding: 0;
 }
-.parsley-errors-list li,
-.parsley-errors-list .parsley-required,
-.parsley-errors-list .parsley-type,
-.parsley-errors-list .parsley-pattern,
-.parsley-errors-list .parsley-minlength,
-.parsley-errors-list .parsley-custom-error-message {
+.parsley-errors-list > li {
     margin: 0;
     font-size: 0.8rem;
     font-weight: 600;
     line-height: 1.35;
     color: #c0392b;
 }
-.form-field.parsley-error .form-label,
-.parsley-error + .form-label {
+.parsley-errors-list > li + li {
+    margin-top: 0.2rem;
+}
+.form-field.parsley-error .form-label {
     color: #c0392b;
 }
 

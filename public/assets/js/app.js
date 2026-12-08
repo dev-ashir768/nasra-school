@@ -97,8 +97,7 @@
             e.preventDefault();
             const $form = $(this);
             const parsley = $form.parsley ? $form.parsley() : null;
-            if (parsley && !parsley.isValid()) {
-                parsley.validate();
+            if (parsley && parsley.validate() !== true) {
                 window.nasraNotify({
                     type: 'error',
                     title: 'Check the form',
@@ -202,17 +201,32 @@
             window.Parsley.options.errorsContainer = function (field) {
                 const $el = field.$element;
                 const explicit = $el.attr('data-parsley-errors-container');
-                if (explicit) return $(explicit);
+                if (explicit) {
+                    const $explicit = $(explicit);
+                    if ($explicit.length) return $explicit;
+                }
                 const $wrap = $el.closest('.form-field');
                 if ($wrap.length) {
-                    let $host = $wrap.children('.parsley-errors-list-host');
+                    let $host = $wrap.children('.parsley-errors-list-host').first();
                     if (!$host.length) {
-                        $host = $('<div class="parsley-errors-list-host"></div>').appendTo($wrap);
+                        $host = $('<div class="parsley-errors-list-host" aria-live="polite"></div>').appendTo($wrap);
                     }
                     return $host;
                 }
                 return $el.parent();
             };
+
+            // Keep a single message per constraint (guards against double-bind races)
+            window.Parsley.on('field:error', function (field) {
+                const $wrap = field._ui && field._ui.$errorsWrapper;
+                if (!$wrap || !$wrap.length) return;
+                const seen = {};
+                $wrap.children('li').each(function () {
+                    const key = (this.className || '') + '|' + (this.textContent || '').trim();
+                    if (seen[key]) $(this).remove();
+                    else seen[key] = true;
+                });
+            });
         }
 
         document.addEventListener('turbo:before-visit', closeMobileDrawer);
@@ -223,6 +237,16 @@
             if ($.fn.select2) {
                 $('select.select2-hidden-accessible').each(function () {
                     try { $(this).select2('destroy'); } catch (err) { /* ignore */ }
+                });
+            }
+            if (window.Parsley) {
+                $('form.js-ajax-form, form[data-parsley-validate]').each(function () {
+                    const $form = $(this);
+                    try {
+                        if ($form.parsley) $form.parsley().destroy();
+                    } catch (err) { /* ignore */ }
+                    $form.removeData('parsley-nasra');
+                    $form.find('.parsley-errors-list').remove();
                 });
             }
         });
@@ -1233,9 +1257,12 @@
 
     // ---------- Parsley (page forms) ----------
     if (window.Parsley) {
-        $('form[data-parsley-validate], form.js-ajax-form').each(function () {
+        $('form.js-ajax-form').each(function () {
             const $form = $(this);
-            if ($form.data('parsley-nasra')) return;
+            // Always re-bind after Turbo navigation; destroy any prior instance first
+            if ($form.data('Parsley')) {
+                try { $form.parsley().destroy(); } catch (err) { /* ignore */ }
+            }
             $form.parsley({
                 triggerAfterFailure: 'input change blur',
                 focus: 'first',

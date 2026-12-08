@@ -121,7 +121,6 @@ $formDocx = is_file(PUBLIC_PATH . '/assets/docs/nasra-employment-form.docx');
             action="<?= base_url('careers') ?>"
             method="post"
             class="careers-form mx-auto mt-12 max-w-3xl js-ajax-form"
-            data-parsley-validate
             novalidate
             data-animate="fade-up"
             data-delay="60"
@@ -134,14 +133,18 @@ $formDocx = is_file(PUBLIC_PATH . '/assets/docs/nasra-employment-form.docx');
                     <input type="text" id="full_name" name="full_name" class="form-input" autocomplete="name"
                            required data-parsley-required-message="Please enter your full name."
                            data-parsley-minlength="2" data-parsley-minlength-message="Name is too short."
-                           data-parsley-trigger="change blur">
+                           data-parsley-trigger="change blur"
+                           data-parsley-errors-container="#full-name-errors">
+                    <div id="full-name-errors" class="parsley-errors-list-host" aria-live="polite"></div>
                 </div>
                 <div class="form-field">
                     <label for="email" class="form-label">Email</label>
                     <input type="email" id="email" name="email" class="form-input" autocomplete="email"
                            required data-parsley-required-message="Please enter your email."
                            data-parsley-type="email" data-parsley-type-message="Enter a valid email address."
-                           data-parsley-trigger="change blur">
+                           data-parsley-trigger="change blur"
+                           data-parsley-errors-container="#email-errors">
+                    <div id="email-errors" class="parsley-errors-list-host" aria-live="polite"></div>
                 </div>
                 <div class="form-field">
                     <label for="phone" class="form-label">Phone</label>
@@ -149,13 +152,17 @@ $formDocx = is_file(PUBLIC_PATH . '/assets/docs/nasra-employment-form.docx');
                            required data-parsley-required-message="Please enter your phone number."
                            data-parsley-pattern="^[\d\s+\-()]{7,20}$"
                            data-parsley-pattern-message="Enter a valid phone number."
-                           data-parsley-trigger="change blur">
+                           data-parsley-trigger="change blur"
+                           data-parsley-errors-container="#phone-errors">
+                    <div id="phone-errors" class="parsley-errors-list-host" aria-live="polite"></div>
                 </div>
                 <div class="form-field">
                     <label for="city" class="form-label">City</label>
                     <input type="text" id="city" name="city" class="form-input" value="Karachi"
                            required data-parsley-required-message="Please enter your city."
-                           data-parsley-trigger="change blur">
+                           data-parsley-trigger="change blur"
+                           data-parsley-errors-container="#city-errors">
+                    <div id="city-errors" class="parsley-errors-list-host" aria-live="polite"></div>
                 </div>
                 <div class="form-field">
                     <label for="position" class="form-label">Desired position</label>
@@ -212,7 +219,9 @@ $formDocx = is_file(PUBLIC_PATH . '/assets/docs/nasra-employment-form.docx');
                               placeholder="Tell us about your background and why you’d like to join Nasra."
                               required data-parsley-required-message="Please add a short introduction."
                               data-parsley-minlength="20" data-parsley-minlength-message="Please write at least 20 characters."
-                              data-parsley-trigger="change blur"></textarea>
+                              data-parsley-trigger="change blur"
+                              data-parsley-errors-container="#message-errors"></textarea>
+                    <div id="message-errors" class="parsley-errors-list-host" aria-live="polite"></div>
                 </div>
             </div>
 
