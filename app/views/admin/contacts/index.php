@@ -69,12 +69,7 @@ $exportHref = base_url('admin/contacts/export' . ($exportQuery !== '' ? '?' . $e
                 </tr>
             </thead>
             <tbody>
-                <?php if (empty($rows)): ?>
-                    <tr>
-                        <td colspan="6" class="admin-table__empty">No contact submissions match your filters.</td>
-                    </tr>
-                <?php else: ?>
-                    <?php foreach ($rows as $row): ?>
+                <?php foreach ($rows ?? [] as $row): ?>
                         <tr data-id="<?= (int) $row['id'] ?>">
                             <td data-order="<?= e($row['created_at']) ?>" class="whitespace-nowrap text-muted">
                                 <?= e($formatWhen($row['created_at'])) ?>
@@ -96,8 +91,7 @@ $exportHref = base_url('admin/contacts/export' . ($exportQuery !== '' ? '?' . $e
                                 </button>
                             </td>
                         </tr>
-                    <?php endforeach; ?>
-                <?php endif; ?>
+                <?php endforeach; ?>
             </tbody>
         </table>
     </div>

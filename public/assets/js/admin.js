@@ -100,6 +100,7 @@
             ],
             language: {
                 emptyTable: 'No contact submissions match your filters.',
+                zeroRecords: 'No contact submissions match your filters.',
             },
         });
 
