@@ -124,6 +124,10 @@ $router->get('/admin/login', function () {
 });
 
 $router->post('/admin/login', function () {
+    if (Auth::check()) {
+        redirect('admin');
+    }
+
     if (!csrf_verify()) {
         view('admin/login', [
             'title' => 'Admin Login',
@@ -150,7 +154,7 @@ $router->post('/admin/login', function () {
 $router->post('/admin/logout', function () {
     Auth::requireAdmin();
     if (!csrf_verify()) {
-        redirect('admin');
+        redirect('admin/login');
     }
     Auth::logout();
     redirect('admin/login');
