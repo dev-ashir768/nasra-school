@@ -23,16 +23,50 @@ function e(?string $value): string
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
 
+/** Whether the current request arrived over HTTPS (direct or via trusted proxy header). */
+function request_is_https(): bool
+{
+    if (!empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off') {
+        return true;
+    }
+    if (!empty($_SERVER['SERVER_PORT']) && (int) $_SERVER['SERVER_PORT'] === 443) {
+        return true;
+    }
+    if (!empty($_SERVER['HTTP_X_FORWARDED_PROTO'])) {
+        $proto = strtolower(trim(explode(',', (string) $_SERVER['HTTP_X_FORWARDED_PROTO'])[0]));
+        return $proto === 'https';
+    }
+
+    return false;
+}
+
 /** Base URL of the site (no trailing slash) */
 function base_url(string $path = ''): string
 {
     $base = rtrim((string) config('app.url'), '/');
     if ($base === '') {
-        $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+        $scheme = request_is_https() ? 'https' : 'http';
         $host   = $_SERVER['HTTP_HOST'] ?? 'localhost';
         $base   = $scheme . '://' . $host . Router::basePath();
     }
     return $base . '/' . ltrim($path, '/');
+}
+
+/**
+ * Prefix dangerous leading characters so CSV cells cannot be interpreted as formulas.
+ */
+function csv_sanitize_cell($value): string
+{
+    $s = (string) $value;
+    if ($s === '') {
+        return $s;
+    }
+    $first = $s[0];
+    if ($first === '=' || $first === '+' || $first === '-' || $first === '@' || $first === "\t" || $first === "\r") {
+        return "'" . $s;
+    }
+
+    return $s;
 }
 
 /** URL to a file in public/assets */

@@ -30,6 +30,10 @@ spl_autoload_register(function (string $class): void {
 require APP_PATH . '/core/helpers.php';
 
 if (session_status() === PHP_SESSION_NONE) {
+    ini_set('session.use_strict_mode', '1');
+    ini_set('session.cookie_httponly', '1');
+    ini_set('session.cookie_samesite', 'Lax');
+    ini_set('session.cookie_secure', request_is_https() ? '1' : '0');
     session_start();
 }
 

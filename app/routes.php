@@ -287,15 +287,15 @@ $router->get('/admin/contacts/export', function () {
     fputcsv($out, ['id', 'name', 'email', 'phone', 'campus', 'message', 'status', 'ip_address', 'created_at']);
     foreach ($rows as $row) {
         fputcsv($out, [
-            $row['id'],
-            $row['name'],
-            $row['email'],
-            $row['phone'],
-            $row['campus'],
-            $row['message'],
-            $row['status'],
-            $row['ip_address'],
-            $row['created_at'],
+            csv_sanitize_cell($row['id']),
+            csv_sanitize_cell($row['name']),
+            csv_sanitize_cell($row['email']),
+            csv_sanitize_cell($row['phone']),
+            csv_sanitize_cell($row['campus']),
+            csv_sanitize_cell($row['message']),
+            csv_sanitize_cell($row['status']),
+            csv_sanitize_cell($row['ip_address']),
+            csv_sanitize_cell($row['created_at']),
         ]);
     }
     fclose($out);
@@ -415,19 +415,19 @@ $router->get('/admin/careers/export', function () {
     fputcsv($out, ['id', 'full_name', 'email', 'phone', 'city', 'position', 'campus', 'proficiency', 'experience', 'message', 'status', 'ip_address', 'created_at']);
     foreach ($rows as $row) {
         fputcsv($out, [
-            $row['id'],
-            $row['full_name'],
-            $row['email'],
-            $row['phone'],
-            $row['city'],
-            $row['position'],
-            $row['campus'],
-            $row['proficiency'],
-            $row['experience'],
-            $row['message'],
-            $row['status'],
-            $row['ip_address'],
-            $row['created_at'],
+            csv_sanitize_cell($row['id']),
+            csv_sanitize_cell($row['full_name']),
+            csv_sanitize_cell($row['email']),
+            csv_sanitize_cell($row['phone']),
+            csv_sanitize_cell($row['city']),
+            csv_sanitize_cell($row['position']),
+            csv_sanitize_cell($row['campus']),
+            csv_sanitize_cell($row['proficiency']),
+            csv_sanitize_cell($row['experience']),
+            csv_sanitize_cell($row['message']),
+            csv_sanitize_cell($row['status']),
+            csv_sanitize_cell($row['ip_address']),
+            csv_sanitize_cell($row['created_at']),
         ]);
     }
     fclose($out);
