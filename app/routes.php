@@ -77,8 +77,27 @@ $router->post('/contact', function () {
         json_response(['ok' => false, 'message' => 'Please fill in all fields with a valid email.'], 422);
     }
 
-    // TODO: send email (include $phone / $campus when wiring mail)
-    unset($phone, $campus);
+    $campus = $campus !== '' ? $campus : 'General / Head Office';
+    $ip = $_SERVER['REMOTE_ADDR'] ?? null;
+
+    try {
+        $stmt = Database::pdo()->prepare(
+            'INSERT INTO contact_submissions (name, email, phone, campus, message, ip_address)
+             VALUES (?, ?, ?, ?, ?, ?)'
+        );
+        $stmt->execute([
+            $name,
+            $email,
+            $phone !== '' ? $phone : null,
+            $campus,
+            $message,
+            $ip,
+        ]);
+    } catch (Throwable $e) {
+        error_log($e->getMessage());
+        json_response(['ok' => false, 'message' => 'Unable to save your message. Please try again.'], 500);
+    }
+
     json_response(['ok' => true, 'message' => 'Thank you! We will get back to you soon.']);
 });
 
@@ -90,6 +109,7 @@ $router->post('/careers', function () {
     $fullName    = trim($_POST['full_name'] ?? '');
     $email       = trim($_POST['email'] ?? '');
     $phone       = trim($_POST['phone'] ?? '');
+    $city        = trim($_POST['city'] ?? '');
     $position    = trim($_POST['position'] ?? '');
     $campus      = trim($_POST['campus'] ?? '');
     $proficiency = trim($_POST['proficiency'] ?? '');
@@ -100,6 +120,7 @@ $router->post('/careers', function () {
         $fullName === '' ||
         !filter_var($email, FILTER_VALIDATE_EMAIL) ||
         $phone === '' ||
+        $city === '' ||
         $position === '' ||
         $campus === '' ||
         $proficiency === '' ||
@@ -109,7 +130,23 @@ $router->post('/careers', function () {
         json_response(['ok' => false, 'message' => 'Please complete all required fields with a valid email.'], 422);
     }
 
-    // TODO: notify HR / persist application
+    $ip = $_SERVER['REMOTE_ADDR'] ?? null;
+
+    try {
+        $stmt = Database::pdo()->prepare(
+            'INSERT INTO career_applications
+             (full_name, email, phone, city, position, campus, proficiency, experience, message, ip_address)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+        );
+        $stmt->execute([
+            $fullName, $email, $phone, $city, $position, $campus,
+            $proficiency, $experience, $message, $ip,
+        ]);
+    } catch (Throwable $e) {
+        error_log($e->getMessage());
+        json_response(['ok' => false, 'message' => 'Unable to save your application. Please try again.'], 500);
+    }
+
     json_response([
         'ok'      => true,
         'message' => 'Application received. Please email your completed employment form and CV to careers@nasraschool.edu.pk to finish Step 2.',
