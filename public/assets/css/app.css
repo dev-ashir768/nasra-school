@@ -1174,66 +1174,6 @@ html.drawer-open { overflow: hidden; }
     letter-spacing: 0.01em;
 }
 
-.partners-cta {
-    background: linear-gradient(165deg, #004D26 0%, #00331A 55%, #002616 100%);
-    color: #fff;
-    padding: clamp(3.5rem, 8vw, 5rem) 0;
-    position: relative;
-    overflow: hidden;
-}
-.partners-cta::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 3px;
-    background: linear-gradient(90deg, transparent, #FFCC00 28%, #FFCC00 72%, transparent);
-}
-.partners-cta__panel {
-    position: relative;
-    max-width: 40rem;
-}
-.partners-cta__lede {
-    margin: 1rem 0 0;
-    max-width: 34rem;
-    font-size: 1.02rem;
-    line-height: 1.7;
-    color: rgba(255, 255, 255, 0.75);
-}
-.partners-cta__person {
-    margin-top: 1.5rem;
-}
-.partners-cta__name {
-    margin: 0;
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #fff;
-}
-.partners-cta__role {
-    margin: 0.25rem 0 0;
-    font-size: 0.92rem;
-    color: rgba(255, 255, 255, 0.7);
-}
-.partners-cta__detail {
-    margin: 0.55rem 0 0;
-    font-size: 0.95rem;
-    color: rgba(255, 255, 255, 0.85);
-}
-.partners-cta__detail a {
-    color: #FFCC00;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-}
-.partners-cta__detail a:hover {
-    color: #fff;
-}
-.partners-cta__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1.75rem;
-}
 #partner-with-us {
     scroll-margin-top: 9rem;
 }
@@ -1252,11 +1192,6 @@ html.drawer-open { overflow: hidden; }
     }
     .partners-list__row {
         padding: 1.15rem 0;
-    }
-    .partners-cta__actions .btn {
-        flex: 1 1 100%;
-        justify-content: center;
-        text-align: center;
     }
 }
 
@@ -1471,63 +1406,6 @@ html.drawer-open { overflow: hidden; }
     margin-top: 0.55rem;
 }
 
-.adm-cta {
-    background: linear-gradient(165deg, #004D26 0%, #00331A 55%, #002616 100%);
-    color: #fff;
-    padding: clamp(3.5rem, 8vw, 5rem) 0;
-    position: relative;
-    overflow: hidden;
-}
-.adm-cta::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 3px;
-    background: linear-gradient(90deg, transparent, #FFCC00 28%, #FFCC00 72%, transparent);
-}
-.adm-cta__panel {
-    position: relative;
-    max-width: 40rem;
-}
-.adm-cta__lede {
-    margin: 1rem 0 0;
-    max-width: 34rem;
-    font-size: 1.02rem;
-    line-height: 1.7;
-    color: rgba(255, 255, 255, 0.75);
-}
-.adm-cta__detail {
-    margin: 1.15rem 0 0;
-    font-size: 0.95rem;
-    color: rgba(255, 255, 255, 0.85);
-}
-.adm-cta__detail a {
-    color: #FFCC00;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-}
-.adm-cta__detail a:hover {
-    color: #fff;
-}
-.adm-cta__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1.75rem;
-}
-@media (max-width: 639px) {
-    .adm-cta__actions .btn {
-        flex: 1 1 100%;
-        justify-content: center;
-        text-align: center;
-    }
-    .adm-cta__detail {
-        word-break: break-word;
-    }
-}
-
 /* ---------- Admission Schedule ---------- */
 .adm-sched-timeline {
     background: #f4f7f5;
@@ -1733,63 +1611,6 @@ html.drawer-open { overflow: hidden; }
     color: #5C5C5C;
 }
 
-.adm-sched-cta {
-    background: linear-gradient(165deg, #004D26 0%, #00331A 55%, #002616 100%);
-    color: #fff;
-    padding: clamp(3.5rem, 8vw, 5rem) 0;
-    position: relative;
-    overflow: hidden;
-}
-.adm-sched-cta::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 3px;
-    background: linear-gradient(90deg, transparent, #FFCC00 28%, #FFCC00 72%, transparent);
-}
-.adm-sched-cta__panel {
-    position: relative;
-    max-width: 40rem;
-}
-.adm-sched-cta__lede {
-    margin: 1rem 0 0;
-    max-width: 34rem;
-    font-size: 1.02rem;
-    line-height: 1.7;
-    color: rgba(255, 255, 255, 0.75);
-}
-.adm-sched-cta__detail {
-    margin: 1.15rem 0 0;
-    font-size: 0.95rem;
-    color: rgba(255, 255, 255, 0.85);
-}
-.adm-sched-cta__detail a {
-    color: #FFCC00;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-}
-.adm-sched-cta__detail a:hover {
-    color: #fff;
-}
-.adm-sched-cta__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1.75rem;
-}
-@media (max-width: 639px) {
-    .adm-sched-cta__actions .btn {
-        flex: 1 1 100%;
-        justify-content: center;
-        text-align: center;
-    }
-    .adm-sched-cta__detail {
-        word-break: break-word;
-    }
-}
-
 /* ---------- Fee Structure + Age Criteria ---------- */
 .adm-fee-tuition,
 .adm-age-bands {
@@ -1978,73 +1799,6 @@ html.drawer-open { overflow: hidden; }
         text-align: center;
         border-left: 0;
         border-top: 3px solid #FFCC00;
-    }
-}
-
-.adm-fee-cta,
-.adm-age-cta {
-    background: linear-gradient(165deg, #004D26 0%, #00331A 55%, #002616 100%);
-    color: #fff;
-    padding: clamp(3.5rem, 8vw, 5rem) 0;
-    position: relative;
-    overflow: hidden;
-}
-.adm-fee-cta::before,
-.adm-age-cta::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 3px;
-    background: linear-gradient(90deg, transparent, #FFCC00 28%, #FFCC00 72%, transparent);
-}
-.adm-fee-cta__panel,
-.adm-age-cta__panel {
-    position: relative;
-    max-width: 42rem;
-}
-.adm-fee-cta__lede,
-.adm-age-cta__lede {
-    margin: 1rem 0 0;
-    max-width: 34rem;
-    font-size: 1.02rem;
-    line-height: 1.7;
-    color: rgba(255, 255, 255, 0.75);
-}
-.adm-fee-cta__detail,
-.adm-age-cta__detail {
-    margin: 1.15rem 0 0;
-    font-size: 0.95rem;
-    color: rgba(255, 255, 255, 0.85);
-}
-.adm-fee-cta__detail a,
-.adm-age-cta__detail a {
-    color: #FFCC00;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-}
-.adm-fee-cta__detail a:hover,
-.adm-age-cta__detail a:hover {
-    color: #fff;
-}
-.adm-fee-cta__actions,
-.adm-age-cta__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1.75rem;
-}
-@media (max-width: 639px) {
-    .adm-fee-cta__actions .btn,
-    .adm-age-cta__actions .btn {
-        flex: 1 1 100%;
-        justify-content: center;
-        text-align: center;
-    }
-    .adm-fee-cta__detail,
-    .adm-age-cta__detail {
-        word-break: break-word;
     }
 }
 
@@ -2660,7 +2414,59 @@ html.drawer-open { overflow: hidden; }
         gap: 2rem;
     }
 }
-.about-cta__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.about-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+.about-cta__lede {
+    margin: 1rem 0 0;
+    max-width: 34rem;
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.75);
+}
+.about-cta__detail {
+    margin: 1.15rem 0 0;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+.about-cta__detail a {
+    color: #FFCC00;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.about-cta__detail a:hover {
+    color: #fff;
+}
+.about-cta__person {
+    margin-top: 1.5rem;
+}
+.about-cta__name {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+}
+.about-cta__role {
+    margin: 0.25rem 0 0;
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+@media (max-width: 639px) {
+    .about-cta__actions {
+        align-self: stretch;
+        width: 100%;
+    }
+    .about-cta__actions .btn {
+        flex: 1 1 100%;
+        justify-content: center;
+        text-align: center;
+    }
+    .about-cta__detail {
+        word-break: break-word;
+    }
+}
 
 /* Board of Trustees */
 .bot-intro {
