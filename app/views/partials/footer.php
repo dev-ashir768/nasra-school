@@ -20,7 +20,9 @@
             <ul class="footer-links mt-5 space-y-2.5 text-sm">
                 <li><a href="<?= base_url('about') ?>">About Us</a></li>
                 <li><a href="<?= base_url('academics') ?>">Academics</a></li>
+                <li><a href="<?= base_url('campus-life') ?>">Campus Life</a></li>
                 <li><a href="<?= base_url('admissions') ?>">Admissions</a></li>
+                <li><a href="<?= base_url('community/giving') ?>">Giving to Education</a></li>
                 <li><a href="<?= base_url('careers') ?>">Careers</a></li>
                 <li><a href="<?= base_url('contact') ?>">Contact Us</a></li>
             </ul>

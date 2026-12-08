@@ -28,6 +28,7 @@ $navLinks = [
         'Schedule'          => '/admissions/schedule',
         'Fee Structure'     => '/admissions/fee-structure',
         'Age Criteria'      => '/admissions/age-criteria',
+        'Scholarships'      => '/admissions/scholarships',
     ]],
     'Community'   => ['/community', [
         'Partners'            => '/community/partners',
