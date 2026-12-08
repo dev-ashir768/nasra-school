@@ -65,23 +65,25 @@ $mailHref = $contactEmail !== ''
     </div>
 </section>
 
-<section class="adm-age-cta" aria-labelledby="age-cta-title">
-    <div class="container adm-age-cta__panel" data-animate="fade-up">
-        <p class="eyebrow !text-accent">Next step</p>
-        <h2 id="age-cta-title" class="section-title mt-4 !text-white">Plan your application</h2>
-        <p class="adm-age-cta__lede">Review fees for AY 2026–27, or contact Nasra School for campus guidance.</p>
-        <?php if (($contactPhone !== '' && $contactTel !== '') || $contactEmail !== ''): ?>
-            <p class="adm-age-cta__detail">
-                <?php if ($contactPhone !== '' && $contactTel !== ''): ?>
-                    <a href="tel:<?= e($contactTel) ?>"><?= e($contactPhone) ?></a>
-                <?php endif; ?>
-                <?php if ($contactEmail !== ''): ?>
-                    <?php if ($contactPhone !== '' && $contactTel !== ''): ?><span aria-hidden="true"> · </span><?php endif; ?>
-                    <a href="<?= e($mailHref) ?>"><?= e($contactEmail) ?></a>
-                <?php endif; ?>
-            </p>
-        <?php endif; ?>
-        <div class="adm-age-cta__actions">
+<section class="about-cta" aria-labelledby="age-cta-title">
+    <div class="container about-cta__inner" data-animate="fade-up">
+        <div>
+            <p class="eyebrow !text-accent">Next step</p>
+            <h2 id="age-cta-title" class="section-title mt-4 !text-white">Plan your application</h2>
+            <p class="about-cta__lede">Review fees for AY 2026–27, or contact Nasra School for campus guidance.</p>
+            <?php if (($contactPhone !== '' && $contactTel !== '') || $contactEmail !== ''): ?>
+                <p class="about-cta__detail">
+                    <?php if ($contactPhone !== '' && $contactTel !== ''): ?>
+                        <a href="tel:<?= e($contactTel) ?>"><?= e($contactPhone) ?></a>
+                    <?php endif; ?>
+                    <?php if ($contactEmail !== ''): ?>
+                        <?php if ($contactPhone !== '' && $contactTel !== ''): ?><span aria-hidden="true"> · </span><?php endif; ?>
+                        <a href="<?= e($mailHref) ?>"><?= e($contactEmail) ?></a>
+                    <?php endif; ?>
+                </p>
+            <?php endif; ?>
+        </div>
+        <div class="about-cta__actions">
             <a href="<?= base_url('admissions/fee-structure') ?>" class="btn btn-accent">Fee Structure <i class="fa-solid fa-arrow-right"></i></a>
             <a href="<?= base_url('contact') ?>" class="btn btn-outline !border-white/40 !text-white hover:!bg-white hover:!text-primary">Contact Us</a>
             <a href="<?= base_url('admissions/admission-process') ?>" class="btn btn-outline !border-white/40 !text-white hover:!bg-white hover:!text-primary">Admission Process</a>

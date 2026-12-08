@@ -122,25 +122,27 @@ $mailHref = $contactEmail !== ''
     </div>
 </section>
 
-<section class="adm-sched-cta" aria-labelledby="sched-cta-title">
-    <div class="container adm-sched-cta__panel" data-animate="fade-up">
-        <p class="eyebrow !text-accent">Next step</p>
-        <h2 id="sched-cta-title" class="section-title mt-4 !text-white">Ready to begin?</h2>
-        <p class="adm-sched-cta__lede">
-            Review the admission process, or contact Nasra School Head Office for campus-specific dates and form guidance.
-        </p>
-        <?php if (($contactPhone !== '' && $contactTel !== '') || $contactEmail !== ''): ?>
-            <p class="adm-sched-cta__detail">
-                <?php if ($contactPhone !== '' && $contactTel !== ''): ?>
-                    <a href="tel:<?= e($contactTel) ?>"><?= e($contactPhone) ?></a>
-                <?php endif; ?>
-                <?php if ($contactEmail !== ''): ?>
-                    <?php if ($contactPhone !== '' && $contactTel !== ''): ?><span aria-hidden="true"> · </span><?php endif; ?>
-                    <a href="<?= e($mailHref) ?>"><?= e($contactEmail) ?></a>
-                <?php endif; ?>
+<section class="about-cta" aria-labelledby="sched-cta-title">
+    <div class="container about-cta__inner" data-animate="fade-up">
+        <div>
+            <p class="eyebrow !text-accent">Next step</p>
+            <h2 id="sched-cta-title" class="section-title mt-4 !text-white">Ready to begin?</h2>
+            <p class="about-cta__lede">
+                Review the admission process, or contact Nasra School Head Office for campus-specific dates and form guidance.
             </p>
-        <?php endif; ?>
-        <div class="adm-sched-cta__actions">
+            <?php if (($contactPhone !== '' && $contactTel !== '') || $contactEmail !== ''): ?>
+                <p class="about-cta__detail">
+                    <?php if ($contactPhone !== '' && $contactTel !== ''): ?>
+                        <a href="tel:<?= e($contactTel) ?>"><?= e($contactPhone) ?></a>
+                    <?php endif; ?>
+                    <?php if ($contactEmail !== ''): ?>
+                        <?php if ($contactPhone !== '' && $contactTel !== ''): ?><span aria-hidden="true"> · </span><?php endif; ?>
+                        <a href="<?= e($mailHref) ?>"><?= e($contactEmail) ?></a>
+                    <?php endif; ?>
+                </p>
+            <?php endif; ?>
+        </div>
+        <div class="about-cta__actions">
             <a href="<?= base_url('admissions/admission-process') ?>" class="btn btn-accent">
                 Admission Process <i class="fa-solid fa-arrow-right"></i>
             </a>

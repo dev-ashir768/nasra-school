@@ -126,25 +126,27 @@ $mailHref = $contactEmail !== ''
     </div>
 </section>
 
-<section class="adm-cta" aria-labelledby="adm-cta-title">
-    <div class="container adm-cta__panel" data-animate="fade-up">
-        <p class="eyebrow !text-accent">Ready to apply</p>
-        <h2 id="adm-cta-title" class="section-title mt-4 !text-white">Talk to Admissions</h2>
-        <p class="adm-cta__lede">
-            Questions about documents, test dates, or confirming a seat? Reach Nasra School Head Office and we will guide you to the right campus section.
-        </p>
-        <?php if ($contactPhone !== '' || $contactEmail !== ''): ?>
-            <p class="adm-cta__detail">
-                <?php if ($contactPhone !== '' && $contactTel !== ''): ?>
-                    <a href="tel:<?= e($contactTel) ?>"><?= e($contactPhone) ?></a>
-                <?php endif; ?>
-                <?php if ($contactEmail !== ''): ?>
-                    <?php if ($contactPhone !== '' && $contactTel !== ''): ?><span aria-hidden="true"> · </span><?php endif; ?>
-                    <a href="<?= e($mailHref) ?>"><?= e($contactEmail) ?></a>
-                <?php endif; ?>
+<section class="about-cta" aria-labelledby="adm-cta-title">
+    <div class="container about-cta__inner" data-animate="fade-up">
+        <div>
+            <p class="eyebrow !text-accent">Ready to apply</p>
+            <h2 id="adm-cta-title" class="section-title mt-4 !text-white">Talk to Admissions</h2>
+            <p class="about-cta__lede">
+                Questions about documents, test dates, or confirming a seat? Reach Nasra School Head Office and we will guide you to the right campus section.
             </p>
-        <?php endif; ?>
-        <div class="adm-cta__actions">
+            <?php if ($contactPhone !== '' || $contactEmail !== ''): ?>
+                <p class="about-cta__detail">
+                    <?php if ($contactPhone !== '' && $contactTel !== ''): ?>
+                        <a href="tel:<?= e($contactTel) ?>"><?= e($contactPhone) ?></a>
+                    <?php endif; ?>
+                    <?php if ($contactEmail !== ''): ?>
+                        <?php if ($contactPhone !== '' && $contactTel !== ''): ?><span aria-hidden="true"> · </span><?php endif; ?>
+                        <a href="<?= e($mailHref) ?>"><?= e($contactEmail) ?></a>
+                    <?php endif; ?>
+                </p>
+            <?php endif; ?>
+        </div>
+        <div class="about-cta__actions">
             <a href="<?= base_url('contact') ?>" class="btn btn-accent">
                 Contact Us <i class="fa-solid fa-arrow-right"></i>
             </a>

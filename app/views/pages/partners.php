@@ -108,25 +108,27 @@ $telHref = 'tel:' . config('contact.tel');
     </div>
 </section>
 
-<section id="partner-with-us" class="partners-cta" aria-labelledby="partners-cta-title">
-    <div class="container partners-cta__panel" data-animate="fade-up">
-        <p class="eyebrow !text-accent">Partner with us</p>
-        <h2 id="partners-cta-title" class="section-title mt-4 !text-white">Speak, mentor, sponsor or visit</h2>
-        <p class="partners-cta__lede">
-            For information on partnering with Nasra School as a speaker, mentor or sponsor of our students and teachers, organizing a workplace or landmark visit, or supporting our ongoing initiatives, please contact:
-        </p>
-        <div class="partners-cta__person">
-            <p class="partners-cta__name"><?= e($partnersContact['name']) ?></p>
-            <p class="partners-cta__role"><?= e($partnersContact['role']) ?></p>
-            <p class="partners-cta__detail">
-                <a href="<?= e($mailHref) ?>"><?= e($partnersContact['email']) ?></a>
+<section id="partner-with-us" class="about-cta" aria-labelledby="partners-cta-title">
+    <div class="container about-cta__inner" data-animate="fade-up">
+        <div>
+            <p class="eyebrow !text-accent">Partner with us</p>
+            <h2 id="partners-cta-title" class="section-title mt-4 !text-white">Speak, mentor, sponsor or visit</h2>
+            <p class="about-cta__lede">
+                For information on partnering with Nasra School as a speaker, mentor or sponsor of our students and teachers, organizing a workplace or landmark visit, or supporting our ongoing initiatives, please contact:
             </p>
-            <p class="partners-cta__detail">
-                Head Office:
-                <a href="<?= e($telHref) ?>"><?= e($partnersContact['phone']) ?></a>
-            </p>
+            <div class="about-cta__person">
+                <p class="about-cta__name"><?= e($partnersContact['name']) ?></p>
+                <p class="about-cta__role"><?= e($partnersContact['role']) ?></p>
+                <p class="about-cta__detail">
+                    <a href="<?= e($mailHref) ?>"><?= e($partnersContact['email']) ?></a>
+                </p>
+                <p class="about-cta__detail">
+                    Head Office:
+                    <a href="<?= e($telHref) ?>"><?= e($partnersContact['phone']) ?></a>
+                </p>
+            </div>
         </div>
-        <div class="partners-cta__actions">
+        <div class="about-cta__actions">
             <a href="<?= e($mailHref) ?>" class="btn btn-accent">
                 Email <?= e($partnersContact['name']) ?>
                 <i class="fa-solid fa-arrow-right"></i>
