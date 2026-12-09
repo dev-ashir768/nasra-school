@@ -894,25 +894,21 @@ select.select2-hidden-accessible {
   outline-offset: 1px;
   border-color: #004D26;
 }
-/* Inline (static) Flatpickr under date fields inside the calendar modal */
-#calendar-modal .flatpickr-calendar {
-  position: relative !important;
-  top: auto !important;
-  left: auto !important;
-  right: auto !important;
-  margin-top: 0.35rem;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-  z-index: 1;
-}
-#calendar-modal .flatpickr-wrapper {
-  display: block;
-  width: 100%;
-}
-#calendar-modal .form-control.input,
+/* Flatpickr floats over modal (appended to body) — keep inputs aligned */
 #calendar-modal .flatpickr-input,
-#calendar-modal input.flatpickr-input {
+#calendar-modal input.flatpickr-input,
+#calendar-modal .form-control.input {
   width: 100%;
+  min-height: 2.5rem;
+  box-sizing: border-box;
 }
 #calendar-modal .select2-selection__clear {
   display: none !important;
+}
+.flatpickr-calendar {
+  z-index: 80 !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+.flatpickr-calendar.open {
+  z-index: 80 !important;
 }

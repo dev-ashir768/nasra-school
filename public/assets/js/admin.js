@@ -534,10 +534,16 @@
                 altFormat: 'M j, Y',
                 allowInput: false,
                 disableMobile: true,
-                static: true,
+                appendTo: document.body,
+                position: 'auto',
                 monthSelectorType: 'static',
             };
             startPicker = flatpickr($start[0], Object.assign({}, common, {
+                onOpen: function () {
+                    if (endPicker) {
+                        endPicker.close();
+                    }
+                },
                 onChange: function (selectedDates) {
                     if (endPicker && selectedDates[0]) {
                         endPicker.set('minDate', selectedDates[0]);
@@ -548,6 +554,11 @@
                 },
             }));
             endPicker = flatpickr($end[0], Object.assign({}, common, {
+                onOpen: function () {
+                    if (startPicker) {
+                        startPicker.close();
+                    }
+                },
                 onChange: function (selectedDates) {
                     if (typeof moment !== 'undefined' && selectedDates[0] && endPicker.altInput) {
                         endPicker.altInput.value = moment(selectedDates[0]).format('MMM D, YYYY');
