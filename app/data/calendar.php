@@ -33,7 +33,7 @@ function calendar_campus_options(): array
 
 function calendar_default_year(): string
 {
-    return '2026–2027';
+    return '2026-2027';
 }
 
 function calendar_default_note(): string

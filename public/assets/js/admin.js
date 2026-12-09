@@ -507,7 +507,7 @@
         function resetForm() {
             $form[0].reset();
             $id.val('');
-            $('#calendar-field-year').val('2026–2027');
+            $('#calendar-field-year').val('2026-2027');
             if (startPicker) {
                 startPicker.clear();
             }
@@ -579,7 +579,7 @@
                     var d = res.data;
                     $id.val(d.id);
                     $('#calendar-field-title').val(d.title || '');
-                    $('#calendar-field-year').val(d.academic_year || '2026–2027');
+                    $('#calendar-field-year').val(d.academic_year || '2026-2027');
                     $('#calendar-field-blurb').val(d.blurb || '');
                     $('#calendar-field-category').val(d.category).trigger('change');
                     $('#calendar-field-campus').val(d.campus).trigger('change');
