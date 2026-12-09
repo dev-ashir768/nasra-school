@@ -8,5 +8,8 @@ Thumbs.db
 .vscode/
 .idea/
 docs
+!docs/superpowers/
+!docs/superpowers/specs/
+!docs/superpowers/specs/**
 .superpowers
 .worktrees/
