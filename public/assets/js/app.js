@@ -784,34 +784,55 @@
     $('[data-video-player]').each(function () {
         const $root = $(this);
         const $btn = $root.find('.video-player__play');
-        const youtube = $root.data('youtube');
-        const src = $root.data('video-src');
+        const $tabs = $root.closest('.container').find('[data-video-campus-tabs]');
         let started = false;
 
-        function start() {
-            if (started) return;
-            started = true;
-            const $media = $root.find('.video-player__media');
-
-            if (src) {
-                const $video = $('<video class="video-player__video" controls playsinline autoplay></video>');
-                $video.append($('<source>').attr({ src: src, type: 'video/mp4' }));
-                $media.append($video);
-                $video[0].play().catch(function () {});
-            } else if (youtube) {
-                const embed = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(youtube)
-                    + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
-                $media.append(
-                    $('<iframe class="video-player__embed" title="Nasra School video" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture">')
-                        .attr('src', embed)
-                );
-            } else {
-                started = false;
-                return;
-            }
-
-            $root.addClass('is-playing');
+        function youtubeId() {
+            return String($root.data('youtube') || '').trim();
         }
+
+        function setActiveTab($tab) {
+            if (!$tab || !$tab.length) return;
+            const id = String($tab.data('youtube') || '').trim();
+            const name = String($tab.data('campus-name') || '').trim();
+            if (!id) return;
+
+            $root.attr('data-youtube', id).data('youtube', id);
+            $tabs.find('.video-campus-tab').removeClass('is-active').attr('aria-selected', 'false');
+            $tab.addClass('is-active').attr('aria-selected', 'true');
+            if (name) {
+                $btn.attr('aria-label', 'Play ' + name + ' campus video');
+            }
+        }
+
+        function embedYoutube(id) {
+            if (!id) return false;
+            const $media = $root.find('.video-player__media');
+            $media.find('.video-player__embed, .video-player__video').remove();
+            const embed = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id)
+                + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+            $media.append(
+                $('<iframe class="video-player__embed" title="Nasra School video" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture">')
+                    .attr('src', embed)
+            );
+            $root.addClass('is-playing');
+            started = true;
+            return true;
+        }
+
+        function start() {
+            const id = youtubeId();
+            if (!id) return;
+            embedYoutube(id);
+        }
+
+        $tabs.on('click', '.video-campus-tab', function () {
+            const $tab = $(this);
+            setActiveTab($tab);
+            if (started) {
+                embedYoutube(youtubeId());
+            }
+        });
 
         $btn.on('click', start);
         $root.on('keydown', function (e) {
