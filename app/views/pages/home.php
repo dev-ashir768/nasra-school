@@ -422,12 +422,19 @@ unset($alum);
 
 <!-- ============ VIDEO / EXPERIENCE ============ -->
 <?php
-$videoCfg    = config('video') ?: [];
-$videoLocal  = $videoCfg['local'] ?? 'videos/campus.mp4';
-$videoPoster = $videoCfg['poster'] ?? 'home/hero-banner.jpg';
-$youtubeId   = $videoCfg['youtube_id'] ?? '';
-$hasLocalVideo = is_file(PUBLIC_PATH . '/assets/' . ltrim($videoLocal, '/'));
+$videoCfg     = config('video') ?: [];
+$videoPoster  = $videoCfg['poster'] ?? 'home/hero-banner.jpg';
+$videoCampuses = [];
+foreach (($videoCfg['campuses'] ?? []) as $campus) {
+    $name = trim((string) ($campus['name'] ?? ''));
+    $yt   = trim((string) ($campus['youtube_id'] ?? ''));
+    if ($name !== '' && $yt !== '') {
+        $videoCampuses[] = ['name' => $name, 'youtube_id' => $yt];
+    }
+}
+$defaultCampus = $videoCampuses[0] ?? null;
 ?>
+<?php if ($defaultCampus): ?>
 <section class="video-section relative overflow-hidden py-20 lg:py-28" aria-labelledby="video-title">
     <div class="container relative">
         <div class="mx-auto max-w-2xl text-center" data-animate="fade-up">
@@ -439,11 +446,7 @@ $hasLocalVideo = is_file(PUBLIC_PATH . '/assets/' . ltrim($videoLocal, '/'));
         <div
             class="video-player relative mx-auto mt-12 max-w-5xl overflow-hidden rounded-2xl bg-ink"
             data-video-player
-            <?php if ($hasLocalVideo): ?>
-                data-video-src="<?= e(asset($videoLocal)) ?>"
-            <?php elseif ($youtubeId): ?>
-                data-youtube="<?= e($youtubeId) ?>"
-            <?php endif; ?>
+            data-youtube="<?= e($defaultCampus['youtube_id']) ?>"
             data-animate="fade-up"
             data-delay="100"
         >
@@ -452,15 +455,42 @@ $hasLocalVideo = is_file(PUBLIC_PATH . '/assets/' . ltrim($videoLocal, '/'));
                 <div class="video-player__scrim" aria-hidden="true"></div>
             </div>
 
-            <button type="button" class="video-player__play" aria-label="Play video">
+            <button
+                type="button"
+                class="video-player__play"
+                aria-label="Play <?= e($defaultCampus['name']) ?> campus video"
+            >
                 <span class="video-player__play-ring" aria-hidden="true"></span>
                 <i class="fa-solid fa-play" aria-hidden="true"></i>
             </button>
 
             <p class="video-player__caption font-script">Rooted in Values, Ready for the Future</p>
         </div>
+
+        <div
+            class="video-campus-tabs"
+            role="tablist"
+            aria-label="Nasra School campuses"
+            data-video-campus-tabs
+            data-animate="fade-up"
+            data-delay="150"
+        >
+            <?php foreach ($videoCampuses as $i => $campus): ?>
+                <button
+                    type="button"
+                    class="video-campus-tab<?= $i === 0 ? ' is-active' : '' ?>"
+                    role="tab"
+                    aria-selected="<?= $i === 0 ? 'true' : 'false' ?>"
+                    data-youtube="<?= e($campus['youtube_id']) ?>"
+                    data-campus-name="<?= e($campus['name']) ?>"
+                >
+                    <?= e($campus['name']) ?>
+                </button>
+            <?php endforeach; ?>
+        </div>
     </div>
 </section>
+<?php endif; ?>
 
 <!-- ============ INSTAGRAM ============ -->
 <?php
