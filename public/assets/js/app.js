@@ -821,6 +821,7 @@
         }
 
         function start() {
+            if (started) return;
             const id = youtubeId();
             if (!id) return;
             embedYoutube(id);
