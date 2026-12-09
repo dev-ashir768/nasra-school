@@ -7,8 +7,9 @@ nasraschool-hostinger-deploy.zip
 Thumbs.db
 .vscode/
 .idea/
-docs
+docs/*
 !docs/superpowers/
+docs/superpowers/*
 !docs/superpowers/specs/
 !docs/superpowers/specs/**
 .superpowers
