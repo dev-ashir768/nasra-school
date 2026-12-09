@@ -53,11 +53,15 @@ return [
         'whatsapp'  => 'https://wa.me/922132361313',
     ],
 
-    // Homepage video local file wins if present, else YouTube
+    // Homepage campus videos (YouTube); first entry is the default
     'video' => [
-        'youtube_id' => '3G0XLEaSd2o', // from nasraschool.edu.pk
-        'local'      => 'videos/campus.mp4',
-        'poster'     => 'home/hero-banner.jpg',
+        'poster'   => 'home/hero-banner.jpg',
+        'campuses' => [
+            ['name' => 'Malir', 'youtube_id' => '3G0XLEaSd2o'],
+            ['name' => 'Korangi', 'youtube_id' => '9TaZqh2KUR0'],
+            ['name' => 'Saddar', 'youtube_id' => 'W4bmDweDJaU'],
+            ['name' => 'North Karachi', 'youtube_id' => 'GUWVagFGqnk'],
+        ],
     ],
 
     // Homepage Instagram embeds paste post permalinks (Share → Embed / Copy link)
