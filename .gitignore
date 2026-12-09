@@ -12,5 +12,7 @@ docs/*
 docs/superpowers/*
 !docs/superpowers/specs/
 !docs/superpowers/specs/**
+!docs/superpowers/plans/
+!docs/superpowers/plans/**
 .superpowers
 .worktrees/
