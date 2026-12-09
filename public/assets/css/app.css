@@ -1907,6 +1907,46 @@ html.drawer-open { overflow: hidden; }
     100% { transform: scale(1.18); opacity: 0; }
 }
 
+.video-campus-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 0.6rem;
+    margin: 1.25rem auto 0;
+    max-width: 40rem;
+}
+.video-campus-tab {
+    min-height: 2.5rem;
+    padding: 0.45rem 1rem;
+    border: 1px solid rgba(0, 77, 38, 0.22);
+    border-radius: 999px;
+    background: #fff;
+    color: #00331A;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.video-campus-tab:hover {
+    border-color: #004D26;
+    transform: translateY(-1px);
+}
+.video-campus-tab:focus-visible {
+    outline: 2px solid #FFCC00;
+    outline-offset: 2px;
+}
+.video-campus-tab.is-active,
+.video-campus-tab[aria-selected="true"] {
+    background: #004D26;
+    border-color: #004D26;
+    color: #fff;
+}
+@media (min-width: 768px) {
+    .video-campus-tabs { margin-top: 1.5rem; gap: 0.6rem 0.75rem; }
+    .video-campus-tab { padding: 0.55rem 1.15rem; font-size: 0.95rem; }
+}
+
 /* ---------- Instagram official embeds ---------- */
 .instagram-section {
     background: linear-gradient(180deg, #FFFFFF 0%, #F7F8F5 50%, #FFFFFF 100%);
