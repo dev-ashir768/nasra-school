@@ -469,6 +469,129 @@ $router->post('/admin/careers/{id}/delete', function ($id) {
     json_response(['ok' => true, 'message' => 'Deleted']);
 });
 
+require_once APP_PATH . '/data/calendar.php';
+
+$router->get('/admin/calendar', function () {
+    Auth::requireAdmin();
+    $category = trim($_GET['category'] ?? '');
+    $year = trim($_GET['academic_year'] ?? '');
+
+    $sql = 'SELECT id, title, start_date, end_date, category, campus, blurb, academic_year, sort_order, created_at
+            FROM calendar_events WHERE 1=1';
+    $params = [];
+    $validCats = calendar_category_ids();
+    if ($category !== '' && in_array($category, $validCats, true)) {
+        $sql .= ' AND category = ?';
+        $params[] = $category;
+    }
+    if ($year !== '') {
+        $sql .= ' AND academic_year = ?';
+        $params[] = $year;
+    }
+    $sql .= ' ORDER BY start_date ASC, sort_order ASC, id ASC';
+
+    $pdo = Database::pdo();
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
+    $rows = $stmt->fetchAll();
+
+    $years = $pdo->query(
+        'SELECT DISTINCT academic_year FROM calendar_events ORDER BY academic_year DESC'
+    )->fetchAll(PDO::FETCH_COLUMN);
+    if (!$years) {
+        $years = [calendar_default_year()];
+    }
+
+    view('admin/calendar/index', [
+        'title'          => 'Activities Calendar',
+        'rows'           => $rows,
+        'categories'     => calendar_categories(),
+        'campusOptions'  => calendar_campus_options(),
+        'academicYears'  => $years,
+        'filters'        => ['category' => $category, 'academic_year' => $year],
+        'admin'          => Auth::user(),
+    ], 'admin');
+});
+
+$router->get('/admin/calendar/{id}', function ($id) {
+    Auth::requireAdmin();
+    $stmt = Database::pdo()->prepare('SELECT * FROM calendar_events WHERE id = ?');
+    $stmt->execute([(int) $id]);
+    $row = $stmt->fetch();
+    if (!$row) {
+        json_response(['ok' => false, 'message' => 'Not found'], 404);
+    }
+    json_response(['ok' => true, 'data' => $row]);
+});
+
+$router->post('/admin/calendar/save', function () {
+    Auth::requireAdmin();
+    if (!csrf_verify()) {
+        json_response(['ok' => false, 'message' => 'Invalid session'], 419);
+    }
+
+    $id = (int) ($_POST['id'] ?? 0);
+    $title = trim($_POST['title'] ?? '');
+    $start = trim($_POST['start_date'] ?? '');
+    $end = trim($_POST['end_date'] ?? '');
+    $category = trim($_POST['category'] ?? '');
+    $campus = trim($_POST['campus'] ?? '');
+    $blurb = trim($_POST['blurb'] ?? '');
+    $year = trim($_POST['academic_year'] ?? '') ?: calendar_default_year();
+
+    if ($title === '' || $start === '' || $category === '' || $campus === '') {
+        json_response(['ok' => false, 'message' => 'Title, start date, category and campus are required.'], 422);
+    }
+    if (!in_array($category, calendar_category_ids(), true)) {
+        json_response(['ok' => false, 'message' => 'Invalid category'], 422);
+    }
+    $startTs = strtotime($start);
+    if ($startTs === false) {
+        json_response(['ok' => false, 'message' => 'Invalid start date'], 422);
+    }
+    $start = date('Y-m-d', $startTs);
+
+    $endDate = null;
+    if ($end !== '') {
+        $endTs = strtotime($end);
+        if ($endTs === false) {
+            json_response(['ok' => false, 'message' => 'Invalid end date'], 422);
+        }
+        $endDate = date('Y-m-d', $endTs);
+        if ($endDate < $start) {
+            json_response(['ok' => false, 'message' => 'End date must be on or after start date.'], 422);
+        }
+    }
+
+    $pdo = Database::pdo();
+    if ($id > 0) {
+        $stmt = $pdo->prepare(
+            'UPDATE calendar_events
+             SET title = ?, start_date = ?, end_date = ?, category = ?, campus = ?, blurb = ?, academic_year = ?
+             WHERE id = ?'
+        );
+        $stmt->execute([$title, $start, $endDate, $category, $campus, $blurb, $year, $id]);
+        json_response(['ok' => true, 'message' => 'Activity updated', 'id' => $id]);
+    }
+
+    $stmt = $pdo->prepare(
+        'INSERT INTO calendar_events (title, start_date, end_date, category, campus, blurb, academic_year, sort_order)
+         VALUES (?, ?, ?, ?, ?, ?, ?, 0)'
+    );
+    $stmt->execute([$title, $start, $endDate, $category, $campus, $blurb, $year]);
+    json_response(['ok' => true, 'message' => 'Activity created', 'id' => (int) $pdo->lastInsertId()]);
+});
+
+$router->post('/admin/calendar/{id}/delete', function ($id) {
+    Auth::requireAdmin();
+    if (!csrf_verify()) {
+        json_response(['ok' => false, 'message' => 'Invalid session'], 419);
+    }
+    $stmt = Database::pdo()->prepare('DELETE FROM calendar_events WHERE id = ?');
+    $stmt->execute([(int) $id]);
+    json_response(['ok' => true, 'message' => 'Deleted']);
+});
+
 $router->get('/admin/alumni', function () {
     Auth::requireAdmin();
     view('admin/coming-soon', [

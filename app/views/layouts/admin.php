@@ -28,6 +28,7 @@ $adminUser = $admin ?? Auth::user();
     </noscript>
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="<?= e(asset('js/tailwind-config.js')) ?>"></script>
     <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
@@ -76,6 +77,8 @@ $adminUser = $admin ?? Auth::user();
             crossorigin="anonymous"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script defer src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/moment@2.30.1/moment.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
     <script defer src="<?= e(asset('js/admin.js')) ?>"></script>
 </body>
 </html>

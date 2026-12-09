@@ -3,6 +3,7 @@ $nav = [
     ['path' => 'admin', 'label' => 'Dashboard', 'icon' => 'fa-gauge-high'],
     ['path' => 'admin/contacts', 'label' => 'Contacts', 'icon' => 'fa-envelope'],
     ['path' => 'admin/careers', 'label' => 'Careers', 'icon' => 'fa-briefcase'],
+    ['path' => 'admin/calendar', 'label' => 'Activities Calendar', 'icon' => 'fa-calendar-days'],
     ['path' => 'admin/alumni', 'label' => 'Alumni', 'icon' => 'fa-graduation-cap'],
     ['path' => 'admin/giving', 'label' => 'Giving', 'icon' => 'fa-hand-holding-heart'],
 ];

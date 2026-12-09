@@ -835,3 +835,50 @@ select.select2-hidden-accessible {
   width: 100% !important;
   max-width: 14rem;
 }
+
+/* ---------- Activities calendar admin form ---------- */
+.admin-calendar-form {
+  display: grid;
+  gap: 0.9rem;
+}
+.admin-calendar-form__row {
+  display: grid;
+  gap: 0.9rem;
+}
+@media (min-width: 640px) {
+  .admin-calendar-form__row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.admin-calendar-form__field {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #00331A;
+}
+.admin-calendar-form__field input,
+.admin-calendar-form__field textarea,
+.admin-calendar-form__field select {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgba(0, 77, 38, 0.2);
+  border-radius: 0.5rem;
+  background: #fff;
+  font-weight: 400;
+  color: #1a1a1a;
+}
+.admin-calendar-form__field textarea {
+  min-height: 5rem;
+  resize: vertical;
+}
+.admin-calendar-form__field input:focus,
+.admin-calendar-form__field textarea:focus {
+  outline: 2px solid #FFCC00;
+  outline-offset: 1px;
+  border-color: #004D26;
+}
+.flatpickr-calendar {
+  z-index: 70 !important;
+}

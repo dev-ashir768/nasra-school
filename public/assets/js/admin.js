@@ -457,9 +457,207 @@
         initSelect2($modal, { dropdownParent: $modal });
     }
 
+    function initCalendar() {
+        var $root = $('[data-admin-calendar]');
+        var $table = $('#calendar-table');
+        if (!$root.length || !$table.length) {
+            return;
+        }
+
+        initSelect2($root);
+
+        $table.DataTable({
+            order: [[0, 'asc']],
+            pageLength: 25,
+            language: {
+                emptyTable: 'No activities yet. Add one to get started.',
+                zeroRecords: 'No matching activities.',
+            },
+        });
+
+        var $modal = $('#calendar-modal');
+        var $form = $('#calendar-form');
+        var $title = $('#calendar-modal-title');
+        var $error = $('#calendar-form-error');
+        var $id = $('#calendar-field-id');
+        var $start = $('#calendar-field-start');
+        var $end = $('#calendar-field-end');
+        var startPicker = null;
+        var endPicker = null;
+
+        function showError(msg) {
+            if (!msg) {
+                $error.attr('hidden', 'hidden').text('');
+                return;
+            }
+            $error.removeAttr('hidden').text(msg);
+        }
+
+        function openModal() {
+            $modal.removeAttr('hidden').attr('aria-hidden', 'false').addClass('is-open');
+            document.body.classList.add('admin-modal-open');
+        }
+
+        function closeModal() {
+            $modal.attr('hidden', 'hidden').attr('aria-hidden', 'true').removeClass('is-open');
+            document.body.classList.remove('admin-modal-open');
+            showError('');
+        }
+
+        function resetForm() {
+            $form[0].reset();
+            $id.val('');
+            $('#calendar-field-year').val('2026–2027');
+            if (startPicker) {
+                startPicker.clear();
+            }
+            if (endPicker) {
+                endPicker.clear();
+            }
+            $('#calendar-field-category').val($('#calendar-field-category option:first').val()).trigger('change');
+            $('#calendar-field-campus').val('All campuses').trigger('change');
+            showError('');
+        }
+
+        function initPickers() {
+            if (typeof flatpickr === 'undefined') {
+                return;
+            }
+            var common = {
+                dateFormat: 'Y-m-d',
+                altInput: true,
+                altFormat: 'M j, Y',
+                allowInput: false,
+                disableMobile: true,
+                appendTo: $modal.find('.admin-modal__dialog')[0] || undefined,
+                onChange: function (selectedDates, dateStr, instance) {
+                    if (typeof moment !== 'undefined' && selectedDates[0] && instance.altInput) {
+                        instance.altInput.value = moment(selectedDates[0]).format('MMM D, YYYY');
+                    }
+                },
+            };
+            startPicker = flatpickr($start[0], Object.assign({}, common, {
+                onChange: function (selectedDates, dateStr) {
+                    if (endPicker && selectedDates[0]) {
+                        endPicker.set('minDate', selectedDates[0]);
+                    }
+                    if (typeof moment !== 'undefined' && selectedDates[0] && startPicker.altInput) {
+                        startPicker.altInput.value = moment(selectedDates[0]).format('MMM D, YYYY');
+                    }
+                },
+            }));
+            endPicker = flatpickr($end[0], Object.assign({}, common));
+        }
+
+        initPickers();
+        initSelect2($modal, { dropdownParent: $modal });
+
+        $root.on('click', '.js-calendar-add', function () {
+            resetForm();
+            $title.text('Add activity');
+            openModal();
+        });
+
+        $modal.on('click', '.js-modal-close', closeModal);
+        $(document).on('keydown.adminCalendar', function (e) {
+            if (e.key === 'Escape' && $modal.hasClass('is-open')) {
+                closeModal();
+            }
+        });
+
+        $table.on('click', '.js-calendar-edit', function () {
+            var id = $(this).data('id');
+            resetForm();
+            $title.text('Edit activity');
+            openModal();
+            $.getJSON(adminUrl('admin/calendar/' + id))
+                .done(function (res) {
+                    if (!res || !res.ok || !res.data) {
+                        showError('Unable to load activity.');
+                        return;
+                    }
+                    var d = res.data;
+                    $id.val(d.id);
+                    $('#calendar-field-title').val(d.title || '');
+                    $('#calendar-field-year').val(d.academic_year || '2026–2027');
+                    $('#calendar-field-blurb').val(d.blurb || '');
+                    $('#calendar-field-category').val(d.category).trigger('change');
+                    $('#calendar-field-campus').val(d.campus).trigger('change');
+                    if (startPicker) {
+                        startPicker.setDate(d.start_date || '', true);
+                    } else {
+                        $start.val(d.start_date || '');
+                    }
+                    if (endPicker) {
+                        endPicker.setDate(d.end_date || '', true);
+                        if (d.start_date) {
+                            endPicker.set('minDate', d.start_date);
+                        }
+                    } else {
+                        $end.val(d.end_date || '');
+                    }
+                })
+                .fail(function () {
+                    showError('Unable to load activity.');
+                });
+        });
+
+        $form.on('submit', function (e) {
+            e.preventDefault();
+            showError('');
+            var payload = {
+                _csrf: csrfToken(),
+                id: $id.val() || '',
+                title: $('#calendar-field-title').val(),
+                start_date: $start.val(),
+                end_date: $end.val(),
+                category: $('#calendar-field-category').val(),
+                campus: $('#calendar-field-campus').val(),
+                blurb: $('#calendar-field-blurb').val(),
+                academic_year: $('#calendar-field-year').val(),
+            };
+            $.post(adminUrl('admin/calendar/save'), payload)
+                .done(function (res) {
+                    if (!res || !res.ok) {
+                        showError((res && res.message) || 'Could not save.');
+                        return;
+                    }
+                    window.location.reload();
+                })
+                .fail(function (xhr) {
+                    var msg = 'Could not save activity.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        msg = xhr.responseJSON.message;
+                    }
+                    showError(msg);
+                });
+        });
+
+        $table.on('click', '.js-calendar-delete', function () {
+            var id = $(this).data('id');
+            if (!window.confirm('Delete this activity? This cannot be undone.')) {
+                return;
+            }
+            $.post(adminUrl('admin/calendar/' + id + '/delete'), {
+                _csrf: csrfToken(),
+            })
+                .done(function (res) {
+                    if (!res || !res.ok) {
+                        window.alert((res && res.message) || 'Could not delete.');
+                        return;
+                    }
+                    window.location.reload();
+                })
+                .fail(function () {
+                    window.alert('Could not delete activity.');
+                });
+        });
+    }
+
     $(function () {
         initSidebar();
         initContacts();
         initCareers();
+        initCalendar();
     });
 })(jQuery);

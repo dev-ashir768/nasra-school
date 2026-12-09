@@ -1,22 +1,11 @@
 <?php
-$dataFile = PUBLIC_PATH . '/assets/data/activities-calendar-2026-27.json';
-$calendar = is_file($dataFile)
-    ? json_decode((string) file_get_contents($dataFile), true)
-    : null;
+require_once APP_PATH . '/data/calendar.php';
 
-if (!is_array($calendar)) {
-    $calendar = [
-        'academicYear' => '2026–2027',
-        'note'         => 'Calendar data will appear here shortly.',
-        'categories'   => [],
-        'events'       => [],
-    ];
-}
-
+$calendar   = calendar_public_payload();
 $categories = $calendar['categories'] ?? [];
 $events     = $calendar['events'] ?? [];
-$yearLabel  = $calendar['academicYear'] ?? '2026–2027';
-$note       = $calendar['note'] ?? '';
+$yearLabel  = $calendar['academicYear'] ?? calendar_default_year();
+$note       = $calendar['note'] ?? calendar_default_note();
 
 $monthKeys = [];
 foreach ($events as $ev) {
@@ -156,7 +145,6 @@ $payload = [
     <div class="container max-w-3xl" data-animate="fade-up">
         <p class="eyebrow">Please note</p>
         <p class="body-text mt-4"><?= e($note) ?></p>
-        <p class="mt-3 text-sm text-muted">This calendar uses sample data for layout preview and will be replaced with the official 2026–27 schedule.</p>
     </div>
 </section>
 
