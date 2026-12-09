@@ -537,7 +537,7 @@ $router->post('/admin/calendar/save', function () {
     $category = trim($_POST['category'] ?? '');
     $campus = trim($_POST['campus'] ?? '');
     $blurb = trim($_POST['blurb'] ?? '');
-    $year = trim($_POST['academic_year'] ?? '') ?: calendar_default_year();
+    $year = calendar_normalize_year(trim($_POST['academic_year'] ?? '') ?: calendar_default_year());
 
     if ($title === '' || $start === '' || $category === '' || $campus === '') {
         json_response(['ok' => false, 'message' => 'Title, start date, category and campus are required.'], 422);

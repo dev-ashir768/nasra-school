@@ -529,15 +529,11 @@
                 altFormat: 'M j, Y',
                 allowInput: false,
                 disableMobile: true,
-                appendTo: $modal.find('.admin-modal__dialog')[0] || undefined,
-                onChange: function (selectedDates, dateStr, instance) {
-                    if (typeof moment !== 'undefined' && selectedDates[0] && instance.altInput) {
-                        instance.altInput.value = moment(selectedDates[0]).format('MMM D, YYYY');
-                    }
-                },
+                static: true,
+                monthSelectorType: 'static',
             };
             startPicker = flatpickr($start[0], Object.assign({}, common, {
-                onChange: function (selectedDates, dateStr) {
+                onChange: function (selectedDates) {
                     if (endPicker && selectedDates[0]) {
                         endPicker.set('minDate', selectedDates[0]);
                     }
@@ -546,11 +542,28 @@
                     }
                 },
             }));
-            endPicker = flatpickr($end[0], Object.assign({}, common));
+            endPicker = flatpickr($end[0], Object.assign({}, common, {
+                onChange: function (selectedDates) {
+                    if (typeof moment !== 'undefined' && selectedDates[0] && endPicker.altInput) {
+                        endPicker.altInput.value = moment(selectedDates[0]).format('MMM D, YYYY');
+                    }
+                },
+            }));
         }
 
         initPickers();
-        initSelect2($modal, { dropdownParent: $modal });
+        $modal.find('.js-calendar-select').each(function () {
+            var $el = $(this);
+            if ($el.data('select2')) {
+                return;
+            }
+            $el.select2({
+                width: '100%',
+                minimumResultsForSearch: 8,
+                allowClear: false,
+                dropdownParent: $modal,
+            });
+        });
 
         $root.on('click', '.js-calendar-add', function () {
             resetForm();

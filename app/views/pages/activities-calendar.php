@@ -4,7 +4,7 @@ require_once APP_PATH . '/data/calendar.php';
 $calendar   = calendar_public_payload();
 $categories = $calendar['categories'] ?? [];
 $events     = $calendar['events'] ?? [];
-$yearLabel  = $calendar['academicYear'] ?? calendar_default_year();
+$yearLabel  = $calendar['academicYear'] ?? calendar_display_year();
 $note       = $calendar['note'] ?? calendar_default_note();
 
 $monthKeys = [];

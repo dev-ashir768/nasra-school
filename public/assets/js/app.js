@@ -869,10 +869,16 @@
 
         let activeCat = 'all';
         let query = '';
-        let cursor = new Date(2026, 7, 1); // Aug 2026
+        const yearStart = new Date(2026, 7, 1); // Aug 2026
+        const yearEnd = new Date(2027, 6, 1);   // Jul 2027
+        let cursor = new Date(yearStart.getTime());
         let selectedKey = null;
 
         function pad(n) { return String(n).padStart(2, '0'); }
+        function clampCursor() {
+            if (cursor < yearStart) cursor = new Date(yearStart.getTime());
+            if (cursor > yearEnd) cursor = new Date(yearEnd.getTime());
+        }
         function ymd(d) {
             return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
         }
@@ -1162,6 +1168,7 @@
 
         root.querySelector('[data-cal-prev]')?.addEventListener('click', function () {
             cursor = new Date(cursor.getFullYear(), cursor.getMonth() - 1, 1);
+            clampCursor();
             selectedKey = null;
             render();
             autoSelectFirstInMonth();
@@ -1169,6 +1176,7 @@
         });
         root.querySelector('[data-cal-next]')?.addEventListener('click', function () {
             cursor = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1);
+            clampCursor();
             selectedKey = null;
             render();
             autoSelectFirstInMonth();

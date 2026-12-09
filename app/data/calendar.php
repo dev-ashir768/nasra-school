@@ -36,6 +36,19 @@ function calendar_default_year(): string
     return '2026-2027';
 }
 
+/** Normalize en/em dashes so DB and UI year labels always match. */
+function calendar_normalize_year(string $year): string
+{
+    return str_replace(["\u{2013}", "\u{2014}", '–', '—'], '-', trim($year));
+}
+
+/** Public-facing year label (en dash). */
+function calendar_display_year(?string $year = null): string
+{
+    $y = calendar_normalize_year($year ?: calendar_default_year());
+    return preg_replace('/^(\d{4})-(\d{4})$/', '$1–$2', $y) ?: $y;
+}
+
 function calendar_default_note(): string
 {
     return 'Dates are provisional and may shift. Islamic observances are subject to moon sighting.';
@@ -67,16 +80,17 @@ function calendar_event_to_public(array $row): array
  */
 function calendar_public_payload(?string $academicYear = null): array
 {
-    $year = $academicYear ?: calendar_default_year();
+    $year = calendar_normalize_year($academicYear ?: calendar_default_year());
     $categories = calendar_categories();
     $events = [];
 
     try {
+        // Match both "2026-2027" and "2026–2027" stored values
         $stmt = Database::pdo()->prepare(
-            'SELECT id, title, start_date, end_date, category, campus, blurb
+            "SELECT id, title, start_date, end_date, category, campus, blurb
              FROM calendar_events
-             WHERE academic_year = ?
-             ORDER BY start_date ASC, sort_order ASC, id ASC'
+             WHERE REPLACE(REPLACE(academic_year, '–', '-'), '—', '-') = ?
+             ORDER BY start_date ASC, sort_order ASC, id ASC"
         );
         $stmt->execute([$year]);
         foreach ($stmt->fetchAll() as $row) {
@@ -87,7 +101,7 @@ function calendar_public_payload(?string $academicYear = null): array
     }
 
     return [
-        'academicYear' => $year,
+        'academicYear' => calendar_display_year($year),
         'note'         => calendar_default_note(),
         'categories'   => $categories,
         'events'       => $events,
