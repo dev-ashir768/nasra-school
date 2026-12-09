@@ -810,20 +810,31 @@ body.admin-modal-open {
 }
 
 /* Keep native <select> fully hidden once Select2 mounts (Tailwind can undo clip) */
+select.js-select2.select2-hidden-accessible,
 select.select2-hidden-accessible {
   border: 0 !important;
   clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
   height: 1px !important;
-  margin: -1px !important;
-  overflow: hidden !important;
-  padding: 0 !important;
-  position: absolute !important;
   width: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
   white-space: nowrap !important;
   opacity: 0 !important;
   pointer-events: none !important;
+  visibility: hidden !important;
   appearance: none !important;
   -webkit-appearance: none !important;
+  z-index: -1 !important;
+}
+
+.admin-contacts-filters__field,
+.admin-calendar-form__field {
+  position: relative;
 }
 
 .admin-modal .select2-container {

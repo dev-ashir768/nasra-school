@@ -32,33 +32,33 @@ $exportHref = base_url('admin/careers/export' . ($exportQuery !== '' ? '?' . $ex
     </header>
 
     <form method="get" action="<?= e(base_url('admin/careers')) ?>" class="admin-contacts-filters">
-        <label class="admin-contacts-filters__field">
-            <span class="admin-contacts-filters__label">Status</span>
-            <select name="status" class="js-select2 admin-contacts-filters__select" data-placeholder="All statuses">
+        <div class="admin-contacts-filters__field">
+            <label class="admin-contacts-filters__label" for="careers-filter-status">Status</label>
+            <select id="careers-filter-status" name="status" class="js-select2 admin-contacts-filters__select" data-placeholder="All statuses">
                 <option value=""></option>
                 <option value="new"<?= $filters['status'] === 'new' ? ' selected' : '' ?>>New</option>
                 <option value="read"<?= $filters['status'] === 'read' ? ' selected' : '' ?>>Read</option>
                 <option value="replied"<?= $filters['status'] === 'replied' ? ' selected' : '' ?>>Replied</option>
             </select>
-        </label>
-        <label class="admin-contacts-filters__field">
-            <span class="admin-contacts-filters__label">Campus</span>
-            <select name="campus" class="js-select2 admin-contacts-filters__select" data-placeholder="All campuses">
+        </div>
+        <div class="admin-contacts-filters__field">
+            <label class="admin-contacts-filters__label" for="careers-filter-campus">Campus</label>
+            <select id="careers-filter-campus" name="campus" class="js-select2 admin-contacts-filters__select" data-placeholder="All campuses">
                 <option value=""></option>
                 <?php foreach ($campuses as $c): ?>
                     <option value="<?= e($c) ?>"<?= $filters['campus'] === $c ? ' selected' : '' ?>><?= e($c) ?></option>
                 <?php endforeach; ?>
             </select>
-        </label>
-        <label class="admin-contacts-filters__field">
-            <span class="admin-contacts-filters__label">Position</span>
-            <select name="position" class="js-select2 admin-contacts-filters__select" data-placeholder="All positions">
+        </div>
+        <div class="admin-contacts-filters__field">
+            <label class="admin-contacts-filters__label" for="careers-filter-position">Position</label>
+            <select id="careers-filter-position" name="position" class="js-select2 admin-contacts-filters__select" data-placeholder="All positions">
                 <option value=""></option>
                 <?php foreach ($positions as $p): ?>
                     <option value="<?= e($p) ?>"<?= $filters['position'] === $p ? ' selected' : '' ?>><?= e($p) ?></option>
                 <?php endforeach; ?>
             </select>
-        </label>
+        </div>
         <div class="admin-contacts-filters__actions">
             <button type="submit" class="admin-btn admin-btn--primary">Apply filters</button>
             <a href="<?= e(base_url('admin/careers')) ?>" class="admin-btn admin-btn--ghost">Clear</a>

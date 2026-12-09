@@ -97,6 +97,11 @@
         });
     }
 
+    // Select inside <label> opens native + Select2 together — block label activation
+    $(document).on('mousedown', 'label .select2-container, label .select2-selection', function (e) {
+        e.preventDefault();
+    });
+
     function initContacts() {
         var $table = $('#contacts-table');
         if (!$table.length) {

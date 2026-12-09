@@ -42,9 +42,9 @@ $catLabel = static function (string $id) use ($categories): string {
     </header>
 
     <form method="get" action="<?= e(base_url('admin/calendar')) ?>" class="admin-contacts-filters">
-        <label class="admin-contacts-filters__field">
-            <span class="admin-contacts-filters__label">Category</span>
-            <select name="category" class="js-select2 admin-contacts-filters__select" data-placeholder="All categories">
+        <div class="admin-contacts-filters__field">
+            <label class="admin-contacts-filters__label" for="calendar-filter-category">Category</label>
+            <select id="calendar-filter-category" name="category" class="js-select2 admin-contacts-filters__select" data-placeholder="All categories">
                 <option value=""></option>
                 <?php foreach ($categories as $c): ?>
                     <option value="<?= e($c['id']) ?>"<?= ($filters['category'] ?? '') === $c['id'] ? ' selected' : '' ?>>
@@ -52,10 +52,10 @@ $catLabel = static function (string $id) use ($categories): string {
                     </option>
                 <?php endforeach; ?>
             </select>
-        </label>
-        <label class="admin-contacts-filters__field">
-            <span class="admin-contacts-filters__label">Academic year</span>
-            <select name="academic_year" class="js-select2 admin-contacts-filters__select" data-placeholder="All years">
+        </div>
+        <div class="admin-contacts-filters__field">
+            <label class="admin-contacts-filters__label" for="calendar-filter-year">Academic year</label>
+            <select id="calendar-filter-year" name="academic_year" class="js-select2 admin-contacts-filters__select" data-placeholder="All years">
                 <option value=""></option>
                 <?php foreach ($academicYears as $y): ?>
                     <option value="<?= e($y) ?>"<?= ($filters['academic_year'] ?? '') === $y ? ' selected' : '' ?>>
@@ -63,7 +63,7 @@ $catLabel = static function (string $id) use ($categories): string {
                     </option>
                 <?php endforeach; ?>
             </select>
-        </label>
+        </div>
         <div class="admin-contacts-filters__actions">
             <button type="submit" class="admin-btn admin-btn--primary">Apply filters</button>
             <a href="<?= e(base_url('admin/calendar')) ?>" class="admin-btn admin-btn--ghost">Clear</a>
@@ -136,22 +136,22 @@ $catLabel = static function (string $id) use ($categories): string {
             </div>
 
             <div class="admin-calendar-form__row">
-                <label class="admin-calendar-form__field">
-                    <span>Category</span>
+                <div class="admin-calendar-form__field">
+                    <label for="calendar-field-category">Category</label>
                     <select name="category" id="calendar-field-category" class="js-select2 js-calendar-select" data-placeholder="Category" required>
                         <?php foreach ($categories as $c): ?>
                             <option value="<?= e($c['id']) ?>"><?= e($c['label']) ?></option>
                         <?php endforeach; ?>
                     </select>
-                </label>
-                <label class="admin-calendar-form__field">
-                    <span>Campus</span>
+                </div>
+                <div class="admin-calendar-form__field">
+                    <label for="calendar-field-campus">Campus</label>
                     <select name="campus" id="calendar-field-campus" class="js-select2 js-calendar-select" data-placeholder="Campus" required>
                         <?php foreach ($campusOptions as $campus): ?>
                             <option value="<?= e($campus) ?>"><?= e($campus) ?></option>
                         <?php endforeach; ?>
                     </select>
-                </label>
+                </div>
             </div>
 
             <label class="admin-calendar-form__field">
