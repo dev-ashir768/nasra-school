@@ -683,10 +683,137 @@
         });
     }
 
+    function initBlogList() {
+        var $root = $('[data-admin-blog-list]');
+        var $table = $('#blog-table');
+        if (!$root.length || !$table.length) {
+            return;
+        }
+
+        initSelect2($root);
+
+        $table.DataTable({
+            order: [[4, 'desc']],
+            pageLength: 25,
+            columnDefs: [
+                { orderable: false, targets: [0, 5] },
+            ],
+            language: {
+                emptyTable: 'No posts yet. Create one to get started.',
+                zeroRecords: 'No matching posts.',
+            },
+        });
+
+        $table.on('click', '.js-blog-delete', function () {
+            var id = $(this).data('id');
+            if (!window.confirm('Delete this post? This cannot be undone.')) {
+                return;
+            }
+            $.post(adminUrl('admin/blog/' + id + '/delete'), {
+                _csrf: csrfToken(),
+            })
+                .done(function (res) {
+                    if (!res || !res.ok) {
+                        window.alert((res && res.message) || 'Could not delete.');
+                        return;
+                    }
+                    window.location.reload();
+                })
+                .fail(function () {
+                    window.alert('Could not delete post.');
+                });
+        });
+    }
+
+    function initBlogForm() {
+        var $root = $('[data-admin-blog-form]');
+        if (!$root.length) {
+            return;
+        }
+
+        initSelect2($root);
+
+        var mode = String($root.data('mode') || 'create');
+        var $title = $('#blog-field-title');
+        var $slug = $('#blog-field-slug');
+        var slugTouched = $slug.data('manual') === 1 || mode === 'edit';
+
+        $slug.on('input', function () {
+            slugTouched = true;
+        });
+
+        function slugify(s) {
+            return String(s || '')
+                .toLowerCase()
+                .trim()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '') || 'post';
+        }
+
+        $title.on('input', function () {
+            if (!slugTouched && mode === 'create') {
+                $slug.val(slugify($title.val()));
+            }
+        });
+
+        $('#blog-field-cover').on('change', function () {
+            var file = this.files && this.files[0];
+            var $img = $('#blog-cover-preview');
+            if (!file || !$img.length) {
+                return;
+            }
+            var url = URL.createObjectURL(file);
+            $img.attr('src', url).removeAttr('hidden');
+        });
+
+        function bootTinyMce() {
+            if (typeof tinymce === 'undefined') {
+                return;
+            }
+            tinymce.init({
+                selector: '#blog-body',
+                height: 420,
+                menubar: false,
+                plugins: 'lists link image autoresize',
+                toolbar: 'undo redo | blocks | bold italic | bullist numlist | blockquote | link image | removeformat',
+                block_formats: 'Paragraph=p; Heading 2=h2; Heading 3=h3; Heading 4=h4',
+                branding: false,
+                convert_urls: false,
+                setup: function (editor) {
+                    editor.on('change keyup', function () {
+                        editor.save();
+                    });
+                },
+            });
+        }
+
+        // TinyMCE script is defer; wait briefly if needed
+        if (typeof tinymce !== 'undefined') {
+            bootTinyMce();
+        } else {
+            var tries = 0;
+            var timer = window.setInterval(function () {
+                tries += 1;
+                if (typeof tinymce !== 'undefined' || tries > 40) {
+                    window.clearInterval(timer);
+                    bootTinyMce();
+                }
+            }, 50);
+        }
+
+        $root.find('form').on('submit', function () {
+            if (typeof tinymce !== 'undefined') {
+                tinymce.triggerSave();
+            }
+        });
+    }
+
     $(function () {
         initSidebar();
         initContacts();
         initCareers();
         initCalendar();
+        initBlogList();
+        initBlogForm();
     });
 })(jQuery);

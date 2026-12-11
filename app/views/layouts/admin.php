@@ -79,6 +79,9 @@ $adminUser = $admin ?? Auth::user();
     <script defer src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/moment@2.30.1/moment.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+    <?php if (!empty($loadTinyMce)): ?>
+    <script defer src="https://cdn.jsdelivr.net/npm/tinymce@7.6.0/tinymce.min.js" referrerpolicy="origin"></script>
+    <?php endif; ?>
     <script defer src="<?= e(asset('js/admin.js')) ?>"></script>
 </body>
 </html>

@@ -1285,6 +1285,17 @@
         });
     }
 
+    // ---------- Blog topic filter ----------
+    $(document).on('change', '[data-blog-topic-filter]', function () {
+        const $el = $(this);
+        const $form = $el.closest('form');
+        const base = ($form.attr('action') || window.location.pathname).split('?')[0];
+        const value = String($el.val() || '').trim();
+        window.location = value
+            ? base + (base.indexOf('?') >= 0 ? '&' : '?') + 'category=' + encodeURIComponent(value)
+            : base;
+    });
+
     // ---------- Parsley (page forms) ----------
     if (window.Parsley) {
         $('form.js-ajax-form').each(function () {

@@ -4,6 +4,7 @@ $nav = [
     ['path' => 'admin/contacts', 'label' => 'Contacts', 'icon' => 'fa-envelope'],
     ['path' => 'admin/careers', 'label' => 'Careers', 'icon' => 'fa-briefcase'],
     ['path' => 'admin/calendar', 'label' => 'Activities Calendar', 'icon' => 'fa-calendar-days'],
+    ['path' => 'admin/blog', 'label' => 'Blog', 'icon' => 'fa-newspaper'],
     ['path' => 'admin/alumni', 'label' => 'Alumni', 'icon' => 'fa-graduation-cap'],
     ['path' => 'admin/giving', 'label' => 'Giving', 'icon' => 'fa-hand-holding-heart'],
 ];
@@ -28,7 +29,12 @@ $nav = [
     <nav class="admin-sidebar__nav">
         <ul class="admin-sidebar__list">
             <?php foreach ($nav as $item): ?>
-                <?php $active = is_active($item['path']); ?>
+                <?php
+                $itemPath = '/' . trim($item['path'], '/');
+                $current = Router::currentPath();
+                $active = is_active($item['path'])
+                    || ($itemPath !== '/admin' && strpos($current, $itemPath . '/') === 0);
+                ?>
                 <li>
                     <a
                         href="<?= e(base_url($item['path'])) ?>"

@@ -2,7 +2,9 @@
 $pageTitle   = isset($title) && $title !== 'Home' ? $title . ' | Nasra School' : config('seo.title_suffix');
 $pageDesc    = $description ?? config('seo.description');
 $canonical   = base_url(ltrim(Router::currentPath(), '/'));
-$ogImage     = base_url('assets/' . ($image ?? config('seo.image')));
+$ogImage     = !empty($ogImageUrl)
+    ? $ogImageUrl
+    : base_url('assets/' . ($image ?? config('seo.image')));
 $isHome      = Router::currentPath() === '/';
 
 // Structured data (schema.org) - helps Google show rich results

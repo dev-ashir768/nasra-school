@@ -912,3 +912,76 @@ select.select2-hidden-accessible {
 .flatpickr-calendar.open {
   z-index: 80 !important;
 }
+
+.admin-blog-thumb {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #f3f4f6;
+  display: block;
+}
+
+.admin-blog-cover-preview {
+  display: block;
+  max-width: 320px;
+  max-height: 180px;
+  width: auto;
+  height: auto;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-top: 0.5rem;
+  background: #f3f4f6;
+}
+
+.admin-blog-form .admin-panel__header {
+  margin-bottom: 1rem;
+}
+
+.admin-blog-form__status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  padding: 0 1.15rem;
+}
+
+.admin-blog-form__fields {
+  padding: 0 1.15rem 1.25rem;
+}
+
+.admin-blog-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.admin-blog-form__unpublish {
+  padding: 0 1.15rem 1.5rem;
+}
+
+.admin-form-error {
+  margin: 0 1.15rem 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(185, 28, 28, 0.25);
+  background: #fef2f2;
+  color: #991b1b;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.admin-form-hint {
+  display: block;
+  font-size: 0.78rem;
+  color: #5c5c5c;
+  font-weight: 400;
+}
+
+.admin-blog .dataTables_wrapper {
+  padding: 0.5rem 1rem 1rem;
+}
+
+.admin-blog .admin-table-wrap {
+  overflow: visible;
+}

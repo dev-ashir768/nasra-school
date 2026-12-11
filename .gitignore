@@ -16,3 +16,7 @@ docs/superpowers/*
 !docs/superpowers/plans/**
 .superpowers
 .worktrees/
+public/uploads/blog/*
+!public/uploads/blog/.gitkeep
+!public/uploads/blog/.htaccess
+

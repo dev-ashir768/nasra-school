@@ -35,6 +35,7 @@ $navLinks = [
         'Alumni'              => '/community/alumni',
         'Giving to Education' => '/community/giving',
     ]],
+    'Blog'        => '/blog',
     'Careers'     => '/careers',
     'Contact Us'  => '/contact',
 ];
@@ -46,6 +47,7 @@ $navIcons = [
     'Campus Life' => 'fa-futbol',
     'Admissions'  => 'fa-file-signature',
     'Community'   => 'fa-handshake',
+    'Blog'        => 'fa-newspaper',
     'Careers'     => 'fa-briefcase',
     'Contact Us'  => 'fa-envelope',
 ];

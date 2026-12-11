@@ -44,6 +44,44 @@ foreach ($pages as $path => [$view, $title, $description]) {
     $router->get($path, fn() => view($view, ['title' => $title, 'description' => $description]));
 }
 
+require_once APP_PATH . '/data/blog.php';
+
+$router->get('/blog', function () {
+    $category = trim($_GET['category'] ?? '');
+    if ($category !== '' && !in_array($category, blog_category_ids(), true)) {
+        $category = '';
+    }
+    $posts = blog_fetch_published($category !== '' ? $category : null);
+    view('blog', [
+        'title'          => 'Blog',
+        'description'    => 'News, events, and stories from Nasra School campuses across Karachi.',
+        'posts'          => $posts,
+        'categories'     => blog_categories(),
+        'activeCategory' => $category,
+    ]);
+});
+
+$router->get('/blog/{slug}', function ($slug) {
+    $post = blog_fetch_by_slug($slug, true);
+    if (!$post) {
+        http_response_code(404);
+        view('404', ['title' => 'Page Not Found']);
+        return;
+    }
+    $related = blog_fetch_related($post['category'], (int) $post['id'], 3);
+    $desc = trim((string) ($post['meta_description'] ?? ''));
+    if ($desc === '') {
+        $desc = (string) $post['excerpt'];
+    }
+    view('blog-show', [
+        'title'       => $post['title'],
+        'description' => $desc,
+        'ogImageUrl'  => base_url(ltrim($post['cover_path'], '/')),
+        'post'        => $post,
+        'related'     => $related,
+    ]);
+});
+
 // SEO: sitemap.xml and robots.txt
 $router->get('/sitemap.xml', function () use ($pages) {
     header('Content-Type: application/xml; charset=utf-8');
@@ -52,6 +90,13 @@ $router->get('/sitemap.xml', function () use ($pages) {
     foreach ($pages as $path => [$view]) {
         $lastmod = date('Y-m-d', filemtime(VIEW_PATH . "/pages/{$view}.php"));
         echo '  <url><loc>' . e(base_url(ltrim($path, '/'))) . "</loc><lastmod>{$lastmod}</lastmod><priority>" . ($path === '/' ? '1.0' : '0.8') . "</priority></url>\n";
+    }
+    require_once APP_PATH . '/data/blog.php';
+    echo '  <url><loc>' . e(base_url('blog')) . '</loc><lastmod>' . date('Y-m-d') . '</lastmod><priority>0.8</priority></url>' . "\n";
+    foreach (blog_fetch_published() as $post) {
+        $loc = base_url('blog/' . $post['slug']);
+        $lastmod = date('Y-m-d', strtotime($post['updated_at'] ?? $post['published_at']));
+        echo '  <url><loc>' . e($loc) . "</loc><lastmod>{$lastmod}</lastmod><priority>0.7</priority></url>\n";
     }
     echo '</urlset>';
 });
@@ -589,6 +634,257 @@ $router->post('/admin/calendar/{id}/delete', function ($id) {
     }
     $stmt = Database::pdo()->prepare('DELETE FROM calendar_events WHERE id = ?');
     $stmt->execute([(int) $id]);
+    json_response(['ok' => true, 'message' => 'Deleted']);
+});
+
+require_once APP_PATH . '/data/blog.php';
+
+$router->get('/admin/blog', function () {
+    Auth::requireAdmin();
+    $status = trim($_GET['status'] ?? '');
+    $category = trim($_GET['category'] ?? '');
+    $statusFilter = in_array($status, ['draft', 'published'], true) ? $status : null;
+    $categoryFilter = in_array($category, blog_category_ids(), true) ? $category : null;
+
+    view('admin/blog/index', [
+        'title'      => 'Blog',
+        'rows'       => blog_fetch_admin_list($statusFilter, $categoryFilter),
+        'categories' => blog_categories(),
+        'filters'    => ['status' => $statusFilter ?? '', 'category' => $categoryFilter ?? ''],
+        'admin'      => Auth::user(),
+    ], 'admin');
+});
+
+$router->get('/admin/blog/create', function () {
+    Auth::requireAdmin();
+    view('admin/blog/form', [
+        'title'       => 'New blog post',
+        'post'        => null,
+        'categories'  => blog_categories(),
+        'admin'       => Auth::user(),
+        'loadTinyMce' => true,
+        'error'       => null,
+    ], 'admin');
+});
+
+$router->get('/admin/blog/{id}/edit', function ($id) {
+    Auth::requireAdmin();
+    $post = blog_fetch_by_id((int) $id);
+    if (!$post) {
+        http_response_code(404);
+        view('admin/coming-soon', [
+            'title'   => 'Not found',
+            'heading' => 'Post not found',
+            'message' => 'That blog post does not exist.',
+            'admin'   => Auth::user(),
+        ], 'admin');
+        return;
+    }
+    view('admin/blog/form', [
+        'title'       => 'Edit blog post',
+        'post'        => $post,
+        'categories'  => blog_categories(),
+        'admin'       => Auth::user(),
+        'loadTinyMce' => true,
+        'error'       => null,
+    ], 'admin');
+});
+
+$router->post('/admin/blog/save', function () {
+    Auth::requireAdmin();
+    require_once APP_PATH . '/data/blog.php';
+
+    $id = (int) ($_POST['id'] ?? 0);
+    $existing = $id > 0 ? blog_fetch_by_id($id) : null;
+    if ($id > 0 && !$existing) {
+        http_response_code(404);
+        view('admin/coming-soon', [
+            'title'   => 'Not found',
+            'heading' => 'Post not found',
+            'message' => 'That blog post does not exist.',
+            'admin'   => Auth::user(),
+        ], 'admin');
+        return;
+    }
+
+    $renderForm = static function (?string $error, array $postData) {
+        view('admin/blog/form', [
+            'title'       => !empty($postData['id']) ? 'Edit blog post' : 'New blog post',
+            'post'        => $postData,
+            'categories'  => blog_categories(),
+            'admin'       => Auth::user(),
+            'loadTinyMce' => true,
+            'error'       => $error,
+        ], 'admin');
+    };
+
+    if (!csrf_verify()) {
+        $renderForm('Invalid session, please reload the page.', array_merge($existing ?? [], [
+            'id' => $id ?: null,
+            'title' => trim($_POST['title'] ?? ''),
+            'slug' => trim($_POST['slug'] ?? ''),
+            'excerpt' => trim($_POST['excerpt'] ?? ''),
+            'category' => trim($_POST['category'] ?? ''),
+            'author_name' => trim($_POST['author_name'] ?? ''),
+            'meta_description' => trim($_POST['meta_description'] ?? ''),
+            'body_html' => (string) ($_POST['body_html'] ?? ''),
+            'status' => $existing['status'] ?? 'draft',
+            'cover_path' => $existing['cover_path'] ?? '',
+        ]));
+        return;
+    }
+
+    $title = trim($_POST['title'] ?? '');
+    $slugInput = trim($_POST['slug'] ?? '');
+    $excerpt = trim($_POST['excerpt'] ?? '');
+    $category = trim($_POST['category'] ?? '');
+    $authorName = trim($_POST['author_name'] ?? '');
+    $metaDescription = trim($_POST['meta_description'] ?? '');
+    $bodyRaw = (string) ($_POST['body_html'] ?? '');
+    $action = trim($_POST['action'] ?? 'draft');
+    if (!in_array($action, ['draft', 'publish'], true)) {
+        $action = 'draft';
+    }
+
+    $postData = [
+        'id' => $id ?: null,
+        'title' => $title,
+        'slug' => $slugInput,
+        'excerpt' => $excerpt,
+        'category' => $category,
+        'author_name' => $authorName !== '' ? $authorName : 'Nasra School',
+        'meta_description' => $metaDescription,
+        'body_html' => $bodyRaw,
+        'status' => $existing['status'] ?? 'draft',
+        'cover_path' => $existing['cover_path'] ?? '',
+        'published_at' => $existing['published_at'] ?? null,
+    ];
+
+    if ($title === '' || $excerpt === '' || $category === '') {
+        $renderForm('Title, excerpt, and category are required.', $postData);
+        return;
+    }
+    if (!in_array($category, blog_category_ids(), true)) {
+        $renderForm('Invalid category.', $postData);
+        return;
+    }
+    if (mb_strlen($title) > 200) {
+        $renderForm('Title must be 200 characters or fewer.', $postData);
+        return;
+    }
+    if (mb_strlen($excerpt) > 500) {
+        $renderForm('Excerpt must be 500 characters or fewer.', $postData);
+        return;
+    }
+    if ($metaDescription !== '' && mb_strlen($metaDescription) > 300) {
+        $renderForm('Meta description must be 300 characters or fewer.', $postData);
+        return;
+    }
+
+    $bodyHtml = blog_sanitize_html($bodyRaw);
+    if (trim(strip_tags($bodyHtml)) === '') {
+        $renderForm('Post body is required.', $postData);
+        return;
+    }
+
+    $coverPath = $existing['cover_path'] ?? '';
+    $newCover = null;
+    $hasUpload = isset($_FILES['cover']) && (int) ($_FILES['cover']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE;
+
+    try {
+        if ($hasUpload) {
+            $newCover = blog_store_cover_upload($_FILES['cover']);
+            $coverPath = $newCover;
+        } elseif ($id === 0) {
+            $renderForm('A cover image is required.', $postData);
+            return;
+        }
+    } catch (InvalidArgumentException $e) {
+        $renderForm($e->getMessage(), $postData);
+        return;
+    } catch (Throwable $e) {
+        error_log($e->getMessage());
+        $renderForm('Unable to save cover image. Please try again.', $postData);
+        return;
+    }
+
+    if ($coverPath === '') {
+        $renderForm('A cover image is required.', $postData);
+        return;
+    }
+
+    $pdo = Database::pdo();
+    $slug = blog_unique_slug($pdo, $slugInput !== '' ? $slugInput : $title, $id > 0 ? $id : null);
+    $authorName = $authorName !== '' ? $authorName : 'Nasra School';
+    $metaValue = $metaDescription !== '' ? $metaDescription : null;
+
+    $status = $action === 'publish' ? 'published' : 'draft';
+    $publishedAt = $existing['published_at'] ?? null;
+    if ($status === 'published' && ($publishedAt === null || $publishedAt === '')) {
+        $publishedAt = date('Y-m-d H:i:s');
+    }
+
+    try {
+        if ($id > 0) {
+            $stmt = $pdo->prepare(
+                'UPDATE blog_posts
+                 SET title = ?, slug = ?, excerpt = ?, body_html = ?, cover_path = ?, category = ?,
+                     status = ?, published_at = ?, author_name = ?, meta_description = ?
+                 WHERE id = ?'
+            );
+            $stmt->execute([
+                $title, $slug, $excerpt, $bodyHtml, $coverPath, $category,
+                $status, $publishedAt, $authorName, $metaValue, $id,
+            ]);
+            if ($newCover !== null && !empty($existing['cover_path']) && $existing['cover_path'] !== $newCover) {
+                blog_delete_cover_file($existing['cover_path']);
+            }
+        } else {
+            $stmt = $pdo->prepare(
+                'INSERT INTO blog_posts
+                 (title, slug, excerpt, body_html, cover_path, category, status, published_at, author_name, meta_description)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+            );
+            $stmt->execute([
+                $title, $slug, $excerpt, $bodyHtml, $coverPath, $category,
+                $status, $publishedAt, $authorName, $metaValue,
+            ]);
+            $id = (int) $pdo->lastInsertId();
+        }
+    } catch (Throwable $e) {
+        error_log($e->getMessage());
+        if ($newCover !== null) {
+            blog_delete_cover_file($newCover);
+        }
+        $renderForm('Unable to save the post. Please try again.', $postData);
+        return;
+    }
+
+    redirect('admin/blog/' . $id . '/edit');
+});
+
+$router->post('/admin/blog/{id}/unpublish', function ($id) {
+    Auth::requireAdmin();
+    if (!csrf_verify()) {
+        redirect('admin/blog');
+    }
+    $stmt = Database::pdo()->prepare("UPDATE blog_posts SET status = 'draft' WHERE id = ?");
+    $stmt->execute([(int) $id]);
+    redirect('admin/blog/' . (int) $id . '/edit');
+});
+
+$router->post('/admin/blog/{id}/delete', function ($id) {
+    Auth::requireAdmin();
+    if (!csrf_verify()) {
+        json_response(['ok' => false, 'message' => 'Invalid session'], 419);
+    }
+    $row = blog_fetch_by_id((int) $id);
+    if (!$row) {
+        json_response(['ok' => false, 'message' => 'Not found'], 404);
+    }
+    $stmt = Database::pdo()->prepare('DELETE FROM blog_posts WHERE id = ?');
+    $stmt->execute([(int) $id]);
+    blog_delete_cover_file($row['cover_path'] ?? null);
     json_response(['ok' => true, 'message' => 'Deleted']);
 });
 

@@ -69,11 +69,13 @@ function csv_sanitize_cell($value): string
     return $s;
 }
 
-/** URL to a file in public/assets */
+/** URL to a file in public/assets (host-relative so local Docker works when APP_URL is remote) */
 function asset(string $path): string
 {
-    $url  = base_url('assets/' . ltrim($path, '/'));
-    $file = PUBLIC_PATH . '/assets/' . ltrim($path, '/');
+    $rel  = 'assets/' . ltrim($path, '/');
+    $base = rtrim(Router::basePath(), '/');
+    $url  = ($base !== '' ? $base : '') . '/' . $rel;
+    $file = PUBLIC_PATH . '/' . $rel;
     // Cache-busting by file modification time
     return is_file($file) ? $url . '?v=' . filemtime($file) : $url;
 }
